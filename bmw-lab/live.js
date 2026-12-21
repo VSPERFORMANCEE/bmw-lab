@@ -139,7 +139,7 @@ function change(lesson=''){
 
  id('lesson').hidden=!lesson;write('lesson',lesson);
  result=curve(s);
- pressed('stages',mode);pressed('sixProfiles',mode);pressed('fuel',fuels.indexOf(s.fuel));id('kit').checked=s.kit===1;id('cool').checked=s.cool===1;
+ pressed('stages',mode);pressed('sixProfiles',mode);pressed('setupProfiles',mode);pressed('fuel',fuels.indexOf(s.fuel));id('kit').checked=s.kit===1;id('cool').checked=s.cool===1;
  const modified=Object.keys(s).some(k=>s[k]!==presets[mode][k]);
  const units={boost:signed(s.boost)+' %',cap:s.cap+' Н·м',advance:signed(s.advance)+'°',mix:signed(s.mix)+' %',air:s.air+' °C',pump:s.pump+' %',pull:s.pull+' из 5',drive:s.drive+' %',low:s.low+' %'};
  params.forEach(k=>{fill(k,s[k]);write(k+'Val',units[k]);attr(k,'aria-valuetext',units[k])});
@@ -153,6 +153,7 @@ function change(lesson=''){
  write('riskInfo',!result.level?'Расчёт не учитывает износ конкретного автомобиля.':reason.split('. ')[0]+'.');
  clientSummary(modified);
  write('miniP',fmt(result.hp.power)+' л. с.');write('miniT',fmt(result.nm.torque)+' Н·м');
+ write('quickP',id('miniP').textContent);write('quickT',id('miniT').textContent);write('quickTime','0–100 · '+id('miniTime').textContent);
  write('miniR',result.level?severity:'Без замечаний');id('mini').dataset.level=result.level;
  updatePeaks();
  drawPlot();paint()
@@ -303,7 +304,7 @@ function zoom(){
  for(const e of all('header,main>:not(.stage)'))e.inert=on;
  if(!on)id('expand').focus({preventScroll:true})
 }
-tabs('sixProfiles',stage);tabs('stages',stage);tabs('fuel',i=>{s.fuel=fuels[i];change()});
+tabs('sixProfiles',stage);tabs('setupProfiles',stage);tabs('stages',stage);tabs('fuel',i=>{s.fuel=fuels[i];change()});
 for(const k of params)id(k).oninput=e=>{s[k]=+e.target.value;change()};
 for(const k of ['kit','cool'])id(k).onchange=e=>{s[k]=+e.target.checked;change()};
 id('reset').onclick=()=>{id('conditions').open=true;id('more').open=false;memory=null;id('compare').checked=true;stop();paused=false;r=3500;slow=false;stage(0);engaged=stationary=false;six.reset();syncSix();stop()};id('run').onclick=run;id('rpm').oninput=e=>setRpm(+e.target.value);
@@ -313,8 +314,26 @@ id('expand').onclick=zoom;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]')&&document.body.classList.contains('zoom'))zoom()});
 const plot=id('plot');
 function pick(e){setRpm(1000+(e.clientX-plot.getBoundingClientRect().left-chartMap.left)/chartMap.wide*6000)}
-plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);pick(e)};
-plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId)||(!playing&&e.pointerType==='mouse'&&!paused&&sprint.elapsed===0))pick(e)};
+// Only a tap or an intentional horizontal drag should change the RPM.
+let plotTouch;
+plot.onpointerdown=e=>{
+ if(!e.isPrimary)return;
+ plot.setPointerCapture(e.pointerId);
+ if(e.pointerType==='touch')plotTouch={x:e.clientX,y:e.clientY};
+ else pick(e)
+};
+plot.onpointermove=e=>{
+ if(!e.isPrimary)return;
+ if(plotTouch&&e.pointerType==='touch'){
+  const dx=Math.abs(e.clientX-plotTouch.x),dy=Math.abs(e.clientY-plotTouch.y);
+  if(Math.max(dx,dy)<7)return;
+  plotTouch=null;
+  if(dy>dx){plot.releasePointerCapture(e.pointerId);return}
+ }
+ if(plot.hasPointerCapture(e.pointerId)||(!playing&&e.pointerType==='mouse'&&!paused&&sprint.elapsed===0))pick(e)
+};
+plot.onpointerup=e=>{if(e.isPrimary&&plotTouch){plotTouch=null;pick(e)}};
+plot.onpointercancel=plot.onlostpointercapture=e=>{if(e.isPrimary)plotTouch=null};
 let lab=null;
 const tasks=[
  [1,3500,presets[0],{},'Сравните со стоком на средних оборотах. При обгоне на той же передаче разница в тяге заметнее всего по моменту.','Показать сток','Вернуть Stage 1'],
@@ -428,6 +447,7 @@ id('more').ontoggle=()=>{if(result)paint()};
 window.addEventListener('hashchange',deepFAQ);
 mountExplorer({id,all,write,compute,prefers,schedule,context:()=>({s,r})});
 load();change();syncSix();paint();deepFAQ();
+mountMobile({id,all,prefers,clamp});
 new ResizeObserver(drawPlot).observe($('.plot'));
 new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;last=0;schedule()},{rootMargin:'120px'}).observe($('main'));
 document.addEventListener('visibilitychange',()=>{last=0;schedule()});

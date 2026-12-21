@@ -29,9 +29,9 @@ const asset=(name,type)=>'data:'+type+';base64,'+fs.readFileSync(new URL(name,im
 const output=new URL('../output/bmw-lab/',import.meta.url)
 fs.mkdirSync(output,{recursive:true})
 fs.writeFileSync(new URL('index.html',output),`<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>Симулятор тюнинга на примере BMW M240i — VSP</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>Симулятор тюнинга на примере BMW M240i — VSP</title>
 <meta name="description" content="Как работает чип-тюнинг? На примере BMW M240i изучите турбомотор в разрезе, измените настройки и сравните разгон до 100 км/ч со стоком, Stage 1 и Stage 2.">
-<style>/* ${read('vsp/GolosText-OFL.txt')} */ @font-face{font-family:Golos;src:url("${asset('vsp/GolosText.ttf','font/ttf')}") format("truetype");font-weight:400 900;font-display:swap}${read('style.css')}${read('vsp.css')}${read('sprint.css')}${read('loupe.css')}</style></head>
+<style>/* ${read('vsp/GolosText-OFL.txt')} */ @font-face{font-family:Golos;src:url("${asset('vsp/GolosText.ttf','font/ttf')}") format("truetype");font-weight:400 900;font-display:swap}${read('style.css')}${read('vsp.css')}${read('sprint.css')}${read('loupe.css')}${read('mobile.css')}</style></head>
 <body class="light">
 <header><div class="wrap"><div class="identity"><a aria-label="VSP · Тюнинг" href="https://vsperformance.ru/"><img class="VSPday" src="${asset('vsp/VSP_on_light.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"><img class="VSPnight" src="${asset('vsp/VSP_on_dark.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"></a>
 <div class="business"><a href="https://vs-performance.ru/">Сервис</a><a href="https://vsperformance.ru/">Тюнинг</a></div></div>
@@ -44,8 +44,12 @@ fs.writeFileSync(new URL('index.html',output),`<!doctype html>
 <div class="visual"><div class="art"><div id="atlas"><img alt="Учебный продольный разрез рядного турбомотора B58" draggable="false" width="1635" height="962" src="${asset('b58.png','image/png')}">${pins}<div id="atlasTag" hidden></div></div></div>
 <button id="expand" aria-label="Развернуть иллюстрацию">${ic('expand')}</button>
 <div id="status"><i></i><span>Готова к старту</span></div></div>
+<div id="engineScale" role="group" aria-label="Масштаб двигателя">
+<button id="scaleDown" aria-label="Уменьшить двигатель">−</button><button id="scaleHome" aria-label="Показать весь двигатель">1×</button><button id="scaleUp" aria-label="Увеличить двигатель">+</button>
+<span>Сведите или разведите пальцы</span></div>
 ${picker}
 ${tabs('sixProfiles',['Сток','Stage 1','Stage 2'],'Выберите вариант настройки')}
+<button id="quickResult" aria-label="Показать мощность, момент и предупреждения"><b id="quickP"></b><b id="quickT"></b><b id="quickTime"></b>${ic('arrow')}</button>
 <div class="runbox"><button id="run">${ic('run')}${ic('pause')}<span>Старт 0–100</span></button>
 <div class="tach"><div class="ticks"></div><input aria-label="Обороты двигателя, об/мин" type="range" id="rpm" min="1000" max="7000" step="10" value="3500"></div>
 <div class="rpm"><b id="rVal" data-readout>3 500</b> <small>об/мин</small></div></div>
@@ -84,6 +88,7 @@ ${['Пик мощности','Пик момента'].map((name,i)=>`<div class=
 <button class="mini" id="mini" data-hint="risk"><span id="miniP"></span><span id="miniT"></span><span id="miniTime"></span><span id="miniR"></span></button>
 <div class="row"><h2>${ic('settings')}Настройки двигателя${hint("ecu","ЭБУ")}</h2></div>
 
+${tabs('setupProfiles',['Сток','Stage 1','Stage 2'],'Базовая настройка двигателя')}
 <div class="tuneLead"><button id="restoreProfile"></button><a href="#sprint" id="tuneTime"></a></div>
 <button class="zones" data-hint="risk"><i></i>Внимание<i></i>Высокий риск <span>На шкалах</span></button>
 <div class="parameters">${ranges.slice(0,4).map(range).join('')}</div>
@@ -103,7 +108,7 @@ ${range(ranges[4])}
 <div class="metrics">${['Мощность','Момент'].map((name,i)=>`<div><div class="metricTitle">${name}<span> · пик</span></div><strong id="peak${i}"></strong> <small>${i?'Н·м':'л. с.'}</small><b class="delta" id="delta${i}"></b></div>`).join('')}</div>
 <div class="plot"><svg id="plot" role="img" aria-label="Кривые мощности и крутящего момента по оборотам"></svg></div>
 <div class="read"><span id="at"></span><b id="atP"></b><b id="atT"></b><span id="ref">Сток</span></div>
-<div class="dataNote"><button id="pin">Запомнить кривые</button></div>
+<div class="dataNote"><span id="plotTip">Ведите пальцем по графику</span><button id="pin">Запомнить кривые</button></div>
 </section>
 <section class="panel explain"><div class="where" role="group" aria-label="Сравнить тягу при разных оборотах">${['Низкие обороты','Обгон','Высокие обороты'].map((n,i)=>`<button data-speed="${[1800,3500,5800][i]}">${n}<b>${['1 800','3 500','5 800'][i]} об/мин</b></button>`).join('')}</div>
 <h2>${ic('bulb')}Что происходит при <span id="whyRPM"></span></h2>
@@ -115,7 +120,9 @@ ${range(ranges[4])}
 <div id="questions">${faq}</div>
 </section>
 <footer><strong><b>V</b>нимание. <b>S</b>ервис. <b>P</b>рофессионализм.</strong>Результаты зависят от автомобиля и условий.</footer>
-</main><dialog id="helper" aria-labelledby="modalName"><div class="row"><h2 id="modalName"></h2><button aria-label="Закрыть" id="close">${ic('close')}</button></div><div id="copy"></div></dialog>
+</main>
+<nav id="mobileNav" aria-label="Разделы симулятора">${[['stage','motor','Мотор'],['sprint','car','Разгон'],['settings','settings','Настройки'],['graph','chart','График'],['faq','guide','Вопросы']].map(([id,icon,label])=>`<button data-section="${id}" aria-controls="${id}">${ic(icon)}${label}</button>`).join('')}</nav>
+<dialog id="helper" aria-labelledby="modalName"><div class="row"><h2 id="modalName"></h2><button aria-label="Закрыть" id="close">${ic('close')}</button></div><div id="copy"></div></dialog>
 ${viewer}<div id="notice" role="status" hidden></div>
-<script>const Parts=${JSON.stringify(parts)};const ExtraHelp=${JSON.stringify(extra)};${read('model.js')}${read('closeups.js')}${read('loupe.js')}${read('workshop.js')}${read('mechanics.js')}${read('inline-six.js')}${read('sprint.js')};${read('live.js')}</script></body></html>`)
+<script>const Parts=${JSON.stringify(parts)};const ExtraHelp=${JSON.stringify(extra)};${read('model.js')}${read('closeups.js')}${read('loupe.js')}${read('workshop.js')}${read('mechanics.js')}${read('inline-six.js')}${read('sprint.js')};${read('mobile.js')};${read('live.js')}</script></body></html>`)
 
