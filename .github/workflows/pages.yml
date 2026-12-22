@@ -24,6 +24,7 @@ jobs:
           package-manager-cache: false
       - run: node bmw-lab/build.mjs
       - run: node bmw-lab/check.mjs
+      - run: node VSP12/pages.cjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
