@@ -68,7 +68,7 @@ function updateComparison(){
    const curve=m.curve(s);d.seconds=a.estimate(curve,s).seconds;d.peak=curve.hp.power;d.key=key
   }
   d.fx=fxFor(c,s,p);d.sample=p;
-  d.out.innerHTML='<b>'+fmt(p.power)+' л. с.</b><b>'+fmt(p.torque)+' Н·м</b><span>Пик <strong>'+fmt(d.peak)+' л. с.</strong></span><span>0–100 <strong>'+(c.estimated||c.partial&&!c.values[j]?.[2]?'≈':'')+fmt(d.seconds,isCustom?2:1)+' с</strong></span><span>Впуск <strong>'+fmt(p.heat)+' °C</strong></span><span>'+c.turbo+' · '+(c.awd?'4×4':c.rear?'задний':'передний')+'</span><span>'+c.rig+' · '+c.engine+'</span><span>'+(c.gen?c.gen+' · ':'')+c.years+'</span><span>Сток '+c.values[0][0]+' л. с.</span>'+(c.listed?'<em>В названии '+c.listed+' л. с.</em>':'')+(p.knock>.15?(c.diesel?'<em>Жёсткое сгорание</em>':'<em>Риск детонации</em>'):'')
+  d.out.innerHTML='<b>'+fmt(p.power)+' л. с.</b><b>'+fmt(p.torque)+' Н·м</b><span>Пик <strong>'+fmt(d.peak)+' л. с.</strong></span><span>0–100 <strong>'+(c.estimated||c.partial&&!c.values[j]?.[2]?'≈':'')+fmt(d.seconds,isCustom?2:1)+' с</strong></span><span>Нагрев<i class="twinMeter" style="--reading:'+Math.round(d.fx.piston*100)+'%"></i></span><span>'+(c.diesel?'Жёсткость':'Риск детонации')+'<i class="twinMeter" style="--reading:'+Math.round(d.fx.knock*100)+'%"></i></span><span>Впуск <strong>'+fmt(p.heat)+' °C</strong></span><span>'+c.turbo+' · '+(c.awd?'4×4':c.rear?'задний':'передний')+'</span><span>'+c.rig+' · '+c.engine+'</span><span>'+(c.gen?c.gen+' · ':'')+c.years+'</span><span>Сток '+c.values[0][0]+' л. с.</span>'+(c.listed?'<em>В названии '+c.listed+' л. с.</em>':'')+(p.knock>.15?(c.diesel?'<em>Жёсткое сгорание</em>':'<em>Риск детонации</em>'):'')
  }
  const [a,b]=sides;
  function diff(x,n=0){const z=+x.toFixed(n);return (z>0?'+':'')+fmt(z,n)}
@@ -84,7 +84,7 @@ function releaseEngines(all=false){
   if(active.includes(key))continue;
   scene.remove(model.sceneRoot);
   const used=new Set();
-  model.sceneRoot.traverse(o=>{if(o.geometry)used.add(o.geometry);if(o.material)used.add(o.material)});
+  model.sceneRoot.traverse(o=>{if(o.isInstancedMesh)used.add(o);if(o.geometry)used.add(o.geometry);if(o.material)used.add(o.material)});
   for(const x of used)x.dispose();
   pool.delete(key)
  }
@@ -115,7 +115,8 @@ function drawTwin(d,step){
   g.visible=g.userData.show!=='outside'&&
    (compareView==='boost'?g.userData.part==='turbo':compareView==='fire'?!['turbo','timing'].includes(g.userData.part):true)
  }
- for(const o of m.fires)o.visible=compareView!=='boost';
+ for(const [i,o] of m.fires.entries())o.visible=compareView!=='boost'&&!(compareView==='fire'&&m.spec?.dual&&i>=m.spec.length);
+ if(compareView==='fire'&&m.spec?.dual)for(const g of Object.values(m.layers))if(g.userData.b===1)g.visible=false;
  const [x,y,z,span,yaw,pitch]=c.variant?
   compareView==='boost'?[m.cx,m.cy,m.cz,264,-13,4]:compareView==='fire'?[...m.focus.toArray(),177,-7,m.spec.flat?78:m.spec.dual?39:5]:[24,m.spec.flat?0:90,0,m.spec.flat?750:610,-20,m.spec.flat?73:m.spec.dual?-12:10]:
   compareView==='boost'?[267,213,-95,198,-13,4]:compareView==='fire'?[-132,187,0,150,-5,4]:[18,110,0,690,-25,11];

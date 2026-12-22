@@ -1,7 +1,7 @@
 const refs=Model.presets.map(s=>Model.curve(s)),stockRuns=refs.map((c,i)=>Acceleration.estimate(c,Model.presets[i]));
 const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}),storage=profileKey(CAR);
 function profileKey(c){return c.sprite?'vsp-ea888-'+c.slug+'-custom-1':'vsp-ea888-gti-custom-1'}
-let config,custom={...Model.presets[1]},currentCurve,currentRun,customRun,heatSnapshot=null,helpPart,pausedAt=0,measureStart=null,raceStart=null,raceTime=0,profiles,modeFlags=[true,true,true],chartSize,runLimit,distMax;
+let config,custom={...Model.presets[1]},currentCurve,currentRun,customRun,heatSnapshot=null,helpPart,pausedAt=0,measureStart=null,raceStart=null,raceTime=0,profiles,modeFlags=[true,true,true],chartSize,runLimit,trackSpan,fastest,raceScale=1,showGap=true;
 function savedProfile(car,base){
  try{let s=JSON.parse(localStorage.getItem(profileKey(car)));
  if(s&&controls.every(([k,,lo,hi])=>Number.isFinite(s[k])&&s[k]>=(k==='cap'?Math.floor(Math.min(220,car.values[0][1]*.72)/10)*10:lo)&&s[k]<=(k==='cap'?Math.ceil(Math.max(car.variant?0:550,Math.max(...car.values.map(v=>v[1]))*1.18)/10)*10:hi))&&opts.every(([k,,,v])=>v.includes(s[k])))return {...base,...s}
@@ -54,19 +54,54 @@ function flushControls(){
  clearTimeout(deferredUpdate);deferredUpdate=0;
  zones();drawChart();live()
 }
+function restoreSpeed(){
+ if(heatSnapshot){slow=heatSnapshot.slow;$('slow').value=slow}
+}
 function change(k,v,drag=false){
+ restoreSpeed();
  custom={...config,[k]:v};tune=personal;heatSnapshot=null;refresh(true,drag&&phoneView.matches)
 }
 function selectTune(i){
+ restoreSpeed();
+ if(heatSnapshot){custom=heatSnapshot.custom;if(inspectBurn)focusPart('all')}
  tune=i;heatSnapshot=null;refresh()
 }
 for(let b of document.querySelectorAll('[data-tune]'))b.onclick=()=>selectTune(+b.dataset.tune);
-$('resetTune').onclick=()=>{custom={...Model.presets[1]};tune=0;heatSnapshot=null;refresh(true);switchTab(false)};
+$('resetTune').onclick=()=>{restoreSpeed();if(inspectBurn)focusPart('all');custom={...Model.presets[1]};tune=0;heatSnapshot=null;refresh(true);switchTab(false)};
+$('shockTitle').textContent=CAR.diesel?'Жёсткость сгорания':'Риск детонации';
+$('shockRun').textContent=CAR.diesel?'Ранний впрыск':'Ранняя искра';
+function scenario(test){
+ const saved=heatSnapshot;
+ if(!test||saved?.test===test){
+  if(!saved)return;
+  restoreSpeed();heatSnapshot=null;custom=saved.custom;tune=saved.tune;
+  refresh();setRPM(saved.rpm);toggle(saved.playing);angle=saved.angle;rot=saved.rot;
+  document.querySelector('[data-lens="'+saved.lens+'"]').click();
+  return
+ }
+ heatSnapshot={...(saved||{custom:{...custom},config:{...config},tune,rpm,lens,angle,rot,playing,slow}),test};
+ slow=max(test==='shock'?120:60,heatSnapshot.slow);$('slow').value=slow;
+ const base=heatSnapshot.config;
+ custom=test==='hot'?{...base,air:35,pull:5,cool:0}:{...base,advance:7,fuel:95};
+ tune=personal;refresh();
+ document.querySelector('[data-lens="temp"]').click();
+ setRPM(Math.max(heatSnapshot.rpm,Math.round(Model.redline*.78)));
+ if(test==='shock'){
+  inspectBurn=true;layout();stage.classList.add('burnView');
+  $('hint').textContent='↺ Общий вид';
+  if(CAR.variant)goal.center.copy(motor.focus);else goal.center.set(-132,188,0);
+  goal.center.x+=55;goal.zoom=phoneView.matches?2.75:3.1;goal.yaw=-6;
+  goal.pitch=motor.spec?.flat?78:motor.spec?.dual?38:4
+ }
+ angle=test==='shock'?62:86;toggle(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+}
+$('hotRun').onclick=()=>scenario('hot');
+$('shockRun').onclick=()=>scenario('shock');
+$('undoRun').onclick=()=>scenario(null);
 $('hot').onclick=()=>{
- if(!heatSnapshot){
-  heatSnapshot={custom:{...custom},tune};custom={...config,air:35,pull:5,cool:0};tune=personal
- }else{custom=heatSnapshot.custom;tune=heatSnapshot.tune;heatSnapshot=null}
- refresh()
+ const open=!heatSnapshot;
+ scenario(open?'hot':null);
+ if(open)$('lab').scrollIntoView({block:'start'})
 };
 $('state').onclick=()=>$('limits').scrollIntoView({block:'center'});
 const gaugeNames=['Модель не ограничивает тягу','Снижен запас','Зона риска'];
@@ -120,11 +155,14 @@ function refresh(persist=false,drag=false){
  let rows=visible.length?visible:[c.risks.find(r=>r[0]==='Горячий впуск'),c.risks.find(r=>r[0]===(CAR.diesel?'Жёсткое сгорание':'Детонация'))];
  $('risks').innerHTML=rows.map(([t,v,d])=>'<details class="risk level'+(v>=1?2:v>.08?1:0)+'"><summary><i class="lamp"></i>'+t+'<small>'+(v>=1?'Риск':v>.08?'Внимание':'Без ограничения')+'</small></summary><p>'+d+'</p></details>').join('');
  $('hot').textContent=heatSnapshot?'Вернуть настройки':'Проверить нагрев';
- $('heatHelp').textContent=heatSnapshot?'Пятый заезд, +35 °C, штатное охлаждение. Пиковая мощность '+fmt(c.hp.power)+' л. с. Время разгона '+fmt(currentRun.seconds,2)+' с.':'Сравните этот вариант с пятым заездом подряд при +35 °C на штатном охлаждении.';
+ $('heatHelp').textContent=heatSnapshot?(heatSnapshot.test==='hot'?'Пятый заезд, +35 °C, штатное охлаждение. ':CAR.diesel?'Ранний впрыск и увеличенная задержка воспламенения. ':'Ранняя искра и АИ-95. ')+'Пиковая мощность '+fmt(c.hp.power)+' л. с. Время разгона '+fmt(currentRun.seconds,2)+' с.':'Сравните этот вариант с пятым заездом подряд при +35 °C на штатном охлаждении.';
  const stockTime=Model.catalog[0].seconds;
  $('delta').textContent='Ваш вариант '+(customRun.seconds===stockTime?'повторяет результат стока.':(customRun.seconds<stockTime?'быстрее':'медленнее')+' стока на '+fmt(abs(stockTime-customRun.seconds),2)+' с.')+'  '+fmt(customRun.seconds,2)+' с до 100 км/ч.';
  profiles=[...stockRuns,customRun];
- runLimit=Math.max(...profiles.map(r=>r.seconds));distMax=Math.max(...profiles.map(r=>r.steps.at(-1).metres));
+ runLimit=Math.max(...profiles.map(r=>r.seconds));fastest=Math.min(...profiles.map(r=>r.seconds));
+ // Keep a fixed distance scale during a replay, even when the cars are close together.
+ trackSpan=10;
+ for(let j=1;j<=32;j++)trackSpan=Math.max(trackSpan,positions(runLimit*j/32).spread*1.1);
  $('timer').max=Math.round(runLimit*100);raceStart=null;raceTime=0;raceFrame(0);
  for(let [n,profile] of profiles.entries()){
   const i=n===stockRuns.length?personal:n;
@@ -195,29 +233,62 @@ new ResizeObserver(()=>{drawChart();live()}).observe($('chart').parentNode);
 for(let [n,title] of [...stageNames(CAR),'Ваш вариант'].entries()){
  const i=n===stockRuns.length?personal:n;
  let lane=document.createElement('div');lane.className='lane lane'+(i===personal?3:Math.min(i,2));if(i!==personal)lane.dataset.stage=title;
- lane.innerHTML='<div class="carname"><b>'+title+'</b><small id="ref'+i+'"></small></div><div class="road" id="road'+i+'"><div id="car'+i+'" class="runner"><div class="vehicle"><i class="wheel rear"></i><i class="wheel front"></i></div></div></div><div class="finish"><b id="end'+i+'"></b><small id="speed'+i+'"></small></div>';
+ lane.innerHTML='<div class="carname"><b>'+title+'</b><small id="ref'+i+'"></small></div><div class="road" id="road'+i+'"><i class="trail"></i><div id="car'+i+'" class="runner"><div class="vehicle"><i class="wheel rear"></i><i class="wheel front"></i></div></div></div><div class="finish"><b id="end'+i+'"></b><small id="speed'+i+'"></small><strong class="split" id="split'+i+'"></strong></div>';
  $('lanes').append(lane)
+}
+function positions(t){
+ const frames=profiles.map(r=>{
+  const v=Acceleration.point(r,t);
+  // Only for the moving camera. Do not extrapolate acceleration past the measured speed.
+  v.distance=v.metres+max(0,t-r.seconds)*100/3.6;
+  return v
+ });
+ const distances=frames.map(v=>v.distance),front=max(...distances);
+ return {frames,front,spread:front-min(...distances)}
 }
 function raceFrame(t){
  raceTime=t;$('clock').textContent=fmt(t,2)+' с';$('timer').value=Math.round(t*100);range('timer');
+ const {frames,front,spread}=positions(t),cameraStart=max(0,front-trackSpan);
+ const finished=t>=runLimit;
+ $('raceGuide').textContent=showGap?(t?'Разрыв '+fmt(spread,1)+' м':'Отрыв в метрах'):'0 → 100 км/ч';
+ $('lanes').classList.toggle('racing',t>0&&!finished);
  for(let [n,r] of profiles.entries()){
   const i=n===stockRuns.length?personal:n;
-  let v=Acceleration.point(r,t),el=$('car'+i);
-  el.style.left=v.speed+'%';el.style.setProperty('--rot',v.metres*179+'deg');
-  $('speed'+i).textContent=fmt(v.speed)+' км/ч';$('speed'+i).classList.toggle('finished',v.done);
+  const v=frames[n],road=$('road'+i),gap=front-v.distance;
+  const pct=showGap?100*Model.clamp((v.distance-cameraStart)/trackSpan):v.speed;
+  road.style.setProperty('--pos',pct+'%');
+  road.style.setProperty('--scroll',showGap?cameraStart*100/trackSpan+'%':'0%');
+  road.style.setProperty('--rot',(showGap?v.distance:v.metres)*179+'deg');
+  const best=r.seconds===fastest;
+  road.parentNode.classList.toggle('bestRun',best&&t>=fastest);
+  $('speed'+i).textContent=(v.done?'100':fmt(Math.floor(v.speed)))+' км/ч';
+  $('speed'+i).classList.toggle('finished',v.done);
+  $('split'+i).textContent=!t?'':finished||!showGap&&v.done?
+   (best?'Лучшее':'+'+fmt(r.seconds-fastest,2)+' с'):showGap?(spread<.05?'Вровень':gap<.05?'Впереди':'−'+fmt(gap,1)+' м'):'';
  }
  $('race').textContent=raceStart!==null?'Пауза':t>=runLimit?'Повторить':t>0?'Продолжить':'Начать заезд';
 }
+function raceView(gap){
+ showGap=gap;$('gapView').setAttribute('aria-pressed',gap);$('speedView').setAttribute('aria-pressed',!gap);raceFrame(raceTime)
+}
+$('gapView').onclick=()=>raceView(true);
+$('speedView').onclick=()=>raceView(false);
+$('slowRace').onclick=()=>{
+ raceScale=raceScale===1?4:1;
+ if(raceStart!==null)raceStart=performance.now()-raceTime*1000*raceScale;
+ $('slowRace').setAttribute('aria-pressed',raceScale===4);
+ $('slowRace').textContent=raceScale===1?'Замедлить ×4':'Обычная скорость'
+};
 $('timer').oninput=e=>{raceStart=null;raceFrame(+e.target.value/100)};
 $('race').onclick=()=>{
  if(raceStart!==null)raceStart=null;
- else{if(raceTime>=runLimit)raceTime=0;raceStart=performance.now()-raceTime*1000}
+ else{if(raceTime>=runLimit)raceTime=0;raceStart=performance.now()-raceTime*1000*raceScale}
  raceFrame(raceTime)
 };
 $('rewind').onclick=()=>{raceStart=null;raceFrame(0)};
 function animateDashboard(now){
  requestAnimationFrame(animateDashboard);
  if(measureStart!==null){let frac=Model.clamp((now-measureStart)/8500);setRPM(1000+frac*(Model.redline-1000));if(frac>=1)stopMeasure()}
- if(raceStart!==null){let t=Model.clamp((now-raceStart)/1000,0,runLimit);if(t>=runLimit)raceStart=null;raceFrame(t)}
+ if(raceStart!==null){let t=Model.clamp((now-raceStart)/(1000*raceScale),0,runLimit);if(t>=runLimit)raceStart=null;raceFrame(t)}
 }
 // The responsive controls need to be mounted before the first refresh.

@@ -139,7 +139,9 @@ function buildBank(angle,b){
  for(let d=0;d<=23;d++){let a=d*beta/23;path.push([0,257+31*cos(a),axes+31*sin(a)])}
  for(let d=0;d<=25;d++){let a=beta+d*(tau-2*beta)/25;path.push([0,15.5*cos(a),15.5*sin(a)])}
  for(let d=0;d<=23;d++){let a=tau-beta+d*beta/23;path.push([0,257+31*cos(a),-axes+31*sin(a)])}
- for(let j=0;j<path.length;j++){
+ // The static asset keeps solid links. The interactive rig drives the same path.
+ if(typeof animatedDrive==='function')animatedDrive(guide,path);
+ else for(let j=0;j<path.length;j++){
   let a=path[j],d=path[(j+1)%path.length],segments=Math.ceil(V(...a).distanceTo(V(...d))/7);
   for(let k=0;k<segments;k++){
    let p=V(...a).lerp(V(...d),k/segments);

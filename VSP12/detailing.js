@@ -10,6 +10,8 @@ for(const p of pistons){
  for(let i=0;i<9;i++)ring(p,steel,0,28.71,0,30+i*.96,29.88+i*.96,.05,'y',48);
 }
 for(const [i,x] of xs.entries()){
+ tube(casing,brass,[[x+40,57,9],[x+35,61,13],[x+32,68,20]],2.45,9,8);
+ cyl(casing,steel,x+40,57,9,5,9,'x',6);
  // Coil connectors with strain relief and individual wire strands.
  box(plug,black,x+21,378,-13,16,14,16,2);
  box(plug,steel,x+24,385,-13,7,2,12,.5);

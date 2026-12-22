@@ -1,5 +1,5 @@
 <aside id="setup">
-<div id="carhead"><div class="eyebrow"><em></em> VOLKSWAGEN • VII</div><h1>Golf <strong>GTI</strong></h1>
+<div id="carhead"><div class="eyebrow">VOLKSWAGEN • VII</div><h1>Golf <strong>GTI</strong></h1>
 <p>2.0 TSI <u>·</u> EA888 Gen 3</p><div class="heroCar"><img src="data:image/png;base64,@@CAR@@" id="golf" alt="Красный Volkswagen Golf GTI VII"></div></div>
 <div class="stick">
 <div id="tune" class="seg"><button class="active" data-tune="0">Сток</button><button data-tune="1">Stage 1</button><button data-tune="2">Stage 2</button><button data-tune="3">Свой</button></div>
@@ -24,10 +24,14 @@
 <section class="panel" id="limits"><div class="eyebrow"><em></em>Контроль нагрузки</div><h2>Что ограничивает тягу?</h2>
 <p id="riskIntro"></p><div id="risks"></div><button id="hot" class="outline">Проверить нагрев</button><p class="tiny" id="heatHelp">Сравните текущий вариант с пятым заездом подряд при +35 °C без усиленного охлаждения.</p></section>
 <section class="panel" id="sprint"><div class="row heading"><div><div class="eyebrow"><em></em>Golf GTI VII · 4 варианта</div><h2>Разгон 0–100 км/ч</h2></div><div class="row"><button id="rewind" class="square" title="На старт" aria-label="На старт"><i data-icon="reset"></i></button><button id="race" class="action">Начать заезд</button></div></div>
-<div class="laneGuide"><span>0 км/ч</span><span>Скорость автомобиля</span><span>100 км/ч</span></div><div id="lanes"></div>
+<div class="raceTools">
+ <div class="seg" role="group" aria-label="Шкала заезда"><button id="gapView" aria-pressed="true">Отрыв</button><button id="speedView" aria-pressed="false">Скорость</button></div>
+ <button id="slowRace" class="outline" aria-pressed="false">Замедлить ×4</button>
+</div>
+<div class="laneGuide"><span>Программа</span><span id="raceGuide"></span><span>0–100</span></div><div id="lanes"></div>
 <div class="row scrubber"><label for="timer">Время</label><input id="timer" type="range" min="0" max="650" value="0" step="1"><b id="clock">0,00 с</b></div>
 <p id="delta"></p>
-<p class="tiny">Три эталонных результата приведены по каталогу VSP. Четвёртый автомобиль использует ваши последние настройки. Положение машины на шкале показывает её расчётную скорость. После достижения 100 км/ч заезд каждой машины завершается.</p>
+<p class="tiny">Три эталонных результата приведены по каталогу VSP. Четвёртый автомобиль использует ваши последние настройки. В режиме «Отрыв» камера движется за группой. После замера машины сохраняют 100 км/ч до конца анимации. Расстояния расчётные. В режиме «Скорость» все машины финишируют у отметки 100 км/ч.</p>
 </section>
 <section class="panel" id="questions"><div class="eyebrow"><em></em>Вопросы и ответы</div><h2>Как работает чип-тюнинг</h2><div id="answers"></div></section>
 <footer><span>VSP · Golf GTI VII · Учебная модель</span><a href="https://vsperformance.ru/volkswagen/golf-gti/vii-mk1-2013-2017/2-0-tsi-220-ls/vii-mk1-2013-2017-2-0-tsi-220-ls.html" target="_blank" rel="noopener">Карточка VSP ↗</a><a href="#engine">К двигателю ↑</a></footer>
