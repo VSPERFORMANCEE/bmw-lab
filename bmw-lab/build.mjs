@@ -26,12 +26,20 @@ const ranges=[['boost','Наддув турбины',0,65,1],['cap','Огран�
 const range=([n,title,min,max,step])=>`<div class="param"><div class="row"><label for="${n}">${title}</label>${hint(n,title)}<output for="${n}" id="${n}Val"></output></div><input type="range" min="${min}" max="${max}" step="${step}" id="${n}" aria-describedby="${n}Note"><p class="note" hidden id="${n}Note">${notes[n]}</p>${['drive','pump','low','pull'].includes(n)?'<span class="subVal" id="'+n+'Live"></span>':''}</div>`
 const tabs=(id,ls,label)=>`<div class="tabs" id="${id}" role="group" aria-label="${label}">${ls.map((x,i)=>`<button data-index="${i}">${x}</button>`).join('')}</div>`
 const asset=(name,type)=>'data:'+type+';base64,'+fs.readFileSync(new URL(name,import.meta.url)).toString('base64')
+const priceUrl='https://vsperformance.ru/bmw/2er/f22-2014-2017/f22-m240i-340-ls/f22-2014-2017-f22-m240i-340-ls.html'
 const output=new URL('../output/bmw-lab/',import.meta.url)
 fs.mkdirSync(output,{recursive:true})
 fs.writeFileSync(new URL('index.html',output),`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>Симулятор тюнинга на примере BMW M240i — VSP</title>
 <meta name="description" content="Как работает чип-тюнинг? На примере BMW M240i изучите турбомотор в разрезе, измените настройки и сравните разгон до 100 км/ч со стоком, Stage 1 и Stage 2.">
-<style>/* ${read('vsp/GolosText-OFL.txt')} */ @font-face{font-family:Golos;src:url("${asset('vsp/GolosText.ttf','font/ttf')}") format("truetype");font-weight:400 900;font-display:swap}${read('style.css')}${read('vsp.css')}${read('sprint.css')}${read('loupe.css')}${read('mobile.css')}</style></head>
+<style>/* ${read('vsp/GolosText-OFL.txt')} */ @font-face{font-family:Golos;src:url("${asset('vsp/GolosText.ttf','font/ttf')}") format("truetype");font-weight:400 900;font-display:swap}${read('style.css')}${read('vsp.css')}${read('sprint.css')}${read('loupe.css')}${read('mobile.css')}
+a.priceLink{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 12px;color:#fff;background:#e3000f;border-radius:8px;font-size:15px;line-height:1.25;font-weight:600;text-align:center;text-decoration:none;touch-action:manipulation}
+a.priceLink:hover,a.priceLink:active{color:#fff;background:#bb000d;text-decoration:none}
+a.priceLink:focus-visible{outline:3px solid #192825;outline-offset:3px}
+a.priceLink svg{flex:none}
+@media(max-width:355px){a.priceLink{font-size:14px;gap:6px;padding-inline:7px}}
+#outcome .priceLink{margin-top:12px}
+</style></head>
 <body class="light">
 <header><div class="wrap"><div class="identity"><a aria-label="VSP · Тюнинг" href="https://vsperformance.ru/"><img class="VSPday" src="${asset('vsp/VSP_on_light.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"><img class="VSPnight" src="${asset('vsp/VSP_on_dark.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"></a>
 <div class="business"><a href="https://vs-performance.ru/">Сервис</a><a href="https://vsperformance.ru/">Тюнинг</a></div></div>
@@ -65,6 +73,7 @@ ${tabs('stages',['Сток','Stage 1','Stage 2'],'Выберите вариан�
 ${['Пик мощности','Пик момента'].map((name,i)=>`<div class="gain"><div class="gainLine"><span>${name}</span><b id="gain${i}"></b></div><div class="gainValue"><strong id="total${i}"></strong> ${i?'Н·м':'л. с.'}<small>Сток · ${i?'500 Н·м':'340 л. с.'}</small></div><div class="gainBar"><i id="bar${i}"></i><b></b></div></div>`).join('')}
 </div>
 <a class="toSprint" href="#sprint"><span>Расчёт 0–100 км/ч</span><b id="catalogTime"></b>${ic("arrow")}</a>
+<a class="priceLink" href="${priceUrl}" target="_blank" rel="noopener">Узнать стоимость тюнинга<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <div class="tryIt"><div class="row"><h3>Измените условия</h3><button id="undoScenario" hidden>Вернуть</button></div>
 <div id="scenarios" role="group" aria-label="Изменить условия">
 <button aria-pressed="false">${ic('gasoline')}<span>Бензин<b>АИ-95</b></span></button>
@@ -82,7 +91,7 @@ ${['Пик мощности','Пик момента'].map((name,i)=>`<div class=
 <div id="sprintLanes"></div>
 <div class="spScrub"><label for="sprintTime">Время от старта</label><input id="sprintTime" type="range" min="0" max="440" value="0" step="1"><output id="sprintClock" for="sprintTime">0,00 с</output></div>
 <div class="spSummary"><span id="clientConditions"></span><b id="sprintResult"></b></div>
-<p class="spNote">Сток, Stage 1 и Stage 2 — данные для BMW M240i из <a href="https://vsperformance.ru/bmw/2er/f22-2014-2017/f22-m240i-340-ls/f22-2014-2017-f22-m240i-340-ls.html" rel="noopener" target="_blank">каталога VSP</a>. В строке «Ваш вариант» показан расчёт для той же машины с выбранными настройками.</p>
+<p class="spNote">Сток, Stage 1 и Stage 2 — данные для BMW M240i из <a href="${priceUrl}" rel="noopener" target="_blank">каталога VSP</a>. В строке «Ваш вариант» показан расчёт для той же машины с выбранными настройками.</p>
 <span role="status" id="raceNotice"></span></section>
 <aside class="panel setup" id="settings">
 <button class="mini" id="mini" data-hint="risk"><span id="miniP"></span><span id="miniT"></span><span id="miniTime"></span><span id="miniR"></span></button>
