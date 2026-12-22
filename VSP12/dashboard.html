@@ -1,0 +1,35 @@
+<aside id="setup">
+<div id="carhead"><div class="eyebrow"><em></em> VOLKSWAGEN • VII</div><h1>Golf <strong>GTI</strong></h1>
+<p>2.0 TSI <u>·</u> EA888 Gen 3</p><div class="heroCar"><img src="data:image/png;base64,@@CAR@@" id="golf" alt="Красный Volkswagen Golf GTI VII"></div></div>
+<div class="stick">
+<div id="tune" class="seg"><button class="active" data-tune="0">Сток</button><button data-tune="1">Stage 1</button><button data-tune="2">Stage 2</button><button data-tune="3">Свой</button></div>
+<div class="stats"><div><b id="power">220</b> <small>л. с.</small><span>Мощность</span></div><div><b id="torque">350</b> <small>Н·м</small><span>Момент</span></div><div><b id="accel">6,5</b> <small>с</small><span>0–100 км/ч</span></div></div>
+<button id="state"><span class="lamp"></span><span id="stateTxt"></span><span class="space"></span><i data-icon="right"></i></button></div>
+<div class="tabs"><button class="active" id="settingsTab">Настройки</button><button id="partsTab">Узлы двигателя</button><span class="space"></span><button id="resetTune" title="Сбросить настройки" aria-label="Сбросить настройки"><i data-icon="reset"></i></button></div>
+<div id="params">
+<div class="legendRisk"><i></i> Снижен запас <i></i> Зона риска <button id="riskInfo" aria-label="Что означают цветные полоски?" class="help">?</button></div><div id="mainSliders"></div><div id="options"></div>
+<details id="more"><summary>Подача топлива, тяга и потери</summary><div id="extra"></div></details>
+<p class="tiny">Параметры заданы в условной шкале симулятора. После изменения ваш вариант сохраняется в этом браузере.</p>
+</div>
+<div id="explainer" hidden>@@EXPLAIN@@<button class="outline" id="backSetup">Вернуться к настройкам</button></div>
+</aside>
+</main>
+<div class="tail">
+<section id="plot" class="panel">
+<div class="row heading"><div><div class="eyebrow"><em></em>Замер двигателя</div><h2>Мощность и момент</h2></div><button id="sweep" class="action">Запустить замер</button></div>
+<div class="row keys"><button id="lineP" aria-pressed="true"><i></i>Мощность, л. с.</button><button id="lineT" aria-pressed="true"><i></i>Момент, Н·м</button><button id="lineStock" aria-pressed="true"><i></i>Сток</button></div>
+<div class="graph"><svg id="chart" role="img" aria-label="Мощность и крутящий момент от оборотов"></svg><input id="chartRpm" aria-label="Обороты на графике" type="range" min="1000" max="7000" step="20" value="2400"></div>
+<div class="under"><span id="gRpm"></span><span id="gPower"></span><span id="gTorque"></span><span id="gWheel"></span></div><p class="tiny">Проведите по графику, чтобы выбрать обороты. Линии показывают расчётную форму кривых при полной нагрузке. Пики трёх эталонных вариантов взяты из каталога VSP.</p>
+</section>
+<section class="panel" id="limits"><div class="eyebrow"><em></em>Контроль нагрузки</div><h2>Что ограничивает тягу?</h2>
+<p id="riskIntro"></p><div id="risks"></div><button id="hot" class="outline">Проверить нагрев</button><p class="tiny" id="heatHelp">Сравните текущий вариант с пятым заездом подряд при +35 °C без усиленного охлаждения.</p></section>
+<section class="panel" id="sprint"><div class="row heading"><div><div class="eyebrow"><em></em>Golf GTI VII · 4 варианта</div><h2>Разгон 0–100 км/ч</h2></div><div class="row"><button id="rewind" class="square" title="На старт" aria-label="На старт"><i data-icon="reset"></i></button><button id="race" class="action">Начать заезд</button></div></div>
+<div class="laneGuide"><span>0 км/ч</span><span>Скорость автомобиля</span><span>100 км/ч</span></div><div id="lanes"></div>
+<div class="row scrubber"><label for="timer">Время</label><input id="timer" type="range" min="0" max="650" value="0" step="1"><b id="clock">0,00 с</b></div>
+<p id="delta"></p>
+<p class="tiny">Три эталонных результата приведены по каталогу VSP. Четвёртый автомобиль использует ваши последние настройки. Положение машины на шкале показывает её расчётную скорость. После достижения 100 км/ч заезд каждой машины завершается.</p>
+</section>
+<section class="panel" id="questions"><div class="eyebrow"><em></em>Вопросы и ответы</div><h2>Как работает чип-тюнинг</h2><div id="answers"></div></section>
+<footer><span>VSP · Golf GTI VII · Учебная модель</span><a href="https://vsperformance.ru/volkswagen/golf-gti/vii-mk1-2013-2017/2-0-tsi-220-ls/vii-mk1-2013-2017-2-0-tsi-220-ls.html" target="_blank" rel="noopener">Карточка VSP ↗</a><a href="#engine">К двигателю ↑</a></footer>
+</div>
+<dialog id="help"><button id="dismiss" aria-label="Закрыть"><i data-icon="close"></i></button><h2 id="helpTitle"></h2><p id="helpText"></p><button id="jump" class="outline">Показать узел</button></dialog>

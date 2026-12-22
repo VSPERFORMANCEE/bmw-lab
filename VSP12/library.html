@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>12 двигателей · Атлас моторов VSP</title><style>@@CSS@@</style></head>
+<body>
+<header><img alt="VSP" src="data:image/svg+xml;base64,@@LOGO@@"><span class="division"></span><strong>Атлас моторов</strong><a class="gallery" href="index.html">Все модели</a><span class="space"></span><a href="Golf-GTI.html">Симулятор GTI ↗</a><button id="info" class="simple" title="О модели" aria-label="О модели"><i data-icon="info"></i><span>О модели</span></button><button id="full" title="На весь экран" aria-label="На весь экран"><i data-icon="full"></i></button></header>
+<main>
+<section id="lab">
+<div id="stage" tabindex="0" aria-label="Модель двигателя. Стрелки для поворота, плюс и минус для масштаба, пробел для паузы.">
+<div id="loading">Собираем двигатель…</div>
+<div class="topline">
+<div id="mode" class="seg"><button data-mode="cut" class="active">Разрез</button><button data-mode="open">Механика</button><button data-mode="outside">Корпус</button><button data-mode="apart">Разборка</button></div>
+</div><div id="pins"></div><div id="cam"><button id="home" class="square" title="Исходный ракурс" aria-label="Исходный ракурс"><i data-icon="reset"></i></button><button id="zin" class="square" title="Приблизить" aria-label="Приблизить"><i data-icon="plus"></i></button><button id="zout" class="square" title="Отдалить" aria-label="Отдалить"><i data-icon="minus"></i></button></div>
+<div id="hint"><i data-icon="orbit"></i> Вращайте модель или выберите цилиндр</div>
+<div id="fallback" hidden><img alt="Разрез EA888" src="3D/R4.webp"><p>Статичный вид. Для вращения включите WebGL в браузере.</p></div>
+</div>
+<div id="drive">
+<div class="transport"><button id="play" aria-label="Пауза"><i data-icon="pause"></i></button><div class="rp"><b id="rpmText">2 400</b> <span>об/мин</span></div><input id="rpm" aria-label="Обороты двигателя" type="range" min="800" max="6500" step="100" value="2400"><select id="slow" aria-label="Замедление анимации" title="Замедление"><option value="30">1 : 30</option><option value="60" selected>1 : 60</option><option value="120">1 : 120</option><option value="240">1 : 240</option></select></div>
+<div class="scrub"><span>Цикл <b id="angle">0°</b></span><input id="cycle" type="range" min="0" max="720" value="0" step="1" aria-label="Угол поворота коленвала"><span>720°</span></div>
+</div></section>
+<aside>
+<div class="eyebrow"><em></em> 12 компоновок</div>
+<div id="motors"></div>
+<div class="sheet"><h1 id="family"></h1><p id="subtitle"></p>
+<div class="stats"><div><b id="num"></b><span>Цилиндров</span></div><div><b id="rows"></b><span>Рядов</span></div><div><b id="interval"></b><span>Интервал</span></div></div>
+<p id="note"></p>
+<div class="sectionLabel">Ракурс</div>
+<div id="angles" class="seg"><button data-angle="auto" class="active">Общий</button><button data-angle="end">С торца</button><button data-angle="top">Сверху</button></div>
+<div id="banks"></div>
+<div class="sectionLabel">Порядок работы</div>
+<div id="order"></div><p id="cycleinfo"></p>
+<div id="files"><a id="glb">Скачать GLB ↓</a><a id="blend">Blender ↓</a></div>
+</div></aside></main>
+<dialog id="about"><button id="close" aria-label="Закрыть"><i data-icon="close"></i></button><h2>Как читать атлас</h2>
+<p>Выберите одну из 12 схем. Нажмите номер цилиндра, чтобы приблизить его и проследить за тактами. Нажмите повторно для возврата к общему плану. Для сравнения удобно поставить движение на паузу и провести по шкале цикла.</p>
+<p>Подсветка в камере показывает рабочий ход, выпуск, впуск и сжатие. Цвет условный. Оранжевый номер отмечает рабочий ход. На многоцилиндровом двигателе он может идти сразу в нескольких цилиндрах.</p>
+<p>Все модели бензиновые, четырёхтактные. Углы, геометрия, порядок работы и нумерация выбраны для демонстрации принципа. Для рядов V и B отсчёт идёт по одному ряду, затем по другому. В узкоугольных группах цилиндры пронумерованы поочерёдно. Модель не заменяет заводскую документацию.</p>
+<p>Цифры охвата относятся к предварительной классификации 3 165 карточек VSP. Точные индексы и комплектации требуют проверки. У разных моторов одной схемы различаются газораспределение, система питания и наддув.</p>
+<a href="Golf-GTI.html">Открыть подробный EA888 и симулятор ↗</a></dialog>
+<script>@@THREE@@</script><script>@@APP@@</script></body></html>

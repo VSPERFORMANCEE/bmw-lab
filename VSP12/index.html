@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EA888 Gen 3 · Моторная лаборатория VSP</title><style>@@CSS@@</style></head>
+<body>
+<header><img alt="VSP" src="data:image/svg+xml;base64,@@LOGO@@"><span class="division"></span><strong>Моторная лаборатория</strong><span class="space"></span><button id="info" class="simple" title="О модели" aria-label="О модели"><i data-icon="info"></i><span>О модели</span></button><button id="full" title="На весь экран" aria-label="На весь экран"><i data-icon="full"></i></button></header>
+<main>
+<section id="lab">
+<div id="stage" tabindex="0" aria-label="Модель двигателя. Стрелки для поворота, плюс и минус для масштаба, пробел для паузы.">
+<div id="loading">Собираем двигатель…</div>
+<div class="topline">
+<div id="mode" class="seg"><button data-mode="cut" class="active">Разрез</button><button data-mode="outside">Снаружи</button><button data-mode="apart">Разборка</button></div>
+<button id="markers" class="square active" title="Показать или скрыть метки" aria-label="Метки узлов" aria-pressed="true"><i data-icon="pin"></i></button></div>
+<div id="pins"></div><button id="solo" hidden>Только узел</button><label id="glass" hidden>Корпус <input id="opacity" aria-label="Непрозрачность корпуса" type="range" min="0" max="100" step="5" value="100"><span id="op">100%</span></label>
+<div id="cam"><button id="home" class="square" title="Исходный ракурс" aria-label="Исходный ракурс"><i data-icon="reset"></i></button><button id="zin" class="square" title="Приблизить" aria-label="Приблизить"><i data-icon="plus"></i></button><button id="zout" class="square" title="Отдалить" aria-label="Отдалить"><i data-icon="minus"></i></button></div>
+<div id="hint"><i data-icon="orbit"></i> Вращайте модель и нажимайте на детали</div>
+<div id="fallback" hidden><img alt="Разрез EA888" src="data:image/webp;base64,@@PREVIEW@@"><p>Статичный вид. Для вращения включите WebGL в браузере.</p></div>
+</div>
+<div id="drive">
+<div class="transport"><button id="play" aria-label="Пауза"><i data-icon="pause"></i></button><div class="rp"><b id="rpmText">2 400</b> <span>об/мин</span></div><input id="rpm" aria-label="Обороты двигателя" type="range" min="800" max="6500" step="100" value="2400"><select id="slow" aria-label="Замедление анимации" title="Замедление"><option value="30">1 : 30</option><option value="60" selected>1 : 60</option><option value="120">1 : 120</option><option value="240">1 : 240</option></select></div>
+<div class="scrub"><span>Цикл <b id="angle">0°</b></span><input id="cycle" type="range" min="0" max="720" value="0" step="1" aria-label="Угол поворота коленвала"><span>720°</span></div>
+</div></section>
+<aside>
+<div class="eyebrow"><em></em> VOLKSWAGEN GOLF GTI VII</div>
+<h1>EA888 <span>Gen 3</span></h1>
+<p class="subtitle">2.0 TSI <u>·</u> 1 984 см³ <u>·</u> 4 цилиндра</p>
+<div id="tune" class="seg"><button class="active" data-tune="0">Сток</button><button data-tune="1">Stage 1</button><button data-tune="2">Stage 2</button></div>
+<div class="stats"><div><b id="power">220</b> <small>л. с.</small><span>Мощность</span></div><div><b id="torque">350</b> <small>Н·м</small><span>Момент</span></div><div><b id="accel">6,5</b> <small>с</small><span>0–100 км/ч</span></div></div>
+<hr>
+<div class="sectionLabel">Узлы двигателя <div class="space"></div><button id="prev" title="Предыдущий узел" aria-label="Предыдущий узел"><i data-icon="left"></i></button><button id="next" title="Следующий узел" aria-label="Следующий узел"><i data-icon="right"></i></button></div>
+<div class="choose"><select id="part" aria-label="Выбор узла"></select><i data-icon="down"></i></div>
+<p id="desc"></p>
+<div class="tuning"><strong id="topic"></strong><p id="effect"></p></div>
+<div class="phases"><div class="sectionLabel">Цилиндры <div class="space"></div><span>1 – 3 – 4 – 2</span></div><div id="phase"></div></div>
+</aside>
+</main>
+<dialog id="about"><button id="close" aria-label="Закрыть"><i data-icon="close"></i></button><h2>О модели</h2>
+<p>Учебная реконструкция EA888 третьего поколения для Golf GTI VII 2.0 TSI. Диаметр цилиндра 82,5 мм, ход 92,8 мм. Кинематика поршней, шатунов и коленвала связана. Распредвалы делают один оборот за два оборота коленвала.</p>
+<p>Потяните нижнюю шкалу, чтобы остановиться на нужном градусе цикла. В режиме «Снаружи» можно убрать непрозрачность корпуса. Выберите узел и нажмите «Только узел», чтобы скрыть соседние детали. Для обзора вращайте модель пальцем или мышью. Масштаб меняется щипком и колесом. Двумя пальцами или правой кнопкой можно сдвинуть камеру.</p>
+<p>Пики мощности, момента и время разгона взяты из каталога VSP для этой версии. Регулятор оборотов меняет скорость механизма. В режиме 1 : 60 одна секунда работы показана за минуту.</p>
+<p>Подача топлива, цвет газов, интенсивность сгорания, фазы клапанов и скорость турбины показаны условно. Визуализирован непосредственный впрыск. Геометрия отливок и расположение навесных узлов упрощены. Модель не предназначена для ремонта или калибровки ЭБУ.</p>
+<a target="_blank" rel="noopener" href="https://vsperformance.ru/volkswagen/golf-gti/vii-mk1-2013-2017/2-0-tsi-220-ls/vii-mk1-2013-2017-2-0-tsi-220-ls.html">Показатели программ VSP ↗</a><a target="_blank" rel="noopener" href="https://www.volkswagen-newsroom.com/en/new-golf-gti-international-press-presentation-2976">Техническое описание Volkswagen ↗</a></dialog>
+<script>@@LIB@@</script><script>@@APP@@</script></body></html>

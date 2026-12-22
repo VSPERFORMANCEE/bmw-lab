@@ -1,0 +1,37 @@
+// Build the engine pages beside the existing BMW simulator.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const out = path.resolve(__dirname, '../output');
+const dest = path.join(out, 'bmw-lab/engines');
+const assets = path.join(__dirname, '3D');
+for (const args of [
+  ['build.cjs', '--audit'], ['build.cjs'], ['library.cjs', 'test'],
+  ['verify.cjs'], ['scaffold.cjs'], ['library.cjs', 'web'],
+  ['gtibuild.cjs'], ['gallery.cjs']
+]) execFileSync(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
+
+fs.mkdirSync(path.join(dest, '3D'), {recursive: true});
+for (const page of ['VSP12/index.html', 'VSP12/Golf-GTI.html', 'VSP12/Motors.html', 'EA888/EA888.html']) {
+  const src = path.join(out, page);
+  assert(!/@@[A-Z]+@@/.test(fs.readFileSync(src, 'utf8')), page);
+  fs.copyFileSync(src, path.join(dest, path.basename(page)));
+}
+const gallery = fs.readFileSync(path.join(dest, 'index.html'), 'utf8');
+const keys = new Set(Array.from(gallery.matchAll(/Motors\.html#([A-Z0-9]+)/g), m => m[1]));
+assert.equal(keys.size, 12);
+for (const key of [...keys, 'EA888']) {
+  for (const ext of key === 'EA888' ? ['glb', 'blend'] : ['webp', 'glb', 'blend']) {
+    const file = key + '.' + ext;
+    const src = path.join(assets, file);
+    const bytes = fs.readFileSync(src);
+    if (ext === 'glb') {
+      assert.equal(bytes.toString('ascii', 0, 4), 'glTF', file);
+      assert.equal(bytes.readUInt32LE(8), bytes.length, file);
+    } else if (ext === 'webp') assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file);
+    else assert(bytes.length > 500000, file);
+    fs.copyFileSync(src, path.join(dest, '3D', file));
+  }
+}
+console.log('Pages ready:', dest);

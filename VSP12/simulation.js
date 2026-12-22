@@ -1,0 +1,137 @@
+const Model=(()=>{
+// VSP catalogue for the Volkswagen Golf GTI VII. The RPM anchors below are illustrative.
+const catalog=[
+ {name:'Сток',hp:220,nm:350,seconds:6.5},
+ {name:'Stage 1',hp:310,nm:450,seconds:5.6},
+ {name:'Stage 2',hp:330,nm:480,seconds:5.4}
+];
+const presets=[
+ {boost:0,advance:0,mix:0,fuel:98,air:20,kit:0},
+ {boost:32,advance:2,mix:3,fuel:98,air:20,kit:0},
+ {boost:46,advance:3,mix:5,fuel:98,air:20,kit:1}
+].map((s,i)=>({...s,cap:catalog[i].nm,cool:s.kit,pull:1,pump:100,low:0,drive:14}));
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)),pos=x=>Math.max(0,x);
+function smooth(x){x=clamp(x);return x*x*(3-2*x)}
+const K=60*735.49875/(2*Math.PI);
+function hermite(x,a,b,u,v,du=0,dv=0){
+ const t=(x-a)/(b-a);
+ return u+(v-u)*smooth(t)+(b-a)*t*(1-t)*((1-t)*du-t*dv)
+}
+function reference(r,i){
+ const cap=catalog[i].nm,peak=catalog[i].hp,top=[4500,5420,5520][i],end=[4400,3900,3860][i],start=[1500,1980,2060][i];
+ if(r<start)return i?reference(r,0)+(cap-350)*smooth((r-1250)/(start-1250)):hermite(r,1000,start,162,cap,.28,0);
+ if(r<=end)return cap;
+ const p0=cap*end/K;
+ // Exponential ease-out avoids overshooting the published maximum.
+ let hp=r<top?peak-(peak-p0)*Math.pow((top-r)/(top-end),(top-end)*cap/K/(peak-p0)):
+ r<=6200?peak:hermite(r,6200,7000,peak,peak*.88,0,-.055);
+ return hp*K/r
+}
+function compute(s,r){
+ const {boost:b,cap,advance:a,mix:m,fuel:f,air,kit,cool=kit,pull=1,pump=100,low=0,drive=14}=s;
+ const effort=smooth((r-1000)/1500),hi=smooth((r-3500)/2900);
+ const b1=Math.min(b/32,1),b2=pos(b-32)/14,extra=pos(b-46);
+ const need=2*b1+b2, enrichment=3*b1+2*b2;
+ const soak=(pull-1)*(cool?2.45:5.8)*(.65+.35*b/46);
+ const heat=air+10+soak+(8+b*.34)*(cool?.55:1)*(.35+.65*hi)*effort;
+ const temp=pos(heat-50);
+ const thin=pos(enrichment-m-1.6),flow=pos(b-(kit?48:32));
+ const knock=pos(a+(b-46)*.040+(98-f)*.83+temp*.12+thin*.51-3.5);
+ // Warn when the selected torque cap allows more than the reference
+ // curve for this boost. This isn't a mechanical gearbox rating.
+ const nominal=catalog[0].nm+(catalog[1].nm-catalog[0].nm)*b1+(catalog[2].nm-catalog[1].nm)*Math.min(1,b2);
+ const stress=pos(Math.min(cap,nominal+19*b1+17*b2)-nominal)/20;
+ const stock=reference(r,0),one=reference(r,1),two=reference(r,2);
+ const base=stock+b1*(one-stock)+b2*pos(two-one);
+ const request=base+effort*(b1*19+b2*17)*(1-smooth((r-3000)/780));
+ const lowCut=low*.01*(1-smooth((r-1900)/1500));
+ const target=Math.min(cap,request)*(1-lowCut);
+ const utilization=target*r/K*(1+m/100)/(358*pump/100);
+ const deficit=pos(utilization-1);
+ const risks=[
+ ['Предел подачи топлива',deficit/.1,'Расчётная потребность превышает доступную подачу. Модель снижает нагрузку. На машине проверяют, совпадает ли фактическое давление в рампе с заданным.'],
+ ['Детонация',knock/3.3,'Высокое давление, ранняя искра и низкое октановое число повышают риск детонации. В модели ЭБУ сдвигает искру позже и снижает нагрузку.'],
+ ['Нехватка топлива',thin/3.6,'При таком запросе воздуха обогащения мало. Растёт тепловая нагрузка на поршень и выпуск. В модели ЭБУ ограничивает момент.'],
+ ['Пропускная способность',flow/12,'Запрос наддува превышает возможности выбранной комплектации в модели. На высоких оборотах растут потери и нагрев.'],
+ ['Горячий впуск',temp/19,'Нагретый воздух менее плотный. Запас до детонации уменьшается, поэтому ЭБУ может снизить нагрузку. Сравните с усиленным охлаждением.'],
+ ['Нагрузка на трансмиссию',stress,'Для выбранного наддува лимит допускает момент выше базовой кривой. Это повышает нагрузку на трансмиссию. Реальный допустимый момент зависит от коробки и её состояния.'],
+ ['Избыток топлива',pos(m-enrichment-2)/6,'Лишнее топливо не даёт дополнительного воздуха. Слишком богатая смесь ухудшает сгорание и снижает отдачу.'],
+ ['Поздняя искра',pos(need-a-2)/5,'Когда смесь загорается слишком поздно, часть энергии уходит в выпуск. Момент падает, а тепловая нагрузка на выпуск растёт.']
+ ].sort((a,b)=>b[1]-a[1]);
+ const loss=clamp((knock*.024+thin*.024+temp*.003+flow*(.002+.005*hi)+extra*.003+pos(need-a)*.011+pos(m-enrichment)*.009)*effort,0,.49);
+ const airDensity=1-clamp((air-20)*.0015+soak*.001,0,.1);
+ const torque=target*(1-loss)*airDensity/Math.max(1,utilization);
+ return {r,torque,lowCut,target,utilization,wheelPower:torque*r/K*(1-drive/100),power:torque*r/K,heat,risks,loss,knock:knock*effort,limited:request>cap+.1,flow:torque*r/(K*catalog[2].hp)}
+}
+function curve(s){
+ const points=Array.from({length:301},(_,i)=>compute(s,1000+i*20));
+ const peak=k=>points.reduce((a,b)=>b[k]>a[k]?b:a);
+ const risks=points[300].risks.map(row=>points.reduce((best,p)=>{const a=p.risks.find(t=>t[0]===row[0]);return a[1]>best[1]?a:best},row)).sort((a,b)=>b[1]-a[1]);
+ return {points,hp:peak('power'),nm:peak('torque'),risks,level:risks[0][1]>=1?2:risks[0][1]>.08?1:0}
+}
+return {catalog,presets,compute,curve,clamp,smooth,K}
+})();
+
+
+
+// Relative acceleration model. Integrate time per km/h using delivered
+// wheel torque, gear leverage and short shift interruptions. The gear
+// windows and heat compensation are illustrative, not gearbox telemetry.
+const Acceleration=(()=>{
+ const shifts=[44,73],cut=.12;
+ function rpm(v){
+  return v<44?Math.max(1700,150*v):v<73?92*v:63*v
+ }
+ function trace(curve,s){
+  const times=[0],distances=[0];
+  const airFactor=Math.pow((273.15+s.air)/293.15,.32);
+  for(let i=1;i<=100;i++){
+   const v=i-.5,x=(rpm(v)-1000)/20,j=Math.floor(x);
+   const p=curve.points[j],next=curve.points[j+1];
+   const wheelTorque=(p.torque+(next.torque-p.torque)*(x-j))*(1-s.drive/100);
+   const ratio=v<44?150:v<73?92:63;
+   const dt=airFactor*1900/(ratio*wheelTorque);
+   times.push(times[i-1]+dt);
+   distances.push(distances[i-1]+v*dt/3.6)
+  }
+  return {times,distances,total:times[100]}
+ }
+ const bases=Model.presets.map(s=>trace(Model.curve(s),s));
+ const refs=Model.catalog.map(o=>o.seconds);
+ function estimate(curve,s){
+  const raw=trace(curve,s),t=raw.total;
+  // Continuous piecewise calibration against all three VSP reference times.
+  const a=t>=bases[1].total?0:1,b=a+1;
+  const u=(t-bases[a].total)/(bases[b].total-bases[a].total);
+  const target=t>bases[0].total?refs[0]*t/bases[0].total:
+   t<bases[2].total?refs[2]*t/bases[2].total:refs[a]+(refs[b]-refs[a])*u;
+  const seconds=Math.round(target*100)/100;
+  const scale=(seconds-shifts.length*cut)/t;
+  const steps=[{at:0,v:0,metres:0}];
+  let lost=0,coast=0;
+  for(let i=1;i<=100;i++){
+   const at=raw.times[i]*scale+lost;
+   const metres=raw.distances[i]*scale+coast;
+   steps.push({at:i===100?seconds:at,v:i,metres});
+   if(shifts.includes(i)){
+    lost+=cut;coast+=i*cut/3.6;
+    steps.push({at:at+cut,v:i,metres:metres+i*cut/3.6})
+   }
+  }
+  return {seconds,steps}
+ }
+ function point(profile,time){
+  const {seconds,steps}=profile;
+  const done=time>=seconds,t=Model.clamp(time,0,seconds);
+  let lo=0,hi=steps.length-1;
+  while(hi-lo>1){
+   const mid=(hi+lo)>>1;
+   if(steps[mid].at<=t)lo=mid;else hi=mid
+  }
+  const a=steps[lo],b=steps[hi],f=(t-a.at)/(b.at-a.at);
+  const speed=done?100:a.v+(b.v-a.v)*f;
+  return {speed,done,rpm:Math.round((a.v===b.v?rpm(a.v-.01)*(1-f)+rpm(b.v)*f:rpm(speed))/10)*10,
+    metres:a.metres+(b.metres-a.metres)*f}
+ }
+ return {estimate,point}
+})();
