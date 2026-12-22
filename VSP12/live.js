@@ -186,14 +186,14 @@ function live(){
   for(let id of ['cp','ct']){$(id).setAttribute('cx',k);$(id).setAttribute('cy',id==='cp'?yP(p.power):yT(p.torque))}
  }
  Object.assign(engineFX,fxFor(CAR,config,p));
- updateProcess(p);
+ updateProcess(p);phoneMonitor?.update(p);
  $('tele').className=p.heat>60?'hot':'';dirty=true;
 }
 function setRPM(v){rpm=Model.clamp(Math.round(v/20)*20,1000,Model.redline);$('rpm').value=rpm;$('rpmText').textContent=fmt(rpm);range('rpm');live()}
 $('rpm').oninput=e=>{stopMeasure();setRPM(+e.target.value)};
 $('chartRpm').oninput=e=>{stopMeasure();setRPM(+e.target.value)};
 function stopMeasure(){
- measureStart=null;$('pull').textContent='Замер';$('sweep').textContent=phoneView.matches?'Замер':'Запустить замер'
+ measureStart=null;phoneMonitor?.syncButtons();$('pull').textContent='Замер';$('sweep').textContent=phoneView.matches?'Замер':'Запустить замер'
 }
 function measure(){
  if(measureStart!==null){stopMeasure();return}

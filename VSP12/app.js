@@ -23,6 +23,7 @@ const keys=Object.keys(parts),programs=[[220,350,'6,5',1],[310,450,'5,6',1.31],[
 for(let k of keys)$('part').add(new Option(parts[k][0],k));
 let mode='cut',selected='all',tune=0,angle=82,rot=0,rpm=2400,slow=60,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,pinsOn=true;
 let cam={yaw:-28,pitch:10,zoom:1,center:V(14,118,0),apart:0},goal={...cam,center:cam.center.clone()};
+let phoneMonitor;
 let W,H,renderer,scene,camera,screenFX,shadow,dirty=true,stage=$('stage'),lastFrame,still=0;
 function textInfo(){
  let a=programs[tune],p=parts[selected];
@@ -131,6 +132,8 @@ function frame(now){
  if(playing){
   angle=(angle+dt*6*rpm/slow)%720;rot+=dt*6*rpm/slow*rad*(2.15+.9*tune+rpm/4200)
  }
+ if(phoneMonitor?.active){phoneMonitor.draw();return}
+ phoneMonitor?.leave();
  for(let g of Object.values(layers))g.position.set(...g.userData.move).multiplyScalar(cam.apart);
  intake.position.x=370*cam.apart;intake.position.z=235*cam.apart;shadow.position.y=-169-138*cam.apart;
  let st=runMotor(angle,rot,typeof CAR==='undefined'?1984:CAR.cc);gases(st,programs[tune][3],rpm/6500);readout(st);
@@ -140,6 +143,7 @@ function frame(now){
  let target=cam.center.clone();target.y+=span*(W<600?12:11)/H;
  camera.position.copy(target).addScaledVector(V(sin(a)*cos(b),sin(b),cos(a)*cos(b)),d);camera.lookAt(target);camera.updateMatrixWorld();
  project();if(screenFX)screenFX.draw();else renderer.render(scene,camera)
+ if(phoneMonitor?.visible)phoneMonitor.copy()
 }
 function interact(){
  const c=renderer.domElement,ptr=new Map();let start=null,dist=0,mid=null;

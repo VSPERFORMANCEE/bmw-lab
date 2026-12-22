@@ -30,7 +30,7 @@ app="const phoneView=matchMedia('(max-width:950px)');let engineVisible=true,imme
 app=app.replace(/programs=\[\[220.*?\];/,"programs=Model.catalog.map(c=>[c.hp,c.nm,c.seconds]);")
  .replace('a[0]-220','a[0]-programs[0][0]').replace('a[1]-350','a[1]-programs[0][1]')
  .replace('heatMaterials(st)','heatMaterials(st);processFrame(st,angle,rpm,engineFX)')
- .replace('if(!engineVisible)return;','if(!engineVisible||comparing)return;');
+ .replace('if(!engineVisible)return;','if(comparing||(!engineVisible&&!phoneMonitor?.visible))return;');
 app=app.replace("tune===3?'Ваш вариант':tune?('Stage '+tune","tune===personal?'Ваш вариант':tune?(Model.catalog[tune].name")
  .replace('tune>0&&tune<3?', 'tune>0&&tune<personal?').replace('][tune]:p[2]','][Math.min(tune,2)]:p[2]');
 const fleet=require('./fleet.cjs');

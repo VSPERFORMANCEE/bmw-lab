@@ -123,6 +123,113 @@ for(const [k,label] of controls){
  };
  const minus=adjust(-1),plus=adjust(1);wrap.append(minus,input,plus);precise.push({input,minus,plus})
 }
+// The setup panel shares the engine, crank angle and WebGL context with the full view.
+// When the full view is offscreen render only the compact view at its own resolution.
+function makeMonitor(){
+ const panel=document.createElement('div'),stick=$('tune').parentElement;
+ panel.id='tuneMonitor';
+ panel.innerHTML='<button id="detailView" aria-pressed="false" aria-label="Увеличить цилиндры">'+
+  '<canvas aria-hidden="true"></canvas><span></span></button>'+
+  '<div class="readings"><label class="miniSpeed" for="tuneRpm"><b id="miniRpm"></b> об/мин</label>'+
+  '<input type="range" min="1000" max="'+Model.redline+'" step="20" id="tuneRpm" aria-label="Обороты при настройке">'+
+  '<div class="miniGauge"><span>Впуск</span><strong id="miniTemp"></strong></div>'+
+  '<i id="miniHeat"></i><div class="miniGauge"><span>'+(CAR.diesel?'Жёсткое сгорание':'Риск детонации')+'</span></div><i id="miniKnock"></i>'+
+  '<div class="miniActions"><button id="miniPlay"></button><button id="miniPull">Замер</button></div></div>';
+ $('tune').after(panel);stick.classList.add('withMonitor');
+ const canvas=panel.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true});
+ const mini=$('detailView'),play=$('miniPlay'),pull=$('miniPull');
+ const speed=$('tuneRpm');
+ speed.oninput=()=>{stopMeasure();setRPM(+speed.value)};
+ let zoomed=false,independent=false,lastPlaying,visible=false;
+ function viewLabel(){
+  mini.setAttribute('aria-pressed',zoomed);
+  mini.setAttribute('aria-label',zoomed?'Показать весь мотор':'Увеличить цилиндры');
+  mini.querySelector('span').innerHTML=icon(zoomed?'minus':'plus')+(zoomed?'Весь мотор':'Цилиндры')
+ }
+ mini.onclick=()=>{zoomed=!zoomed;viewLabel();dirty=true};
+ viewLabel();
+ play.onclick=()=>{$('play').click();syncButtons()};
+ pull.onclick=()=>{measure();syncButtons()};
+ function syncButtons(){
+  if(lastPlaying!==playing){
+   lastPlaying=playing;play.innerHTML=icon(playing?'pause':'play');
+   play.setAttribute('aria-label',playing?'Приостановить мотор':'Запустить мотор')
+  }
+  const running=measureStart!==null;
+  if(pull.classList.contains('measuring')!==running){
+   pull.classList.toggle('measuring',running);pull.textContent=running?'Стоп':'Замер'
+  }
+ }
+ function update(p){
+  if(!phoneView.matches)return;
+  syncButtons();
+  $('miniRpm').textContent=fmt(rpm);
+  speed.value=rpm;range('tuneRpm');
+  $('miniTemp').textContent=fmt(p.heat)+' °C';
+  panel.classList.toggle('hotIntake',p.heat>50);
+  panel.classList.toggle('knocking',p.knock>.15);
+  $('miniHeat').style.setProperty('--reading',Math.round(Model.clamp((p.heat-15)/65)*100)+'%');
+  $('miniKnock').style.setProperty('--reading',Math.round(engineFX.knock*100)+'%')
+ }
+ function leave(){
+  if(!independent)return;
+  independent=false;layout();resize();lastFrame=0
+ }
+ function show(on){
+  if(visible===on)return;
+  visible=on;if(!visible)leave();
+  dirty=true;lastFrame=0
+ }
+ function size(){
+  const ratio=min(devicePixelRatio,1.65),w=Math.round(mini.clientWidth*ratio),h=Math.round(mini.clientHeight*ratio);
+  if(!w||!h)return;
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;dirty=true}
+  $('setup').style.setProperty('--monitor-offset',stick.offsetHeight+6+'px')
+ }
+ const observer=new ResizeObserver(size);observer.observe(mini);observer.observe(stick);
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>show(entry.isIntersecting)).observe(mini);
+ else{
+  const check=()=>{const r=mini.getBoundingClientRect();show(r.width>0&&r.top<innerHeight&&r.bottom>0)};
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check()
+ }
+ function copy(){
+  const source=renderer.domElement,w=canvas.width,h=canvas.height;
+  const scale=min(source.width/w,source.height/h);
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(source,(source.width-w*scale)/2,(source.height-h*scale)/2,w*scale,h*scale,0,0,w,h)
+ }
+ function draw(){
+  independent=true;
+  const width=canvas.width,height=canvas.height;
+  if(renderer.domElement.width!==width||renderer.domElement.height!==height){
+   renderer.setPixelRatio(1);renderer.setSize(width,height,false);screenFX?.resize()
+  }
+  camera.aspect=width/height;camera.updateProjectionMatrix();
+  const spec=motor.spec,oneBank=spec?.dual&&zoomed;
+  // A cutaway stays visible here even when the main viewer is in exploded or exterior mode.
+  for(const g of Object.values(layers)){
+   g.position.set(0,0,0);
+   g.visible=g.userData.show!=='outside'&&!(oneBank&&g.userData.b===1)&&!(zoomed&&['timing','turbo'].includes(g.userData.part))
+  }
+  for(const [i,o] of fires.entries())o.visible=!oneBank||i<spec.length;
+  shadow.visible=!zoomed;shadow.position.y=-169;
+  const target=zoomed?(spec?motor.focus.clone():V(-132,188,0)):V(...parts.all[3]);
+  if(zoomed)target.x+=spec?spec.spacing*.75:66;
+  const yaw=zoomed?-5:spec?.flat?-14:-17;
+  const pitch=spec?.flat?78:spec?.dual?(zoomed?38:-12):zoomed?3:8;
+  const fullHeight=spec?(spec.flat?740:spec.dual?536:508):619;
+  const fullWidth=spec?spec.span+275:704;
+  const span=zoomed?max(152,226/camera.aspect):max(fullHeight,fullWidth/camera.aspect);
+  const a=yaw*rad,b=pitch*rad,d=span/(2*Math.tan(camera.fov*rad/2));
+  camera.position.copy(target).addScaledVector(V(sin(a)*cos(b),sin(b),cos(a)*cos(b)),d);
+  camera.lookAt(target);camera.updateMatrixWorld();
+  motor.renderStep(angle,rot,rpm,engineFX,CAR.cc);
+  if(screenFX)screenFX.draw();else renderer.render(scene,camera);
+  copy()
+ }
+ return {get visible(){return visible&&phoneView.matches&&!immersive},get active(){return this.visible&&!engineVisible},leave,draw,copy,update,syncButtons}
+}
+if(renderer)phoneMonitor=makeMonitor();
 function syncPhone(){
  $('quickHP').textContent=$('power').textContent+' л. с.';
  $('quickNM').textContent=$('torque').textContent+' Н·м';
@@ -137,6 +244,10 @@ function goPhone(id){
   if(selected!=='all')switchTab(true);
   if(innerHeight<720||selected!=='all')engineProfiles.scrollIntoView({block:'start'});
   else window.scrollTo(0,0)
+ }
+ else if(id==='setup'&&phoneMonitor){
+  const before=$('setup').querySelector('.powertrain');
+  window.scrollTo(0,scrollY+before.getBoundingClientRect().bottom)
  }
  else $(id).scrollIntoView({block:'start'});
  markSection()
@@ -164,11 +275,11 @@ function layoutPhone(){
   navLinks.forEach(a=>a.removeAttribute('aria-current'))
  }
  $('sweep').textContent=measureStart===null?(phoneView.matches?'Замер':'Запустить замер'):'Остановить';
- setHint();queueMark()
+ setHint();queueMark();if(config)phoneMonitor?.update(Model.compute(config,rpm))
 }
 phoneView.addEventListener('change',layoutPhone);
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
  engineVisible=entry.isIntersecting;
- if(engineVisible){lastFrame=0;dirty=true}
+ if(engineVisible)phoneMonitor?.leave();lastFrame=0;dirty=true
 }).observe(stage);
 layoutPhone();refresh();requestAnimationFrame(animateDashboard);
