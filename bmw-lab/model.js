@@ -8,7 +8,7 @@ const catalog=[
 const presets=[
  {boost:0,advance:0,mix:0,fuel:98,air:20,kit:0},
  {boost:32,advance:2,mix:3,fuel:98,air:20,kit:0},
- {boost:46,advance:3,mix:5,fuel:98,air:20,kit:1}
+ {boost:46,advance:3,mix:5,fuel:100,air:20,kit:1}
 ].map((s,i)=>({...s,cap:catalog[i].nm,cool:s.kit,pull:1,pump:100,low:0,drive:14}));
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)),pos=x=>Math.max(0,x);
 function smooth(x){x=clamp(x);return x*x*(3-2*x)}

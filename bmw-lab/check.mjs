@@ -15,6 +15,7 @@ for(const [key] of parts){
 console.log('PASS: 17 engine locations and 51 animated detail views')
 const {catalog,curve,presets,compute,K}=runInNewContext(readFileSync(new URL('./model.js',import.meta.url),'utf8')+';Model')
 for(const [i,s] of presets.entries()){
+ assert.equal(s.fuel,i>=2?100:98)
  const {hp,nm,level}=curve(s)
  assert.equal(Math.round(hp.power),[340,420,450][i])
  assert.equal(hp.r,i?5800:5500)
