@@ -21,7 +21,14 @@ let app=src('app.js').replace(/for\(let b of document.querySelectorAll\('\[data-
 .replace('tune?(\'Stage ', 'tune===3?\'Ваш вариант\':tune?(\'Stage ')
 .replace('if(document.hidden||(!dirty&&!playing))return;', 'if(document.hidden||(!dirty&&!playing))return;');
 let effects=src('effects.js').replace('o.material.uniforms.phase.value=st.t','o.material.uniforms.phase.value=(st.t+engineFX.ignition+720)%720').replace('let a=st.t>690?st.t-720:st.t;', 'let shifted=(st.t+engineFX.ignition+720)%720;let a=shifted>690?shifted-720:shifted;').replace('pulse*strength*.52','pulse*engineFX.jet*.59').replace('519+strength*22','519+engineFX.jet*22');
-let code=['base','block','head','chain','turbo'].map(s=>src(s+'.js')).concat([src('simulation.js'),effects,src('post.js'),src('control.js'),app,src('live.js')]).join('\n');
+// Only the GTI page has a scrolling dashboard below the WebGL scene.
+app="const phoneView=matchMedia('(max-width:950px)');let engineVisible=true,immersive=false;\n"+app.replace('if(stage.getBoundingClientRect().bottom<0&&!dirty)return;',
+ 'if(!engineVisible)return;')
+ .replace('else {goal.yaw-=dx*.38;goal.pitch=',"else {goal.yaw-=dx*.38;if(e.pointerType!=='touch'||!phoneView.matches||immersive)goal.pitch=")
+ .replace('c.onpointercancel=e=>','c.onlostpointercapture=c.onpointercancel=e=>')
+ .replace('min(1.5,devicePixelRatio)','min(phoneView.matches?1.35:1.5,devicePixelRatio)');
+let code=['base','block','head','chain','turbo'].map(s=>src(s+'.js')).concat([src('simulation.js'),effects,src('post.js'),src('control.js'),app,src('live.js'),src('phone.js')]).join('\n');
+html=html.replace('@@CSS@@','@@CSS@@'+src('phone.css'));
 for(let [tag,v] of Object.entries({LOGO:asset('VSP_on_dark.svg'),CSS:src('style.css')+src('dashboard.css'),FONT:asset('GolosText.ttf'),CAR:asset('golf.png'),LIB:src('three.min.js'),APP:code,PREVIEW:asset('preview.webp')}))html=html.replace('@@'+tag+'@@',()=>v);
 if(/@@[A-Z]+@@/.test(html)||!html.includes('id="phase"'))throw Error('Missing component');
 fs.writeFileSync(out+'Golf-GTI.html',html+'<!--\n'+src('THREE-LICENSE.txt')+'\n'+src('GolosText-OFL.txt').replaceAll('--','—')+'\n-->');

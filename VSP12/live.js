@@ -14,6 +14,10 @@ function switchTab(partsActive,viaEngine=false){
  $('mobilePart').hidden=!partsActive||selected==='all';
  if(partsActive&&selected!=='all'){$('mobileTitle').textContent=parts[selected][0];$('mobileCopy').textContent=parts[selected][1]+' '+parts[selected][2]}
  if(viaEngine&&innerWidth<=950){$('setup').classList.add('showNode')}else if(!partsActive)$('setup').classList.remove('showNode')
+ if(phoneView.matches){
+  setHint();
+  if(viaEngine)showPartOnPhone()
+ }
 }
 $('settingsTab').onclick=$('backSetup').onclick=$('goSettings').onclick=()=>switchTab(false);
 $('hidePart').onclick=()=>focusPart('all');
@@ -32,7 +36,8 @@ for(let [idx,[k,label,lo,hi,step,u,body,part]] of controls.entries()){
  let id='val-'+k,row=helpRow(idx<5?'mainSliders':'extra',label,body,part,id),input=document.createElement('input'),out=document.createElement('output');
  out.id='out-'+k;row.firstChild.append(out);row.append(input);
  if(!['low','drive'].includes(k)){let line=document.createElement('div');line.className='zones';line.id='zones-'+k;line.setAttribute('aria-hidden','true');row.append(line)}
- Object.assign(input,{type:'range',min:lo,max:hi,step,id});input.oninput=()=>change(k,+input.value)
+ Object.assign(input,{type:'range',min:lo,max:hi,step,id});input.oninput=()=>change(k,+input.value,true);
+ input.onchange=flushControls
 }
 for(let [k,label,choices,values,body,part] of opts){
  let row=helpRow('options',label,body,part,'set-'+k+'0'),holder=document.createElement('div');holder.className='seg';
@@ -41,8 +46,14 @@ for(let [k,label,choices,values,body,part] of opts){
  }row.append(holder)
 }
 $('answers').innerHTML=faqs.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
-function change(k,v){
- custom={...config,[k]:v};tune=3;heatSnapshot=null;refresh(true)
+let deferredUpdate=0;
+function flushControls(){
+ if(!deferredUpdate)return;
+ clearTimeout(deferredUpdate);deferredUpdate=0;
+ zones();drawChart();live()
+}
+function change(k,v,drag=false){
+ custom={...config,[k]:v};tune=3;heatSnapshot=null;refresh(true,drag&&phoneView.matches)
 }
 function selectTune(i){
  tune=i;heatSnapshot=null;refresh()
@@ -80,11 +91,13 @@ function zones(){
   bar.style.setProperty('--pos',(config[k]-lo)/(hi-lo)*100+'%')
  }
 }
-function refresh(persist=false){
+function refresh(persist=false,drag=false){
+ clearTimeout(deferredUpdate);deferredUpdate=0;
  if(persist)try{localStorage.setItem(storage,JSON.stringify(custom))}catch{$('params').lastElementChild.textContent='Изменения доступны до закрытия страницы.'}
  config={...(tune===3?custom:Model.presets[tune])};
  currentCurve=Model.curve(config);currentRun=Acceleration.estimate(currentCurve,config);
- customRun=Acceleration.estimate(Model.curve(custom),custom);
+ const customCurve=tune===3?currentCurve:Model.curve(custom);
+ customRun=tune===3?currentRun:Acceleration.estimate(customCurve,custom);
  textInfo();
  $('power').textContent=fmt(currentCurve.hp.power);$('torque').textContent=fmt(currentCurve.nm.torque);$('accel').textContent=fmt(currentRun.seconds,tune===3?2:1);
  for(let [k,label,lo,hi,step,u] of controls){
@@ -108,9 +121,14 @@ function refresh(persist=false){
  runLimit=Math.max(...profiles.map(r=>r.seconds));distMax=Math.max(...profiles.map(r=>r.steps.at(-1).metres));
  $('timer').max=Math.round(runLimit*100);raceStart=null;raceTime=0;raceFrame(0);
  for(let [i,profile] of profiles.entries()){
-  $('end'+i).textContent=fmt(profile.seconds,i===3?2:1)+' с';$('ref'+i).textContent=fmt(i===3?Model.curve(custom).hp.power:Model.catalog[i].hp)+' л. с.'
+  $('end'+i).textContent=fmt(profile.seconds,i===3?2:1)+' с';$('ref'+i).textContent=fmt(i===3?customCurve.hp.power:Model.catalog[i].hp)+' л. с.'
  }
- zones();stopMeasure();drawChart();live();dirty=true
+ stopMeasure();
+ if(drag){
+  for(let [k,,lo,hi] of controls)$('zones-'+k)?.style.setProperty('--pos',(config[k]-lo)/(hi-lo)*100+'%');
+  deferredUpdate=setTimeout(flushControls,100)
+ }else{zones();drawChart()}
+ live();dirty=true;syncPhone()
 }
 function live(){
  let p=Model.compute(config,rpm);
@@ -130,7 +148,7 @@ function setRPM(v){rpm=Model.clamp(Math.round(v/20)*20,1000,7000);$('rpm').value
 $('rpm').oninput=e=>{stopMeasure();setRPM(+e.target.value)};
 $('chartRpm').oninput=e=>{stopMeasure();setRPM(+e.target.value)};
 function stopMeasure(){
- measureStart=null;$('pull').textContent='Замер';$('sweep').textContent='Запустить замер'
+ measureStart=null;$('pull').textContent='Замер';$('sweep').textContent=phoneView.matches?'Замер':'Запустить замер'
 }
 function measure(){
  if(measureStart!==null){stopMeasure();return}
@@ -148,7 +166,7 @@ function drawChart(){
   let y=bottom-j/4*(bottom-top);
   a.push('<path stroke="#ffffff1e" d="M'+left+' '+y+'H'+right+'"/><text text-anchor="end" fill="#ff7982" x="'+(left-7)+'" y="'+(y+4)+'">'+j*maxP/4+'</text><text x="'+(right+6)+'" fill="#60d4e4" y="'+(y+4)+'">'+j*maxT/4+'</text>')
  }
- for(let r=1000;r<=7000;r+=1000){
+ for(let r=1000;r<=7000;r+=w<330?2000:1000){
   let X=x(r);
   a.push('<path stroke="#ffffff10" d="M'+X+' '+top+'V'+bottom+'"/><text x="'+X+'" text-anchor="middle" fill="#a9b5c3" y="'+(h-10)+'">'+r+'</text>')
  }
@@ -194,4 +212,4 @@ function animateDashboard(now){
  if(measureStart!==null){let frac=Model.clamp((now-measureStart)/8500);setRPM(1000+frac*6000);if(frac>=1)stopMeasure()}
  if(raceStart!==null){let t=Model.clamp((now-raceStart)/1000,0,runLimit);if(t>=runLimit)raceStart=null;raceFrame(t)}
 }
-refresh();requestAnimationFrame(animateDashboard);
+// The responsive controls need to be mounted before the first refresh.
