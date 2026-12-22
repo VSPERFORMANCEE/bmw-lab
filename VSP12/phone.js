@@ -33,6 +33,7 @@ const buildProfiles=(name,element)=>{
  for(const b of wrap.querySelectorAll('button'))b.onclick=()=>selectTune(+b.dataset.tune);
  element.after(wrap);return wrap
 };
+const priceLink=$('setup').querySelector('.priceLink');
 const engineProfiles=buildProfiles('Программа двигателя',carhead);
 buildProfiles('Программа на графике',$('plot').querySelector('.heading'));
 engineProfiles.insertAdjacentHTML('beforeend','<div class="peakLine" aria-live="polite"><span>Макс.</span><strong id="quickHP"></strong><strong id="quickNM"></strong><span>0–100 <b id="quickRun"></b></span></div>');
@@ -72,7 +73,7 @@ function viewEngine(on){
  document.documentElement.classList.toggle('viewEngine',on);
  focusBtn.setAttribute('aria-label',on?'Свернуть двигатель':'Развернуть двигатель');
  focusBtn.setAttribute('aria-pressed',String(on));focusBtn.innerHTML=icon(on?'close':'full');
- for(const e of [document.querySelector('header'),moveInfo,phoneNav,carhead,engineProfiles,$('setup'),document.querySelector('.tail')])e.inert=on;
+ for(const e of [document.querySelector('header'),moveInfo,phoneNav,carhead,engineProfiles,priceLink,$('setup'),document.querySelector('.tail')])e.inert=on;
  focusBtn.focus({preventScroll:true});
  setHint();
  dirty=true
@@ -269,9 +270,9 @@ const desktopBack=$('backSetup').onclick;
 $('backSetup').onclick=()=>{desktopBack();if(phoneView.matches)goPhone('setup')};
 function layoutPhone(){
  if(phoneView.matches){
-  mainEl.prepend(carhead,engineProfiles)
+  mainEl.prepend(carhead,engineProfiles,priceLink)
  }else{
-  viewEngine(false);$('setup').prepend(carhead,engineProfiles);
+  viewEngine(false);$('setup').prepend(carhead,engineProfiles,priceLink);
   navLinks.forEach(a=>a.removeAttribute('aria-current'))
  }
  $('sweep').textContent=measureStart===null?(phoneView.matches?'Замер':'Запустить замер'):'Остановить';

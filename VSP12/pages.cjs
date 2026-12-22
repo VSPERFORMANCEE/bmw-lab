@@ -23,6 +23,8 @@ fs.cpSync(path.join(out,'VSP12/cars'),path.join(dest,'cars'),{recursive:true});
 for(const car of require('./cars.json')){
  const doc=fs.readFileSync(path.join(dest,car.slug+'.html'),'utf8');
  assert(doc.includes('data-vehicle="'+car.id+'"')&&doc.includes(car.url)&&doc.includes('src="ea888.js?v='),car.slug);
+ const prices=[...doc.matchAll(/<a class="priceLink" href="([^"]+)"/g)];
+ assert(prices.length===2&&prices.every(m=>m[1]===car.url),car.slug+' price link');
  assert(fs.statSync(path.join(dest,'cars',car.photo+'.webp')).size>500);
 }
 const gallery = fs.readFileSync(path.join(dest, 'index.html'), 'utf8');

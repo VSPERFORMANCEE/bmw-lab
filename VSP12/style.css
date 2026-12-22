@@ -17,3 +17,12 @@ input[type=range]::-moz-range-thumb{border:2px solid var(--red)}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ee8790;outline-offset:3px}
 #motors button.active,#banks button.active,#pins button{color:#fff}
 #order button.selected{outline-color:#e3000f}
+a.priceLink{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 12px;color:#fff;background:#e3000f;border-radius:8px;font-size:15px;line-height:1.25;font-weight:600;text-align:center;text-decoration:none;touch-action:manipulation}
+a.priceLink:hover,a.priceLink:active{color:#fff;background:#bb000d;text-decoration:none}
+a.priceLink:focus-visible{outline:3px solid #192825;outline-offset:3px}
+a.priceLink svg{flex:none}
+@media(max-width:355px){a.priceLink{font-size:14px;gap:6px;padding-inline:7px}}
+aside>.priceLink{margin:12px 0 0}
+#setup>.priceLink{margin:0 0 10px}
+main>.priceLink{margin:0 var(--pad) 10px}
+@media(max-width:650px){footer a.priceLink{order:-1;width:100%}}
