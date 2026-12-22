@@ -8,7 +8,7 @@ module.exports=function motors(read,app){
   read('turbo.js').replace('pack();',()=>read('detailing.js')+'\npack();'),gas.slice(gas.indexOf('const fires=')),proc,controls.slice(controls.indexOf('function heatMaterials')),
   'function renderStep(angle,rot,speed,fx,cc){let st=runMotor(angle,rot,cc);gases(st,fx.glow,speed/6500,fx.ignition,fx.jet);heatMaterials(st);processFrame(st,angle,speed,fx);return st}',
   'return {sceneRoot,layers,timing,valves,rods,crank,turbo,inj,intake,plug,pistons,shell,headCover,head,fires,renderStep,covers:[shell,headCover,intake]}}'].join('\n');
- const bank=read('family.js').replace('define(code)','define(car.rig,true)')
+ const bank=read('family.js').replace('define(code)',"define(car.rig,car.brand==='Audi'||car.brand==='Lamborghini'||car.brand==='Porsche'&&car.rig==='V6')")
  .replace('const spec=', 'const spec=');
  const pistons=read('cylinders.js').split('dynamic.push')[0]
   .replace("top=group(B.cap,stuff+'Ignition',x)","top=group(B.cap,stuff+'Valve gear',x)")

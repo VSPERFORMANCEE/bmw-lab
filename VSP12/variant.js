@@ -1,4 +1,4 @@
-// Generic Audi cutaways. All dimensions here are visual, in the coordinates of the atlas.
+// Generic engine cutaways. All dimensions here are visual, in the coordinates of the atlas.
 const inj=banks[0].rail,plug=banks[0].coils,head=banks[0].cap,valves=banks[0].valveB;
 const timing=gear,crank=turn,rods=units[1].root,pistons=units.map(u=>u.P);
 const shell=banks[0].lid,headCover=shell,covers=[];
@@ -58,12 +58,12 @@ if(na){
 }
 if(belt)compressor(cx,cy+(car.kind==='compound'?84:0),cz);
 if(!na&&car.kind!=='super'){
- for(let j=0;j<(two?2:1);j++){
-  const y=cy+(two?(j?64:-64):belt?-58:0);
-  const c=group(turbo,'Turbocharger',cx,y,cz);
-  c.scale.setScalar(two||belt||epc?.65:.84);
+ for(let j=0;j<(car.units||(two?2:1));j++){
+  const y=car.units?cy+(j%2?54:-54):cy+(two?(j?64:-64):belt?-58:0);
+  const c=group(turbo,'Turbocharger',cx+(car.units?(j>1?55:-55):0),y,cz);
+  c.scale.setScalar(car.units?.48:two||belt||epc?.65:.84);
   spins.push([blower(c),1,0]);
-  tube(turbo,thermal,[[cx,y,cz-67],[cx,y,cz-139],[end+27,y,cz-158],[end-8,133,-110]],12)
+  tube(turbo,thermal,[[c.position.x,y,cz-(car.units?50:67)],[cx,y,cz-139],[end+27,y,cz-158],[end-8,133,-110]],12)
  }
  if(epc){
   const c=group(turbo,'Electric compressor',cx,cy+110,cz);
@@ -138,5 +138,5 @@ function renderStep(angle,rotation,speed,fx){
  return states
 }
 const first=parts[0],x0=first.x,x1=units[1].p.x,focus=V(x0,167,0).applyAxisAngle(V(1,0,0),first.deg*rad);
-const markers=[['timing',timing,[-end,230,20]],['piston',rods,[x1,110,15]],['crank',crank,[span*.21,0,20]],['turbo',turbo,[cx,cy,cz+31]],['valves',valves,[span*.29,245,30]],['fuel',inj,[x0,236,48]],['intake',intake,[0,175,125]],['spark',plug,[0,296,0]]];
+const markers=[['timing',timing,[-end,230,20]],['piston',rods,[x1,110,15]],['crank',crank,[span*.21,0,20]],['turbo',turbo,[cx,cy,cz+31]],['valves',valves,[span*.29,245,30]],['fuel',inj,[x0,236,48]],['intake',intake,flat?[0,118,-175]:[0,175,125]],['spark',plug,[0,296,0]]];
 return {sceneRoot,layers,timing,valves,rods,crank,turbo,inj,intake,plug,pistons,shell,headCover,head,fires,renderStep,covers,markers,spec,focus,cx,cy,cz,span,end};

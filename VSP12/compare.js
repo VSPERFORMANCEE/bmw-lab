@@ -45,6 +45,10 @@ for(let i=0;i<2;i++){
 function updateComparison(){
  for(const side of sides){
   const c=side.profile=CARS.find(c=>c.id===+side.car.value);
+  const programs=[...stageNames(c),'Свой'], previous=side.preferred||side.program.value;
+  side.preferred=null;
+  side.program.replaceChildren(...programs.map(label=>new Option(label,label)));
+  side.program.value=programs.includes(previous)?previous:'Stage 1';
   side.car.textContent=c.brand+' '+c.name+' ⌄';
   if(!simulators.has(c.id))simulators.set(c.id,vehicleModel(c))
  }
@@ -57,13 +61,14 @@ function updateComparison(){
   if(!simulators.has(n))simulators.set(n,vehicleModel(c));
   const {Model:m,Acceleration:a}=simulators.get(n);
   d.cc=c.cc;
-  const s=j===3?(c.id===CAR.id?custom:savedProfile(c,m.presets[1])):m.presets[j];
+  const isCustom=j===c.values.length;
+  const s=isCustom?(c.id===CAR.id?custom:savedProfile(c,m.presets[1])):m.presets[j];
   const p=m.compute(s,compareSpeed),key=n+'-'+j+'-'+JSON.stringify(s);
   if(d.key!==key){
    const curve=m.curve(s);d.seconds=a.estimate(curve,s).seconds;d.peak=curve.hp.power;d.key=key
   }
   d.fx=fxFor(c,s,p);d.sample=p;
-  d.out.innerHTML='<b>'+fmt(p.power)+' л. с.</b><b>'+fmt(p.torque)+' Н·м</b><span>Пик <strong>'+fmt(d.peak)+' л. с.</strong></span><span>0–100 <strong>'+(c.estimated?'≈':'')+fmt(d.seconds,j===3?2:1)+' с</strong></span><span>Впуск <strong>'+fmt(p.heat)+' °C</strong></span><span>'+c.turbo+' · '+(c.awd?'4×4':'передний')+'</span><span>'+c.rig+' · '+c.engine+'</span><span>'+c.gen+' · '+c.years+'</span><span>Сток '+c.values[0][0]+' л. с.</span>'+(c.listed?'<em>В названии '+c.listed+' л. с.</em>':'')+(p.knock>.15?(c.diesel?'<em>Жёсткое сгорание</em>':'<em>Риск детонации</em>'):'')
+  d.out.innerHTML='<b>'+fmt(p.power)+' л. с.</b><b>'+fmt(p.torque)+' Н·м</b><span>Пик <strong>'+fmt(d.peak)+' л. с.</strong></span><span>0–100 <strong>'+(c.estimated||c.partial&&!c.values[j]?.[2]?'≈':'')+fmt(d.seconds,isCustom?2:1)+' с</strong></span><span>Впуск <strong>'+fmt(p.heat)+' °C</strong></span><span>'+c.turbo+' · '+(c.awd?'4×4':c.rear?'задний':'передний')+'</span><span>'+c.rig+' · '+c.engine+'</span><span>'+(c.gen?c.gen+' · ':'')+c.years+'</span><span>Сток '+c.values[0][0]+' л. с.</span>'+(c.listed?'<em>В названии '+c.listed+' л. с.</em>':'')+(p.knock>.15?(c.diesel?'<em>Жёсткое сгорание</em>':'<em>Риск детонации</em>'):'')
  }
  const [a,b]=sides;
  function diff(x,n=0){const z=+x.toFixed(n);return (z>0?'+':'')+fmt(z,n)}
@@ -112,7 +117,7 @@ function drawTwin(d,step){
  }
  for(const o of m.fires)o.visible=compareView!=='boost';
  const [x,y,z,span,yaw,pitch]=c.variant?
-  compareView==='boost'?[m.cx,m.cy,m.cz,264,-13,4]:compareView==='fire'?[...m.focus.toArray(),177,-7,m.spec.dual?39:5]:[24,90,0,610,-20,m.spec.dual?-12:10]:
+  compareView==='boost'?[m.cx,m.cy,m.cz,264,-13,4]:compareView==='fire'?[...m.focus.toArray(),177,-7,m.spec.flat?78:m.spec.dual?39:5]:[24,m.spec.flat?0:90,0,m.spec.flat?750:610,-20,m.spec.flat?73:m.spec.dual?-12:10]:
   compareView==='boost'?[267,213,-95,198,-13,4]:compareView==='fire'?[-132,187,0,150,-5,4]:[18,110,0,690,-25,11];
  const distance=max(span,(compareView==='motor'?c.variant?m.span+315:752:span*.85)/camera.aspect)/(2*Math.tan(camera.fov*rad/2));
  let a=yaw*rad,b=pitch*rad;
@@ -161,7 +166,7 @@ $('compareBtn').onclick=()=>{
  savedView={mode,selected,isolated,playing};
  compareAngle=angle;comparing=true;compareView='motor';
  for(let i=0;i<2;i++){
-  sides[i].car.value=String(CAR.id);sides[i].program.selectedIndex=i?tune||2:0;
+  sides[i].car.value=String(CAR.id);sides[i].preferred=i?(tune===personal?'Свой':Model.catalog[tune||Model.catalog.length-1].name):'Сток';
   sides[i].rotor=rot
  }
  $('compRpm').max=Model.redline;$('compRpm').value=rpm;compToggle(playing);updateComparison();

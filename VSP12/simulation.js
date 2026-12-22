@@ -1,15 +1,25 @@
+function stageNames(car){return car.stages||(car.only1?['Сток','Stage 1']:['Сток','Stage 1','Stage 2'])}
 function vehicleModel(car){
 const diesel=!!car.diesel,na=car.kind==='na',custom=!!car.variant;
-const redline=diesel?5000:na&&car.values[0][0]>=420?8600:na?7600:car.rig==='R5'||car.rig==='V10'?7400:7000;
-const capMin=Math.floor(Math.min(220,car.values[0][1]*.72)/10)*10,capMax=Math.ceil(Math.max(custom?0:550,car.values[2][1]*1.18)/10)*10;
+// Leave enough rpm for P = M * rpm / K even on high-revving cars.
+const minLimit=20*Math.ceil((Math.max(...car.values.map(([hp,nm])=>hp*7024/nm))+220)/20);
+const redline=Math.max(minLimit,diesel?5000:na&&car.values[0][0]>=420?8600:na?7600:car.rig==='R5'||car.rig==='V10'?7400:7000);
+const capMin=Math.floor(Math.min(220,car.values[0][1]*.72)/10)*10,capMax=Math.ceil(Math.max(custom?0:550,Math.max(...car.values.map(v=>v[1]))*1.18)/10)*10;
 const Model=(()=>{
-const catalog=car.values.map(([hp,nm,seconds],i)=>({name:['Сток','Stage 1','Stage 2'][i],hp,nm,seconds}));
+const catalog=car.values.map(([hp,nm,seconds],i)=>({name:stageNames(car)[i],hp,nm,seconds}));
 const large=car.turbo==='IS38';
-const presets=[
- {boost:0,advance:0,mix:0,fuel:98,air:20,kit:0},
- {boost:32,advance:2,mix:3,fuel:98,air:20,kit:0},
- {boost:46,advance:3,mix:5,fuel:98,air:20,kit:1}
-].map((s,i)=>({...s,cap:catalog[i].nm,cool:s.kit,pull:1,pump:100,low:0,drive:car.awd?17:14}));
+const anchors={'Сток':[0,0,0,0],'Stage 1':[32,2,3,0],'Stage 1+':[39,2,4,1],'Stage 2':[46,3,5,1],'Stage 3':[57,3,7,1]};
+const presets=catalog.map(({name,nm})=>{
+ const [boost,advance,mix,kit]=anchors[name];
+ return {boost,advance,mix,fuel:98,air:20,kit,cap:nm,cool:kit,pull:1,pump:100,low:0,drive:car.awd?17:14}
+});
+const maxBoost=Math.max(46,presets.at(-1).boost);
+const maxHp=Math.max(...catalog.map(v=>v.hp));
+function segment(b){
+ let a=0;
+ while(a<presets.length-2&&b>presets[a+1].boost)a++;
+ return a
+}
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)),pos=x=>Math.max(0,x);
 function smooth(x){x=clamp(x);return x*x*(3-2*x)}
 const K=60*735.49875/(2*Math.PI);
@@ -19,7 +29,7 @@ function hermite(x,a,b,u,v,du=0,dv=0){
 }
 function reference(r,i){
  const cap=catalog[i].nm,peak=catalog[i].hp;
- if(custom){
+ if(custom||i>2||catalog[i].name==='Stage 3'){
   // Constrain the plateau by P = torque * rpm / K, then ease towards
   // the rated power. RPMs describe a family, not a measured dyno trace.
   const cross=peak*K/cap;
@@ -46,23 +56,25 @@ function reference(r,i){
 function compute(s,r){
  const {boost:b,cap,advance:a,mix:m,fuel:f,air,kit,cool=kit,pull=1,pump=100,low=0,drive=14}=s;
  const effort=smooth((r-1000)/1500),hi=smooth((r-redline*.50)/(redline*.42));
- const b1=Math.min(b/32,1),b2=pos(b-32)/14,extra=pos(b-46);
- const need=2*b1+b2, enrichment=3*b1+2*b2;
+ const b1=Math.min(b/32,1),b2=pos(b-32)/14,extra=pos(b-maxBoost);
+ const need=2*b1+clamp((b-39)/7), enrichment=3*b1+2*Math.min(1,b2)+2*pos(b-46)/11;
  const soak=(pull-1)*(cool?2.45:5.8)*(.65+.35*b/46);
  const heat=air+10+soak+(na?4+b*.06:8+b*.34)*(cool?.55:1)*(.35+.65*hi)*effort;
  const temp=pos(heat-50);
- const thin=pos(enrichment-m-1.6),flow=pos(b-(kit?48:32));
+ const thin=pos(enrichment-m-1.6),flow=pos(b-(kit?maxBoost+2:32));
  const knock=pos(a+(b-46)*.040+(98-f)*.83+temp*.12+thin*.51-3.5);
  // Warn when the selected torque cap allows more than the reference
  // curve for this boost. This isn't a mechanical gearbox rating.
- const nominal=catalog[0].nm+(catalog[1].nm-catalog[0].nm)*b1+(catalog[2].nm-catalog[1].nm)*Math.min(1,b2);
+ const left=segment(b),right=left+1;
+ const fraction=clamp((b-presets[left].boost)/(presets[right].boost-presets[left].boost));
+ const nominal=catalog[left].nm*(1-fraction)+catalog[right].nm*fraction;
  const stress=pos(Math.min(cap,nominal+19*b1+17*b2)-nominal)/20;
- const stock=reference(r,0),one=reference(r,1),two=reference(r,2);
- const base=stock+b1*(one-stock)+b2*(two-one);
+ const base=reference(r,left)*(1-fraction)+reference(r,right)*fraction;
  const request=base+effort*(b1*19+b2*17)*(1-smooth((r-(diesel?1800:3000))/(diesel?520:780)))*(custom?Math.min(1,catalog[0].nm/350):1);
  const lowCut=low*.01*(1-smooth((r-1900)/1500));
- const target=Math.min(cap,request)*(1-lowCut);
- const utilization=target*r/K*(1+m/100)/((custom?catalog[2].hp*1.085:large?423:car.cc===1798?282:358)*pump/100);
+ const rated=catalog[left].hp*(1-fraction)+catalog[right].hp*fraction;
+ const target=Math.min(cap,request,Math.max(1,rated)*K/r)*(1-lowCut);
+ const utilization=target*r/K*(1+m/100)/((Math.max(maxHp*1.085,custom?0:large?423:car.cc===1798?282:358))*pump/100);
  const deficit=pos(utilization-1);
  const risks=[
  ['Предел подачи топлива',deficit/.1,'Расчётная потребность превышает доступную подачу. Модель снижает нагрузку. На машине проверяют, совпадает ли фактическое давление в рампе с заданным.'],
@@ -85,7 +97,7 @@ function compute(s,r){
   if(risk[0]==='Пропускная способность')risk[2]='Возможности впуска и выпуска ограничивают наполнение цилиндров.';
   if(risk[0]==='Нагрузка на трансмиссию')risk[2]='При данном наполнении повышенный лимит момента увеличивает нагрузку на трансмиссию.'
  }
- return {r,torque,lowCut,target,utilization,wheelPower:torque*r/K*(1-drive/100),power:torque*r/K,heat,risks,loss,knock:knock*effort,limited:request>cap+.1,flow:torque*r/(K*catalog[2].hp)}
+ return {r,torque,lowCut,target,utilization,wheelPower:torque*r/K*(1-drive/100),power:torque*r/K,heat,risks,loss,knock:knock*effort,limited:request>cap+.1,flow:torque*r/(K*catalog.at(-1).hp)}
 }
 function curve(s){
  const points=Array.from({length:1+(redline-1000)/20},(_,i)=>compute(s,1000+i*20));
@@ -93,7 +105,7 @@ function curve(s){
  const risks=points.at(-1).risks.map(row=>points.reduce((best,p)=>{const a=p.risks.find(t=>t[0]===row[0]);return a[1]>best[1]?a:best},row)).sort((a,b)=>b[1]-a[1]);
  return {points,hp:peak('power'),nm:peak('torque'),risks,level:risks[0][1]>=1?2:risks[0][1]>.08?1:0}
 }
-return {catalog,presets,compute,curve,clamp,smooth,K,redline,capMin,capMax}
+return {catalog,presets,segment,compute,curve,clamp,smooth,K,redline,capMin,capMax}
 })();
 
 
@@ -128,14 +140,15 @@ const Acceleration=(()=>{
  // Missing times stay null in the catalogue. In that case use the integrated
  // trace with illustrative launch delay and shift losses, labelled in the UI.
  const refs=Model.catalog.map((o,i)=>o.seconds??Math.round((bases[i].total+shifts.length*cut+.55)*10)/10);
+ if(car.partial)for(let i=1;i<refs.length;i++)if(!Model.catalog[i].seconds)refs[i]=Math.round(10*refs[i-1]*bases[i].total/bases[i-1].total)/10;
  Model.catalog.forEach((o,i)=>{o.seconds=refs[i]});
  function estimate(curve,s){
   const raw=trace(curve,s),t=raw.total;
-  // Continuous piecewise calibration against all three VSP reference times.
-  const a=t>=bases[1].total?0:1,b=a+1;
-  const u=(t-bases[a].total)/Math.min(-1e-8,bases[b].total-bases[a].total);
-  const target=t>bases[0].total?refs[0]*t/bases[0].total:
-   t<bases[2].total?refs[2]*t/bases[2].total:refs[a]+(refs[b]-refs[a])*u;
+  // Interpolate calibration factors by requested load. Some VSP times
+  // are identical or slower at the next stage. Never assume a monotone table.
+  const a=Model.segment(s.boost),b=a+1;
+  const u=Model.clamp((s.boost-Model.presets[a].boost)/(Model.presets[b].boost-Model.presets[a].boost));
+  const target=t*((1-u)*refs[a]/bases[a].total+u*refs[b]/bases[b].total);
   const seconds=Math.round(target*100)/100;
   const scale=(seconds-shifts.length*cut)/t;
   const steps=[{at:0,v:0,metres:0}];
@@ -169,3 +182,4 @@ const Acceleration=(()=>{
 return {Model,Acceleration}
 }
 const {Model,Acceleration}=vehicleModel(CAR);
+const personal=Math.max(3,Model.catalog.length);

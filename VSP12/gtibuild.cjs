@@ -31,6 +31,8 @@ app=app.replace(/programs=\[\[220.*?\];/,"programs=Model.catalog.map(c=>[c.hp,c.
  .replace('a[0]-220','a[0]-programs[0][0]').replace('a[1]-350','a[1]-programs[0][1]')
  .replace('heatMaterials(st)','heatMaterials(st);processFrame(st,angle,rpm,engineFX)')
  .replace('if(!engineVisible)return;','if(!engineVisible||comparing)return;');
+app=app.replace("tune===3?'Ваш вариант':tune?('Stage '+tune","tune===personal?'Ваш вариант':tune?(Model.catalog[tune].name")
+ .replace('tune>0&&tune<3?', 'tune>0&&tune<personal?').replace('][tune]:p[2]','][Math.min(tune,2)]:p[2]');
 const fleet=require('./fleet.cjs');
 fleet.prepare(out);
 const profiles='const CARS='+JSON.stringify(fleet.cars)+',CAR=CARS.find(c=>c.id===Number(document.body.dataset.vehicle));';

@@ -4,7 +4,7 @@ function profileKey(c){return c.sprite?'vsp-ea888-'+c.slug+'-custom-1':'vsp-ea88
 let config,custom={...Model.presets[1]},currentCurve,currentRun,customRun,heatSnapshot=null,helpPart,pausedAt=0,measureStart=null,raceStart=null,raceTime=0,profiles,modeFlags=[true,true,true],chartSize,runLimit,distMax;
 function savedProfile(car,base){
  try{let s=JSON.parse(localStorage.getItem(profileKey(car)));
- if(s&&controls.every(([k,,lo,hi])=>Number.isFinite(s[k])&&s[k]>=(k==='cap'?Math.floor(Math.min(220,car.values[0][1]*.72)/10)*10:lo)&&s[k]<=(k==='cap'?Math.ceil(Math.max(car.variant?0:550,car.values[2][1]*1.18)/10)*10:hi))&&opts.every(([k,,,v])=>v.includes(s[k])))return {...base,...s}
+ if(s&&controls.every(([k,,lo,hi])=>Number.isFinite(s[k])&&s[k]>=(k==='cap'?Math.floor(Math.min(220,car.values[0][1]*.72)/10)*10:lo)&&s[k]<=(k==='cap'?Math.ceil(Math.max(car.variant?0:550,Math.max(...car.values.map(v=>v[1]))*1.18)/10)*10:hi))&&opts.every(([k,,,v])=>v.includes(s[k])))return {...base,...s}
  }catch{}
  return {...base}
 }
@@ -55,7 +55,7 @@ function flushControls(){
  zones();drawChart();live()
 }
 function change(k,v,drag=false){
- custom={...config,[k]:v};tune=3;heatSnapshot=null;refresh(true,drag&&phoneView.matches)
+ custom={...config,[k]:v};tune=personal;heatSnapshot=null;refresh(true,drag&&phoneView.matches)
 }
 function selectTune(i){
  tune=i;heatSnapshot=null;refresh()
@@ -64,7 +64,7 @@ for(let b of document.querySelectorAll('[data-tune]'))b.onclick=()=>selectTune(+
 $('resetTune').onclick=()=>{custom={...Model.presets[1]};tune=0;heatSnapshot=null;refresh(true);switchTab(false)};
 $('hot').onclick=()=>{
  if(!heatSnapshot){
-  heatSnapshot={custom:{...custom},tune};custom={...config,air:35,pull:5,cool:0};tune=3
+  heatSnapshot={custom:{...custom},tune};custom={...config,air:35,pull:5,cool:0};tune=personal
  }else{custom=heatSnapshot.custom;tune=heatSnapshot.tune;heatSnapshot=null}
  refresh()
 };
@@ -98,12 +98,12 @@ function zones(){
 function refresh(persist=false,drag=false){
  clearTimeout(deferredUpdate);deferredUpdate=0;
  if(persist)try{localStorage.setItem(storage,JSON.stringify(custom))}catch{$('params').lastElementChild.textContent='Изменения доступны до закрытия страницы.'}
- config={...(tune===3?custom:Model.presets[tune])};
+ config={...(tune===personal?custom:Model.presets[tune])};
  currentCurve=Model.curve(config);currentRun=Acceleration.estimate(currentCurve,config);
- const customCurve=tune===3?currentCurve:Model.curve(custom);
- customRun=tune===3?currentRun:Acceleration.estimate(customCurve,custom);
+ const customCurve=tune===personal?currentCurve:Model.curve(custom);
+ customRun=tune===personal?currentRun:Acceleration.estimate(customCurve,custom);
  textInfo();
- $('power').textContent=fmt(currentCurve.hp.power);$('torque').textContent=fmt(currentCurve.nm.torque);$('accel').textContent=(CAR.estimated?'≈':'')+fmt(currentRun.seconds,tune===3?2:1);
+ $('power').textContent=fmt(currentCurve.hp.power);$('torque').textContent=fmt(currentCurve.nm.torque);$('accel').textContent=(CAR.estimated||CAR.partial&&!CAR.values[tune]?.[2]?'≈':'')+fmt(currentRun.seconds,tune===personal?2:1);
  for(let [k,label,lo,hi,step,u] of controls){
   let x=$('val-'+k);x.value=config[k];range(x.id);
   let display=(['mix','advance'].includes(k)&&config[k]>0?'+':'')+config[k]+u;
@@ -125,8 +125,9 @@ function refresh(persist=false,drag=false){
  profiles=[...stockRuns,customRun];
  runLimit=Math.max(...profiles.map(r=>r.seconds));distMax=Math.max(...profiles.map(r=>r.steps.at(-1).metres));
  $('timer').max=Math.round(runLimit*100);raceStart=null;raceTime=0;raceFrame(0);
- for(let [i,profile] of profiles.entries()){
-  $('end'+i).textContent=fmt(profile.seconds,i===3?2:1)+' с';$('ref'+i).textContent=fmt(i===3?customCurve.hp.power:Model.catalog[i].hp)+' л. с.'
+ for(let [n,profile] of profiles.entries()){
+  const i=n===stockRuns.length?personal:n;
+  $('end'+i).textContent=(CAR.estimated||CAR.partial&&!CAR.values[i]?.[2]?'≈':'')+fmt(profile.seconds,i===personal?2:1)+' с';$('ref'+i).textContent=fmt(i===personal?customCurve.hp.power:Model.catalog[i].hp)+' л. с.'
  }
  stopMeasure();
  if(drag){
@@ -190,14 +191,16 @@ for(let [j,id] of ['lineP','lineT','lineStock'].entries())$(id).onclick=()=>{
  ['lineP','lineT','lineStock'].forEach((el,k)=>$(el).setAttribute('aria-pressed',modeFlags[k]));drawChart();live()
 };
 new ResizeObserver(()=>{drawChart();live()}).observe($('chart').parentNode);
-for(let [i,title] of ['Сток','Stage 1','Stage 2','Ваш вариант'].entries()){
- let lane=document.createElement('div');lane.className='lane lane'+i;
+for(let [n,title] of [...stageNames(CAR),'Ваш вариант'].entries()){
+ const i=n===stockRuns.length?personal:n;
+ let lane=document.createElement('div');lane.className='lane lane'+(i===personal?3:Math.min(i,2));
  lane.innerHTML='<div class="carname"><b>'+title+'</b><small id="ref'+i+'"></small></div><div class="road" id="road'+i+'"><div id="car'+i+'" class="runner"><div class="vehicle"><i class="wheel rear"></i><i class="wheel front"></i></div></div></div><div class="finish"><b id="end'+i+'"></b><small id="speed'+i+'"></small></div>';
  $('lanes').append(lane)
 }
 function raceFrame(t){
  raceTime=t;$('clock').textContent=fmt(t,2)+' с';$('timer').value=Math.round(t*100);range('timer');
- for(let [i,r] of profiles.entries()){
+ for(let [n,r] of profiles.entries()){
+  const i=n===stockRuns.length?personal:n;
   let v=Acceleration.point(r,t),el=$('car'+i);
   el.style.left=v.speed+'%';el.style.setProperty('--rot',v.metres*179+'deg');
   $('speed'+i).textContent=fmt(v.speed)+' км/ч';$('speed'+i).classList.toggle('finished',v.done);

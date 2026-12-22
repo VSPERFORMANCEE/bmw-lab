@@ -2,7 +2,7 @@ let lens='metal',comparing=false;
 function fxFor(car,s,p){
  const limit=Model.clamp,air=limit(s.boost/46,0,1.35);
  const heat=limit((p.heat-42)/35+p.loss+.04*max(0,-s.advance));
- const work=limit(p.power/car.values[2][0]),boost=limit(air*.8+p.torque/1100);
+ const work=limit(p.power/car.values.at(-1)[0]),boost=limit(air*.8+p.torque/1100);
  return {
   spin:(car.turbo==='IS38'?.22:0)+air*1.93+work*.6,
   glow:limit(.8+(p.torque/car.values[0][1]-1)*1.32+air*.32,.4,2.1),
