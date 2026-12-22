@@ -23,6 +23,7 @@ const metric=s=>{let c=Model.curve(s),run=Acceleration.estimate(c,s);
  return [c.hp.power,c.nm.torque,run.seconds,c.level].map(x=>+x.toFixed(3))};
 for(let [i,s] of Model.presets.entries()){
  let c=Model.catalog[i],ref=metric(s);
+ assert.equal(s.fuel,!CAR.diesel&&['Stage 2','Stage 3'].includes(c.name)?100:98,CAR.slug+' '+c.name);
  assert(c.seconds>0&&c.seconds<30);
  if(CAR.values[i][2]!=null)assert.equal(c.seconds,CAR.values[i][2]);
  assert.deepEqual(ref,[c.hp,c.nm,c.seconds,0],CAR.slug+JSON.stringify(ref))

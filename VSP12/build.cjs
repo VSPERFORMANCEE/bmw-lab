@@ -28,7 +28,7 @@ if(process.argv.includes('--audit')||process.argv.includes('--blender')){
  vm.runInNewContext(model+'\n'+code,{THREE:require('./three.min.js'),console,require,fs,dir});
 } else {
  let html=read('index.html');
- for(let [tag,v] of Object.entries({LOGO:b64('VSP_on_dark.svg'),CSS:read('style.css'),FONT:b64('GolosText.ttf'),LIB:read('three.min.js'),APP:[model,read('effects.js'),read('post.js'),read('app.js')].join('\n'),PREVIEW:fs.existsSync(dir+'preview.webp')?b64('preview.webp'):''}))html=html.replace('@@'+tag+'@@',()=>v);
+ for(let [tag,v] of Object.entries({LOGO:b64('VSP_on_light.svg'),CSS:read('style.css'),FONT:b64('GolosText.ttf'),LIB:read('three.min.js'),APP:[model,read('effects.js'),read('post.js'),read('app.js')].join('\n'),PREVIEW:fs.existsSync(dir+'preview.webp')?b64('preview.webp'):''}))html=html.replace('@@'+tag+'@@',()=>v);
  html+='\n<!--\n'+read('THREE-LICENSE.txt')+'\n'+read('GolosText-OFL.txt').replaceAll('--','—')+'\n-->\n';
  fs.writeFileSync(dir+'../output/EA888/EA888.html',html)
 }

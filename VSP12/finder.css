@@ -1,31 +1,31 @@
-.garageHero strong{color:#ff3346;font-weight:650}
+.garageHero strong{color:#d50011;font-weight:650}
 .finder .engineFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:570px;margin:9px 0}
-.finder .engineFilters select{width:100%;font:500 14px Golos,Arial,sans-serif;line-height:1.3;background:#1a222b;border:1px solid #ffffff24;color:#eef6ff;height:42px;border-radius:10px;padding:0 10px;appearance:auto}
+.finder .engineFilters select{width:100%;font:500 14px Golos,Arial,sans-serif;line-height:1.3;background:#ffffff;border:1px solid #d8e0dd;color:#192825;height:42px;border-radius:10px;padding:0 10px;appearance:auto}
 .finder .makes:empty{display:none!important}
 #garage .matches{max-height:44dvh!important}
 @media(max-width:410px){.finder .engineFilters select{font-size:13px;padding:0 5px}}
-.finder{color:#f3f6f9;--panel:#192129;--edge:#ffffff18}
+.finder{color:#192825;--panel:#ffffff;--edge:#d8e0dd}
 .finder button,.finder input{color:inherit;font:inherit;outline-offset:3px}
-.finder input{box-sizing:border-box;width:100%;height:46px;padding:0 15px;border-radius:10px;border:1px solid #ffffff36;background:#0d1218;font-size:16px;appearance:auto}
-.finder input::placeholder{color:#99a8b7;font-size:14px}
+.finder input{box-sizing:border-box;width:100%;height:46px;padding:0 15px;border-radius:10px;border:1px solid #d8e0dd;background:#ffffff;font-size:16px;appearance:auto}
+.finder input::placeholder{color:#697c75;font-size:14px}
 .finder .makes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .finder .makes button,.finder .noCars button{font-size:14px;cursor:pointer;background:var(--panel);border:1px solid var(--edge);min-height:39px;border-radius:9px;padding:0 16px;display:inline-flex;justify-content:center;align-items:center}
-.finder .makes button[aria-pressed=true]{background:#e30017;border-color:#ff4150;color:white}
-.finder .found{font-size:13px;font-weight:450;color:#b8c5d2;margin:13px 0}
+.finder .makes button[aria-pressed=true]{background:#e3000f;border-color:#e3000f;color:white}
+.finder .found{font-size:13px;font-weight:450;color:#5b6965;margin:13px 0}
 .finder .matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:10px;align-items:start}
-.finder .modelTile{overflow:hidden;background:linear-gradient(112deg,#25323f,#161d24);border:1px solid var(--edge);padding:0;margin:0;border-radius:13px;min-width:0}
+.finder .modelTile{overflow:hidden;background:#fff;border:1px solid var(--edge);padding:0;margin:0;border-radius:13px;min-width:0}
 .finder a.modelTile,.finder summary{box-sizing:border-box;list-style:none;display:grid;grid-template-columns:38% 1fr auto;align-items:center;gap:8px;cursor:pointer;padding:9px;min-height:96px;font-size:15px;line-height:1.28;text-decoration:none}
-.finder .carArt{background-position:center 40%;background-size:100% auto;background-repeat:no-repeat;filter:drop-shadow(0 6px 6px #0007);height:89px}
-.finder .modelTile:hover,.finder details[open]{border-color:#f33447}
+.finder .carArt{background-position:center 40%;background-size:100% auto;background-repeat:no-repeat;filter:drop-shadow(0 6px 6px #19282524);height:89px}
+.finder .modelTile:hover,.finder details[open]{border-color:#e3000f}
 .finder summary::-webkit-details-marker,.finder summary:after,.finder summary:before{display:none}
 .finder .carName b{display:block;font-weight:600;letter-spacing:-.03em;font-size:19px}
-.finder .carName small,.finder .variants small{color:#b7c5d2;font-size:13px;font-weight:430;display:block;margin:3px 0}
-.finder .modelTile i{padding:5px;color:#e0e9f2;font:540 13px Golos,Arial,sans-serif;align-self:start;white-space:nowrap}
-.finder .variants{background:#12181e;padding:9px 10px 10px}
+.finder .carName small,.finder .variants small{color:#5b6965;font-size:13px;font-weight:430;display:block;margin:3px 0}
+.finder .modelTile i{padding:5px;color:#425651;font:540 13px Golos,Arial,sans-serif;align-self:start;white-space:nowrap}
+.finder .variants{background:#f2f5f4;padding:9px 10px 10px}
 .finder .variants>small{margin:0 0 8px 4px;font-size:12px}
-.finder a.version{color:inherit;display:flex;gap:4px;justify-content:space-between;align-items:center;min-height:59px;font-size:13px;line-height:1.3;padding:6px 9px;border-radius:9px;background:#1f2933;border:1px solid transparent;text-decoration:none;box-sizing:border-box;margin:4px 0 0}
-.finder a.version:hover,.finder a[aria-current]{border-color:#ff354b}
-.finder .version strong{font-size:13px;font-weight:550;white-space:nowrap;color:#f5f8fb}
+.finder a.version{color:inherit;display:flex;gap:4px;justify-content:space-between;align-items:center;min-height:59px;font-size:13px;line-height:1.3;padding:6px 9px;border-radius:9px;background:#ffffff;border:1px solid transparent;text-decoration:none;box-sizing:border-box;margin:4px 0 0}
+.finder a.version:hover,.finder a[aria-current]{border-color:#e3000f}
+.finder .version strong{font-size:13px;font-weight:550;white-space:nowrap;color:#192825}
 .finder .version b{font-weight:550}
 .finder .noCars{padding:16px 0 25px}
 .finder .noCars button{margin-left:6px}
@@ -42,7 +42,7 @@
  .finder .matches{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .finder .modelTile[open]{grid-column:1/-1}
  .finder a.modelTile,.finder summary{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:148px;padding:9px 11px}
- .finder .modelTile i{position:absolute;right:4px;top:3px;background:#182129b8;border-radius:6px;font-size:12px}
+ .finder .modelTile i{position:absolute;right:4px;top:3px;background:#ffffffdb;border-radius:6px;font-size:12px}
  .finder .carArt{height:82px;background-size:auto 155px;background-position:center 40%}
  .finder .carName b{font-size:16px}
  .finder .carName small{font-size:12px;line-height:1.13}
@@ -57,7 +57,7 @@
 .finder .engineFilters{grid-template-columns:repeat(3,minmax(0,1fr))}
 .finder .engineFilters:has(.brandChoice){grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:8px}
 .finder .engineFilters select{min-width:0;cursor:pointer;font-size:15px}
-.finder .engineFilters select:focus-visible,.finder input:focus-visible{outline:2px solid #ff4050}
+.finder .engineFilters select:focus-visible,.finder input:focus-visible{outline:2px solid #e3000f}
 .finder .carArt{position:relative;overflow:hidden}
 .finder .carArt img{position:absolute;top:50%;left:50%;transform:translate(-50%,-40%);width:100%;height:auto;max-height:160%;object-fit:contain;display:block}
 .finder .carName b,#carhead h1,#carhead p{overflow-wrap:anywhere}
@@ -84,3 +84,12 @@
 @media(max-width:375px){
  #tune:has(:nth-child(5)),.quickProfiles .seg:has(:nth-child(5)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+.finder .modelTile{border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.finder .modelTile:hover,.finder details[open]{box-shadow:0 5px 16px #1928250c}
+.finder .version strong{color:#192825}
+.finder .modelTile i{color:#176c68;font-weight:600}
+.finder input,.finder .engineFilters select{border:1px solid #c9d6d1;border-radius:6px}
+.finder input:focus,.finder select:focus{border-color:#e3000f}
+.garageHero h1{line-height:1.08;padding:6px 0}
+.garageHero .note{max-width:760px}
+@media(max-width:420px){.garageHero h1{font-size:clamp(26px,8.35vw,35px)}}

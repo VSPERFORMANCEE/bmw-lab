@@ -69,7 +69,7 @@ function focusPart(k,keepMode=false){
  goal.apart=mode==='apart'?1:0;
  if(mode==='apart'){goal.center.set(124,143,0);goal.zoom=W<650?.51:.59;goal.yaw=-25;goal.pitch=22}
  $('hint').textContent=k==='all'?'Вращайте модель и нажимайте на детали':'↺  Общий вид   ·   '+p[0];
- $('hint').style.background=k==='all'?'':'#101418cb';$('hint').style.pointerEvents=k==='all'?'none':'auto';$('hint').style.cursor='pointer';
+ $('hint').style.background=k==='all'?'':'#fffffff2';$('hint').style.pointerEvents=k==='all'?'none':'auto';$('hint').style.cursor='pointer';
  textInfo();layout()
 }
 $('part').onchange=e=>focusPart(e.target.value);
@@ -93,7 +93,7 @@ $('rpm').oninput=e=>{rpm=+e.target.value;$('rpmText').textContent=rpm.toLocaleSt
 $('slow').onchange=e=>{slow=+e.target.value};
 $('cycle').oninput=e=>{toggle(false);angle=+e.target.value;rot=angle*rad*3.4;dirty=true};
 range('rpm');toggle(playing);textInfo();layout();
-const labels=['Работа','Выпуск','Впуск','Сжатие'],inks=['#ff9b4e','#bdac9c','#67caff','#b49bfe'];
+const labels=['Работа','Выпуск','Впуск','Сжатие'],inks=['#ae4200','#594c41','#0068a3','#6242a6'];
 let previous='';
 function readout(states){
  $('cycle').value=Math.round(angle);$('angle').textContent=Math.round(angle)+'°';range('cycle');

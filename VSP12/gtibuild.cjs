@@ -41,7 +41,7 @@ html=html.replace('<div id="tele">',src('instruments.html')+'<div id="tele">')
  .replace('<dialog id="about">',src('comparison.html')+'<dialog id="about">');
 const css=['style','dashboard','phone','fleet','finder'].map(f=>src(f+'.css')).join('\n').replace('data:font/ttf;base64,@@FONT@@','GolosText.ttf');
 fs.writeFileSync(out+'cars/lab.css',css);
-html=html.replace('data:image/svg+xml;base64,@@LOGO@@','cars/VSP_on_dark.svg')
+html=html.replace('data:image/svg+xml;base64,@@LOGO@@','cars/VSP_on_light.svg')
  .replace('data:image/webp;base64,@@PREVIEW@@','cars/preview.webp')
  .replace('<style>@@CSS@@</style>','<link rel="stylesheet" href="cars/lab.css?v='+require('node:crypto').createHash('sha256').update(css).digest('hex').slice(0,12)+'"><style></style>');
 // Share the heavy renderer across models and invalidate it when the source changes.

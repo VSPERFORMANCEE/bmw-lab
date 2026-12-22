@@ -11,7 +11,9 @@ const large=car.turbo==='IS38';
 const anchors={'Сток':[0,0,0,0],'Stage 1':[32,2,3,0],'Stage 1+':[39,2,4,1],'Stage 2':[46,3,5,1],'Stage 3':[57,3,7,1]};
 const presets=catalog.map(({name,nm})=>{
  const [boost,advance,mix,kit]=anchors[name];
- return {boost,advance,mix,fuel:98,air:20,kit,cap:nm,cool:kit,pull:1,pump:100,low:0,drive:car.awd?17:14}
+ // Stage 1+ can occupy the same position as Stage 2 in a shorter menu.
+ const fuel=!diesel && Number.parseInt(name.split(' ')[1],10)>=2 ? 100 : 98;
+ return {boost,advance,mix,fuel,air:20,kit,cap:nm,cool:kit,pull:1,pump:100,low:0,drive:car.awd?17:14}
 });
 const maxBoost=Math.max(46,presets.at(-1).boost);
 const maxHp=Math.max(...catalog.map(v=>v.hp));

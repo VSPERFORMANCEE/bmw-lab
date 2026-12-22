@@ -52,6 +52,6 @@ if(['test','export'].includes(cmd))for(let s of specs.filter(s=>!process.argv[3]
 if(cmd==='web'){
  let h=read('library.html'),b=f=>fs.readFileSync(f).toString('base64');
  let eff=read('effects.js'),stage=eff.split('const fires=')[0];
- for(let [k,v] of Object.entries({CSS:read('style.css')+read('library.css'),FONT:b('GolosText.ttf'),LOGO:b('VSP_on_dark.svg'),THREE:read('three.min.js'),APP:[src,stage,read('post.js'),read('viewer.js')].join('\n')}))h=h.replace('@@'+k+'@@',()=>v);
+ for(let [k,v] of Object.entries({CSS:read('style.css')+read('library.css'),FONT:b('GolosText.ttf'),LOGO:b('VSP_on_light.svg'),THREE:read('three.min.js'),APP:[src,stage,read('post.js'),read('viewer.js')].join('\n')}))h=h.replace('@@'+k+'@@',()=>v);
  fs.writeFileSync(out+'Motors.html',h+'<!--\n'+read('THREE-LICENSE.txt')+'\n'+read('GolosText-OFL.txt').replaceAll('--','—')+'\n-->')
 }

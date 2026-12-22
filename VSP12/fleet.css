@@ -1,6 +1,6 @@
-.heroCar{top:48%;width:51%}
-.catalogNote{background:#402916;border-bottom:1px solid #ffbd6338;color:#ffd9a3;padding:6px 4%;font-size:13px;text-align:center}
-#carhead h1,#carhead p,#carhead .eyebrow{max-width:54%}
+.heroCar{top:48%;width:45%}
+.catalogNote{background:#fdf8ee;border-bottom:1px solid #f9e3b4;color:#734506;padding:6px 4%;font-size:13px;text-align:center}
+#carhead h1,#carhead p,#carhead .eyebrow{max-width:53%}
 #carhead p{line-height:1.35}
 #carhead .eyebrow{flex-wrap:wrap;line-height:1.35}
 @media(max-width:950px) and (orientation:portrait){
@@ -10,54 +10,54 @@
 #garage .finder .makes{margin-top:7px}
 #garage .found{margin:7px 0}
 #garage .finder .modelTile{padding:0}
-#garage .finder .modelTile summary{color:white}
+#garage .finder .modelTile summary{color:#192825}
 @media(max-width:950px){.catalogNote{font-size:11px;padding:5px 10px}}
 @media(max-width:385px){#carhead h1{overflow-wrap:anywhere}}
 .sideCar,.vehicle,.wheel{background-position:center var(--offset);background-size:100% auto;background-repeat:no-repeat}
 .sideCar,.runner{aspect-ratio:var(--ratio)}
-.sideCar{width:100%;filter:drop-shadow(0 6px 6px #0007)}
+.sideCar{width:100%;filter:drop-shadow(0 6px 6px #19282524)}
 .heroCar:after{display:none}
 #carhead{min-height:135px;padding-block:12px 34px}
 #carhead h1{font-size:clamp(23px,2.1vw,32px)}
-#switchCar{position:absolute;inset:0;width:100%;height:100%;z-index:2;border-radius:0;align-items:end;justify-content:start;padding:0 0 9px;color:#eaedf3;font-size:13px;font-weight:540}
-#switchCar span{border-bottom:1px dashed #ffffff47}
+#switchCar{position:absolute;inset:0;width:100%;height:100%;z-index:2;border-radius:0;align-items:end;justify-content:start;padding:0 0 9px;color:#176c68;font-size:13px;font-weight:540}
+#switchCar span{border-bottom:1px dashed #b9cac4}
 #switchCar:hover{background:#ffffff06}
-.powertrain{display:flex;flex-wrap:wrap;gap:4px 12px;color:#b8c5d1;font-size:12px;border-top:1px solid #fff1;padding:9px 0}
-.powertrain span:first-child{color:#fff;font-weight:600}
+.powertrain{display:flex;flex-wrap:wrap;gap:4px 12px;color:#425651;font-size:12px;border-top:1px solid #d8e0dd;padding:9px 0}
+.powertrain span:first-child{color:#176c68;font-weight:600}
 #tools,#processModes,.compTools{display:flex;align-items:center;gap:6px}
 #tools,#lensInfo{margin:0 3.3% 9px}
-#tools button{background:#192027;border:1px solid #ffffff1f;color:#cbd6df;padding:0 12px;font-size:13px;font-weight:540}
-#tools button[aria-pressed=true]{color:white;background:#34424f;border-color:#8399a8}
-#tools #compareBtn{margin-left:auto;background:#202833;color:white}
-#tools #compareBtn:hover,#tools button:hover{border-color:#ff4d5b}
+#tools button{background:#ffffff;border:1px solid #d8e0dd;color:#192825;padding:0 12px;font-size:13px;font-weight:540}
+#tools button[aria-pressed=true]{color:#192825;background:#e7edeb;border-color:#b9cac4}
+#tools #compareBtn{margin-left:auto;background:#192825;color:white}
+#tools #compareBtn:hover,#tools button:hover{border-color:#e3000f}
 #compareBtn svg,#compPlay svg{width:19px;height:19px}
 #lensInfo{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 15px;text-align:center;font-size:13px;font-weight:550}
-#lensInfo small{grid-column:1/-1;color:#aab8c5;font-weight:420}
-#lensInfo.warn small,.twinNumbers em{color:#ff9156}
-#lensInfo i{margin:3px auto;width:95%;height:4px;border-radius:8px;background:linear-gradient(to right,#ffbd48,#ff512d var(--pct),#43484d var(--pct))}
+#lensInfo small{grid-column:1/-1;color:#5b6965;font-weight:420}
+#lensInfo.warn small,.twinNumbers em{color:#8a4c00}
+#lensInfo i{margin:3px auto;width:95%;height:4px;border-radius:8px;background:linear-gradient(to right,#ffbd48,#ff512d var(--pct),#e7edeb var(--pct))}
 .air{color:#4ccafa}.gas{color:#ff8551}.fuel{color:#ffe484}
-dialog .x{float:right;line-height:1;font-size:25px;border:1px solid #fff2;width:42px;height:42px;min-height:42px}
+dialog .x{float:right;line-height:1;font-size:25px;border:1px solid #d8e0dd;width:42px;height:42px;min-height:42px}
 #garage{width:min(94vw,480px)}
-#garage a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:62px;background:#232c35;border:1px solid #fff1;padding:9px 12px;border-radius:11px}
-#garage a[aria-current],#garage a:hover{border-color:#ff3a4b}
+#garage a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:62px;background:#ffffff;border:1px solid #d8e0dd;padding:9px 12px;border-radius:11px}
+#garage a[aria-current],#garage a:hover{border-color:#e3000f}
 #garage a span{display:flex;flex-direction:column}
-#garage a strong{color:#f5f8fb;white-space:nowrap;font-size:14px}
+#garage a strong{color:#192825;white-space:nowrap;font-size:14px}
 #garage a b{font-weight:550}
-#compare{width:920px;max-width:96vw;max-height:92dvh;background:#13191e;overscroll-behavior:contain}
+#compare{width:920px;max-width:96vw;max-height:92dvh;background:#ffffff;overscroll-behavior:contain}
 #twins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
-.twin{border:1px solid #ffffff21;overflow:hidden;border-radius:13px;min-width:0;background:#1a222b}
-.twin .pickSide{background:#293541;border-bottom:1px solid #ffffff20;border-radius:0;text-align:left;width:100%;font-size:clamp(12px,3vw,16px);min-height:44px;padding:5px 9px;white-space:normal;line-height:1.25}
-.twin .pickSide:hover{background:#394654}
-.twin select{font-size:16px;width:100%;background:#242d37;display:block;padding:0 12px;height:42px;border-radius:0;border-bottom:1px solid #ffffff0f;font-weight:530;white-space:nowrap;text-overflow:ellipsis}
-.twin select+select{background:#1b222a;color:#c1cedd;font-size:14px}
-.twin canvas{position:static;width:100%;height:clamp(170px,34svh,360px);touch-action:pan-y;cursor:auto;background:radial-gradient(ellipse at center,#40505b,#101416 85%)}
-.twinNumbers{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;padding:12px 15px;font-size:13px;color:#b6c4cf;font-variant-numeric:tabular-nums}
-.twinNumbers b{font-size:21px;color:#ff6e7c}.twinNumbers b+b{color:#58d4ed}
-.twinNumbers strong{color:#fff;font-weight:550}.twinNumbers em{grid-column:1/-1}
+.twin{border:1px solid #d8e0dd;overflow:hidden;border-radius:13px;min-width:0;background:#ffffff}
+.twin .pickSide{background:#ffffff;border-bottom:1px solid #d8e0dd;border-radius:0;text-align:left;width:100%;font-size:clamp(12px,3vw,16px);min-height:44px;padding:5px 9px;white-space:normal;line-height:1.25}
+.twin .pickSide:hover{background:#ffffff}
+.twin select{font-size:16px;width:100%;background:#ffffff;display:block;padding:0 12px;height:42px;border-radius:0;border-bottom:1px solid #d8e0dd;font-weight:530;white-space:nowrap;text-overflow:ellipsis}
+.twin select+select{background:#ffffff;color:#425651;font-size:14px}
+.twin canvas{position:static;width:100%;height:clamp(170px,34svh,360px);touch-action:pan-y;cursor:auto;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f2f5f4 52%,#e0e9e6 100%)}
+.twinNumbers{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;padding:12px 15px;font-size:13px;color:#425651;font-variant-numeric:tabular-nums}
+.twinNumbers b{font-size:21px;color:#d50011}.twinNumbers b+b{color:#176c68}
+.twinNumbers strong{color:#192825;font-weight:550}.twinNumbers em{grid-column:1/-1}
 .compTools{gap:16px;font-variant-numeric:tabular-nums}.compTools label{min-width:116px}
-#compPlay{background:var(--red)}#compRpm{width:50%;height:44px}
+#compPlay{background:var(--red);color:white}#compRpm{width:50%;height:44px}
 #compView{max-width:460px;margin:8px auto 0}#compView button{min-height:38px}
-#verdict{margin:13px 0 8px;line-height:1.4;color:#eff4f7}
+#verdict{margin:13px 0 8px;line-height:1.4;color:#192825}
 .static #processModes,.static .twin canvas,.static #compPlay,.static #compView{display:none}
 .static #tools #compareBtn{width:100%}
 @media(min-width:951px){
@@ -94,4 +94,28 @@ dialog .x{float:right;line-height:1;font-size:25px;border:1px solid #fff2;width:
  #tools button{font-size:11px;padding:0 6px}#compareBtn svg{display:none}
  .powertrain{font-size:11px}.twin select{font-size:12px}
  #garage a{display:grid;gap:2px}#garage a span{flex-direction:row;gap:5px;flex-wrap:wrap}
+}
+.action,.quickProfiles .active{color:#fff}
+#lab #tools button[aria-pressed=true]{color:white;background:#192825;border-color:#192825}
+#lab #tools #compareBtn{background:#fff;color:#192825;border-color:#b9cac4}
+#lab #tools #compareBtn:hover{color:#c40010;border-color:#e3000f}
+#fuelBadge{position:absolute;bottom:8px;left:124px;background:#e7edeb;color:#245955;font-size:12px;line-height:18px;font-weight:600;border-radius:4px;padding:0 6px;pointer-events:none;white-space:nowrap;z-index:3}
+@media(max-width:950px){#fuelBadge{left:calc(var(--pad) + 108px);bottom:5px;font-size:11px;line-height:16px}}
+@media(max-width:375px){#fuelBadge{left:calc(var(--pad) + 99px);padding:0 4px}}
+.lane[data-stage="Stage 1+"] .vehicle{filter:hue-rotate(260deg) drop-shadow(0 5px 3px #233d3230)}
+.lane[data-stage="Stage 3"] .vehicle{filter:hue-rotate(155deg) drop-shadow(0 5px 3px #233d3230)}
+#options .control{scroll-margin-top:185px}
+#carhead .eyebrow{color:#425651}
+#carhead,.quickProfiles{background-color:#fff}
+#tele{color:#425651}
+#tele div b{font-variant-numeric:tabular-nums}
+.panel,dialog,#drive{border-radius:10px}
+.risk .level0,.risk .level1,.risk .level2{color:var(--lamp)}
+#compare .twin .pickSide{background:#f2f5f4;color:#192825}
+#compare .twin select{color:#192825}
+@media(min-width:951px){
+ .business{gap:6px;border:0;padding:0}
+ .business a{padding:7px 14px;border:1px solid var(--line);border-radius:4px;color:#192825}
+ .business a:hover{border-color:var(--red);text-decoration:none}
+ #lab{border-bottom:1px solid var(--line)}
 }

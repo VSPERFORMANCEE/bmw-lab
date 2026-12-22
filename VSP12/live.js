@@ -30,7 +30,7 @@ function helpRow(parent,title,body,part,id){
  div.querySelector('.help').onclick=()=>{$('helpTitle').textContent=title;$('helpText').textContent=body;helpPart=part;$('help').showModal()};
  $(parent).append(div);return div
 }
-$('riskInfo').onclick=()=>{$('helpTitle').textContent='Цветные полосы под шкалой';$('helpText').textContent='Они показывают, где при остальных выбранных условиях симулятор видит снижение запаса или высокий риск. Белая риска отмечает текущее положение. Например, сравните зону зажигания на АИ-95 и АИ-98. Это учебная оценка. По ней нельзя определить безопасные настройки автомобиля.';$('jump').hidden=true;$('help').showModal()};
+$('riskInfo').onclick=()=>{$('helpTitle').textContent='Цветные полосы под шкалой';$('helpText').textContent='Они показывают, где при остальных выбранных условиях симулятор видит снижение запаса или высокий риск. Тёмная риска отмечает текущее положение. Например, сравните зону зажигания на АИ-95 и АИ-100. Это учебная оценка. По ней нельзя определить безопасные настройки автомобиля.';$('jump').hidden=true;$('help').showModal()};
 $('help').onclose=()=>{$('jump').hidden=false};
 $('dismiss').onclick=()=>$('help').close();
 $('jump').onclick=()=>{$('help').close();focusPart(helpPart);$('lab').scrollIntoView({block:'start'})};
@@ -85,7 +85,7 @@ function zones(){
     let h=Model.compute(c,r).risks.find(row=>affects[k].includes(byName.indexOf(row[0])));
     risk=Math.max(risk,h?.[1]||0)
    }
-   states.push(risk>=1?'#ff4654':risk>.08?'#dca456':'#38434a')
+   states.push(risk>=1?'#d50011':risk>.08?'#d77a00':'#becdc8')
   }
   let seg=[],start=0;
   for(let j=1;j<=samples+1;j++)if(states[j]!==states[start]){
@@ -99,6 +99,7 @@ function refresh(persist=false,drag=false){
  clearTimeout(deferredUpdate);deferredUpdate=0;
  if(persist)try{localStorage.setItem(storage,JSON.stringify(custom))}catch{$('params').lastElementChild.textContent='Изменения доступны до закрытия страницы.'}
  config={...(tune===personal?custom:Model.presets[tune])};
+ $('fuelBadge').textContent=CAR.diesel?'ДТ':'АИ‑'+config.fuel;
  currentCurve=Model.curve(config);currentRun=Acceleration.estimate(currentCurve,config);
  const customCurve=tune===personal?currentCurve:Model.curve(custom);
  customRun=tune===personal?currentRun:Acceleration.estimate(customCurve,custom);
@@ -170,20 +171,20 @@ function drawChart(){
  let a=[];svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';
  for(let j=0;j<=4;j++){
   let y=bottom-j/4*(bottom-top);
-  a.push('<path stroke="#ffffff1e" d="M'+left+' '+y+'H'+right+'"/><text text-anchor="end" fill="#ff7982" x="'+(left-7)+'" y="'+(y+4)+'">'+j*maxP/4+'</text><text x="'+(right+6)+'" fill="#60d4e4" y="'+(y+4)+'">'+j*maxT/4+'</text>')
+  a.push('<path stroke="#d0dcd8" d="M'+left+' '+y+'H'+right+'"/><text text-anchor="end" fill="#d50011" x="'+(left-7)+'" y="'+(y+4)+'">'+j*maxP/4+'</text><text x="'+(right+6)+'" fill="#176c68" y="'+(y+4)+'">'+j*maxT/4+'</text>')
  }
  for(let r=1000;r<=Model.redline;r+=w<330?2000:1000){
   let X=x(r);
-  a.push('<path stroke="#ffffff10" d="M'+X+' '+top+'V'+bottom+'"/><text x="'+X+'" text-anchor="middle" fill="#a9b5c3" y="'+(h-10)+'">'+r+'</text>')
+  a.push('<path stroke="#edf2f0" d="M'+X+' '+top+'V'+bottom+'"/><text x="'+X+'" text-anchor="middle" fill="#5b6965" y="'+(h-10)+'">'+r+'</text>')
  }
  let path=(pts,k,y,c,stock)=>'<path d="'+pts.map((o,i)=>(i?'L':'M')+x(o.r).toFixed(2)+' '+y(o[k]).toFixed(2)).join('')+'" stroke="'+c+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+(stock?'stroke-dasharray="5 6" opacity=".58" stroke-width="1.7"':'stroke-width="3"')+'/>';
  for(let stock of [true,false]){
   if(stock&&!modeFlags[2])continue;
   let p=stock?refs[0].points:currentCurve.points;
-  if(modeFlags[0])a.push(path(p,'power',yP,'#ff485a',stock));
-  if(modeFlags[1])a.push(path(p,'torque',yT,'#48cede',stock))
+  if(modeFlags[0])a.push(path(p,'power',yP,'#d50011',stock));
+  if(modeFlags[1])a.push(path(p,'torque',yT,'#176c68',stock))
  }
- a.push('<line id="cursor" y1="'+top+'" y2="'+bottom+'" stroke="#ffffff99"/><circle id="cp" fill="#ff485a" stroke="white" r="'+(modeFlags[0]?5:0)+'"/><circle id="ct" fill="#48cede" stroke="white" r="'+(modeFlags[1]?5:0)+'"/>');
+ a.push('<line id="cursor" y1="'+top+'" y2="'+bottom+'" stroke="#355a52"/><circle id="cp" fill="#d50011" stroke="white" r="'+(modeFlags[0]?5:0)+'"/><circle id="ct" fill="#176c68" stroke="white" r="'+(modeFlags[1]?5:0)+'"/>');
  svg.innerHTML=a.join('')
 }
 for(let [j,id] of ['lineP','lineT','lineStock'].entries())$(id).onclick=()=>{
@@ -193,7 +194,7 @@ for(let [j,id] of ['lineP','lineT','lineStock'].entries())$(id).onclick=()=>{
 new ResizeObserver(()=>{drawChart();live()}).observe($('chart').parentNode);
 for(let [n,title] of [...stageNames(CAR),'Ваш вариант'].entries()){
  const i=n===stockRuns.length?personal:n;
- let lane=document.createElement('div');lane.className='lane lane'+(i===personal?3:Math.min(i,2));
+ let lane=document.createElement('div');lane.className='lane lane'+(i===personal?3:Math.min(i,2));if(i!==personal)lane.dataset.stage=title;
  lane.innerHTML='<div class="carname"><b>'+title+'</b><small id="ref'+i+'"></small></div><div class="road" id="road'+i+'"><div id="car'+i+'" class="runner"><div class="vehicle"><i class="wheel rear"></i><i class="wheel front"></i></div></div></div><div class="finish"><b id="end'+i+'"></b><small id="speed'+i+'"></small></div>';
  $('lanes').append(lane)
 }

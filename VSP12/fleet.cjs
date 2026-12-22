@@ -17,7 +17,7 @@ const read=f=>files.readFileSync(__dirname+'/'+f,'utf8');
 function prepare(out){
  files.mkdirSync(out+'cars',{recursive:true});
  for(const [name,img] of Object.entries(photos))files.writeFileSync(out+'cars/'+name+'.webp',Buffer.from(img.data,'base64'));
- for(const name of ['golf.png','fleet.png','VSP_on_dark.svg','GolosText.ttf','preview.webp'])files.copyFileSync(__dirname+'/'+name,out+'cars/'+name);
+ for(const name of ['golf.png','fleet.png','VSP_on_light.svg','GolosText.ttf','preview.webp'])files.copyFileSync(__dirname+'/'+name,out+'cars/'+name);
 }
 function picker(compact=false,audi=false){
  const makes=audi?[]:[...new Set(cars.map(c=>c.brand))].sort((a,b)=>a.localeCompare(b,'en'));
@@ -68,7 +68,8 @@ function buildCar(template,c){
  .replace('скорость турбины','движение воздуха')
  .replace('alt="Разрез EA888" src="cars/preview.webp"','alt="Компоновка '+c.rig+'" src="3D/'+c.rig+'.webp"');
  if(c.brand==='Audi')template=template.replace('href="index.html" class="atlasLink">12 моторов','href="Audi.html" class="atlasLink">Все Audi');
- return template.replace(/(?:Volkswagen )?Golf GTI VII/g,vehicle)
+ const lanes=c.values.length+1;
+ return template.replace('4 варианта',lanes+(lanes>4?' вариантов':' варианта')).replace(/(?:Volkswagen )?Golf GTI VII/g,vehicle)
  .replace('Симулятор тюнинга Golf GTI','Симулятор тюнинга '+vehicle)
  .replaceAll('2.0 TSI',engine)
  .replaceAll('92,8 мм',c.cc===1798?'84,1 мм':'92,8 мм')
@@ -79,7 +80,7 @@ function buildCar(template,c){
  .replace('Golf <strong>GTI</strong>',title)
  .replace('EA888 Gen 3</p>',(c.variant?c.rig:'EA888 Gen '+(c.cycle||'3'))+' · '+hp+' л. с.</p>')
  .replace('id="power">220','id="power">'+hp).replace('id="torque">350','id="torque">'+nm).replace('id="accel">6,5','id="accel">'+(time?String(time).replace('.',','):'—'))
- .replace(/<div class="heroCar">.*?<\/div>/,'<div class="heroCar"><div class="sideCar" role="img" aria-label="'+vehicle+'"></div></div><button id="switchCar" aria-label="Сменить автомобиль" aria-haspopup="dialog"><span>Сменить авто ⌄</span></button>')
+ .replace(/<div class="heroCar">.*?<\/div>/,'<div class="heroCar"><div class="sideCar" role="img" aria-label="'+vehicle+'"></div></div><button id="switchCar" aria-label="Сменить автомобиль" aria-haspopup="dialog"><span>Сменить авто ⌄</span></button><span id="fuelBadge"></span>')
  .replace('<div class="stick">',data+'<div class="stick">')
  .replace('<dialog id="about">','<dialog id="garage"><button class="x" aria-label="Закрыть" data-exit>×</button><h2>Выберите автомобиль</h2>'+picker(true)+'</dialog><dialog id="about">')
  .replace('<h2>О модели</h2>','<h2>О модели</h2>'+description)

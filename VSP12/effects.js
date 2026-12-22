@@ -21,7 +21,7 @@ function environment(renderer,scene){
  key.castShadow=true;Object.assign(key.shadow.camera,{left:-482,right:482,top:520,bottom:-514,near:50,far:1700});
  key.shadow.camera.updateProjectionMatrix();key.shadow.mapSize.set(innerWidth>750?2048:1024,innerWidth>750?2048:1024);key.shadow.normalBias=.74;key.shadow.bias=-.00016;key.shadow.radius=2;
  let c=document.createElement('canvas');c.width=c.height=256;let ctx=c.getContext('2d'),gr=ctx.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'#000e');gr.addColorStop(.53,'#0007');gr.addColorStop(1,'#0000');ctx.fillStyle=gr;ctx.fillRect(0,0,256,256);
- let shadow=new T.Mesh(new T.PlaneGeometry(770,460),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,opacity:.94,depthWrite:false,side:T.DoubleSide}));shadow.rotation.x=-PI/2;shadow.position.y=-169;scene.add(shadow);
+ let shadow=new T.Mesh(new T.PlaneGeometry(770,460),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,opacity:.43,depthWrite:false,side:T.DoubleSide}));shadow.rotation.x=-PI/2;shadow.position.y=-169;scene.add(shadow);
  return shadow
 }
 const gasV='varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
