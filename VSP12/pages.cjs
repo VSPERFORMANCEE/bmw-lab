@@ -25,13 +25,15 @@ for (const key of [...keys, 'EA888']) {
   for (const ext of key === 'EA888' ? ['glb', 'blend'] : ['webp', 'glb', 'blend']) {
     const file = key + '.' + ext;
     const src = path.join(assets, file);
-    const bytes = fs.readFileSync(src);
+    // Large GLBs are stored losslessly compressed in Git and served as native GLB.
+    const bytes = fs.existsSync(src) ? fs.readFileSync(src)
+      : require('node:zlib').gunzipSync(fs.readFileSync(src + '.gz'));
     if (ext === 'glb') {
       assert.equal(bytes.toString('ascii', 0, 4), 'glTF', file);
       assert.equal(bytes.readUInt32LE(8), bytes.length, file);
     } else if (ext === 'webp') assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file);
     else assert(bytes.length > 500000, file);
-    fs.copyFileSync(src, path.join(dest, '3D', file));
+    fs.writeFileSync(path.join(dest, '3D', file), bytes);
   }
 }
 console.log('Pages ready:', dest);
