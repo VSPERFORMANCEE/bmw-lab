@@ -4,7 +4,7 @@ function profileKey(c){return c.sprite?'vsp-ea888-'+c.slug+'-custom-1':'vsp-ea88
 let config,custom={...Model.presets[1]},currentCurve,currentRun,customRun,heatSnapshot=null,helpPart,pausedAt=0,measureStart=null,raceStart=null,raceTime=0,profiles,modeFlags=[true,true,true],chartSize,runLimit,distMax;
 function savedProfile(car,base){
  try{let s=JSON.parse(localStorage.getItem(profileKey(car)));
- if(s&&controls.every(([k,,lo,hi])=>Number.isFinite(s[k])&&s[k]>=lo&&s[k]<=hi)&&opts.every(([k,,,v])=>v.includes(s[k])))return {...base,...s}
+ if(s&&controls.every(([k,,lo,hi])=>Number.isFinite(s[k])&&s[k]>=(k==='cap'?Math.floor(Math.min(220,car.values[0][1]*.72)/10)*10:lo)&&s[k]<=(k==='cap'?Math.ceil(Math.max(car.variant?0:550,car.values[2][1]*1.18)/10)*10:hi))&&opts.every(([k,,,v])=>v.includes(s[k])))return {...base,...s}
  }catch{}
  return {...base}
 }
@@ -71,11 +71,12 @@ $('hot').onclick=()=>{
 $('state').onclick=()=>$('limits').scrollIntoView({block:'center'});
 const gaugeNames=['Модель не ограничивает тягу','Снижен запас','Зона риска'];
 function zones(){
- let typical=[2800,4700,5500,6200,7000];
+ let typical=[.4,.67,.78,.9,1].map(p=>p*Model.redline);
  for(let [k,,lo,hi,step] of controls){
   let bar=$('zones-'+k);if(!bar)continue;
   const affects={boost:[0,1,2,3,4,5,6,7],cap:[0,5],mix:[0,1,2,6],advance:[1,7],air:[1,4],pull:[1,4],pump:[0]};
   let byName=['Предел подачи топлива','Детонация','Нехватка топлива','Пропускная способность','Горячий впуск','Нагрузка на трансмиссию','Избыток топлива','Поздняя искра'];
+  if(CAR.diesel)byName=['Предел подачи топлива','Жёсткое сгорание','Несогласованная подача','Пропускная способность','Горячий впуск','Нагрузка на трансмиссию','Риск дымности','Поздний впрыск'];
   if(k==='cap')step=10;
   let samples=Math.round((hi-lo)/step),states=[];
   for(let j=0;j<=samples;j++){
@@ -115,7 +116,7 @@ function refresh(persist=false,drag=false){
  $('state').className='level'+lev;$('stateTxt').textContent=lev?gaugeNames[lev]+' · '+issue[0].toLowerCase():gaugeNames[0];
  $('riskIntro').textContent=lev?issue[2]:'При выбранных условиях модель не обнаружила выраженных ограничений. Реальное состояние мотора проверяют по диагностическим данным.';
  let visible=c.risks.filter(r=>r[1]>.08).slice(0,4);
- let rows=visible.length?visible:[c.risks.find(r=>r[0]==='Горячий впуск'),c.risks.find(r=>r[0]==='Детонация')];
+ let rows=visible.length?visible:[c.risks.find(r=>r[0]==='Горячий впуск'),c.risks.find(r=>r[0]===(CAR.diesel?'Жёсткое сгорание':'Детонация'))];
  $('risks').innerHTML=rows.map(([t,v,d])=>'<details class="risk level'+(v>=1?2:v>.08?1:0)+'"><summary><i class="lamp"></i>'+t+'<small>'+(v>=1?'Риск':v>.08?'Внимание':'Без ограничения')+'</small></summary><p>'+d+'</p></details>').join('');
  $('hot').textContent=heatSnapshot?'Вернуть настройки':'Проверить нагрев';
  $('heatHelp').textContent=heatSnapshot?'Пятый заезд, +35 °C, штатное охлаждение. Пиковая мощность '+fmt(c.hp.power)+' л. с. Время разгона '+fmt(currentRun.seconds,2)+' с.':'Сравните этот вариант с пятым заездом подряд при +35 °C на штатном охлаждении.';
@@ -148,7 +149,7 @@ function live(){
  updateProcess(p);
  $('tele').className=p.heat>60?'hot':'';dirty=true;
 }
-function setRPM(v){rpm=Model.clamp(Math.round(v/20)*20,1000,7000);$('rpm').value=rpm;$('rpmText').textContent=fmt(rpm);range('rpm');live()}
+function setRPM(v){rpm=Model.clamp(Math.round(v/20)*20,1000,Model.redline);$('rpm').value=rpm;$('rpmText').textContent=fmt(rpm);range('rpm');live()}
 $('rpm').oninput=e=>{stopMeasure();setRPM(+e.target.value)};
 $('chartRpm').oninput=e=>{stopMeasure();setRPM(+e.target.value)};
 function stopMeasure(){
@@ -162,15 +163,15 @@ $('sweep').onclick=$('pull').onclick=measure;
 $('play').addEventListener('click',stopMeasure);$('cycle').addEventListener('input',stopMeasure);
 function drawChart(){
  let svg=$('chart'),w=svg.parentNode.clientWidth||600,h=w<480?238:285;
- let left=36,right=w-35,bottom=h-33,top=13,maxP=Math.max(400,Math.ceil(currentCurve.hp.power/100)*100),maxT=600;
- let x=r=>left+(r-1000)/6000*(right-left),yP=v=>bottom-v/maxP*(bottom-top),yT=v=>bottom-v/maxT*(bottom-top);
+ let left=36,right=w-35,bottom=h-33,top=13,maxP=Math.max(200,Math.ceil(Math.max(currentCurve.hp.power,CAR.values[0][0])/100)*100),maxT=Math.ceil(Math.max(currentCurve.nm.torque,CAR.values[0][1])/100)*100;
+ let x=r=>left+(r-1000)/(Model.redline-1000)*(right-left),yP=v=>bottom-v/maxP*(bottom-top),yT=v=>bottom-v/maxT*(bottom-top);
  chartSize={x,yP,yT};
  let a=[];svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';
  for(let j=0;j<=4;j++){
   let y=bottom-j/4*(bottom-top);
   a.push('<path stroke="#ffffff1e" d="M'+left+' '+y+'H'+right+'"/><text text-anchor="end" fill="#ff7982" x="'+(left-7)+'" y="'+(y+4)+'">'+j*maxP/4+'</text><text x="'+(right+6)+'" fill="#60d4e4" y="'+(y+4)+'">'+j*maxT/4+'</text>')
  }
- for(let r=1000;r<=7000;r+=w<330?2000:1000){
+ for(let r=1000;r<=Model.redline;r+=w<330?2000:1000){
   let X=x(r);
   a.push('<path stroke="#ffffff10" d="M'+X+' '+top+'V'+bottom+'"/><text x="'+X+'" text-anchor="middle" fill="#a9b5c3" y="'+(h-10)+'">'+r+'</text>')
  }
@@ -212,7 +213,7 @@ $('race').onclick=()=>{
 $('rewind').onclick=()=>{raceStart=null;raceFrame(0)};
 function animateDashboard(now){
  requestAnimationFrame(animateDashboard);
- if(measureStart!==null){let frac=Model.clamp((now-measureStart)/8500);setRPM(1000+frac*6000);if(frac>=1)stopMeasure()}
+ if(measureStart!==null){let frac=Model.clamp((now-measureStart)/8500);setRPM(1000+frac*(Model.redline-1000));if(frac>=1)stopMeasure()}
  if(raceStart!==null){let t=Model.clamp((now-raceStart)/1000,0,runLimit);if(t>=runLimit)raceStart=null;raceFrame(t)}
 }
 // The responsive controls need to be mounted before the first refresh.

@@ -34,9 +34,7 @@ app=app.replace(/programs=\[\[220.*?\];/,"programs=Model.catalog.map(c=>[c.hp,c.
 const fleet=require('./fleet.cjs');
 fleet.prepare(out);
 const profiles='const CARS='+JSON.stringify(fleet.cars)+',CAR=CARS.find(c=>c.id===Number(document.body.dataset.vehicle));';
-let code=[src('base.js'),profiles,src('finder.js'),src('simulation.js'),src('block.js'),src('head.js'),src('chain.js'),
- src('turbo.js').replace('pack();',()=>src('detailing.js')+'\npack();'),effects,src('post.js'),src('control.js'),
- src('process.js'),app,src('live.js'),src('compare.js'),src('phone.js')].join('\n');
+let code=[profiles,src('finder.js'),src('simulation.js'),require('./motors.cjs')(src,app),src('live.js'),src('compare.js'),src('phone.js')].join('\n');
 html=html.replace('<div id="tele">',src('instruments.html')+'<div id="tele">')
  .replace('<dialog id="about">',src('comparison.html')+'<dialog id="about">');
 const css=['style','dashboard','phone','fleet','finder'].map(f=>src(f+'.css')).join('\n').replace('data:font/ttf;base64,@@FONT@@','GolosText.ttf');

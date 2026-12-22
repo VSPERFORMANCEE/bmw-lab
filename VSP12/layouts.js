@@ -13,10 +13,14 @@ const specs=[
  ['W12','W-образная двенадцатка',15,72,[0,480,240,600,120,360],'Два узкоугольных блока под углом 72°. Внутри каждого цилиндры разнесены на 15°. Смещение шеек на 12° выравнивает интервалы.'],
  ['B4','Оппозитная четвёрка',9,180,[0,180],'Два горизонтальных ряда, четыре отдельные шатунные шейки. Посмотрите с торца, как встречные поршни одновременно идут к головкам.']
 ].map(([key,title,coverage,angle,order,note])=>({key,title,coverage,angle,order,note}));
-function define(key){
- const spec=specs.find(s=>s.key===key),{angle,order}=spec,vr=key==='VR6'||key==='W12',flat=angle===180,dual=angle!==0&&key!=='VR6',n=order.length*(dual?2:1),length=order.length,spacing=vr?74:94,span=length*spacing,interval=720/n,centres=dual?[-angle/2,angle/2]:[0],parts=[];
+function define(key,audi=false){
+ let spec=specs.find(s=>s.key===key);
+ if(audi&&key==='V6')spec={...spec,angle:90};
+ if(audi&&key==='V10')spec={...spec,angle:90,order:[0,144,432,576,288]};
+ if(audi&&key==='R5')spec={...spec,order:[0,144,576,288,432]};
+ const {angle,order}=spec,vr=key==='VR6'||key==='W12',flat=angle===180,dual=angle!==0&&key!=='VR6',n=order.length*(dual?2:1),length=order.length,spacing=vr?74:94,span=length*spacing,interval=720/n,centres=dual?[-angle/2,angle/2]:[0],parts=[];
  for(let [b,a] of centres.entries())for(let j=0;j<length;j++){
-  const cant=vr?(j%2?7.5:-7.5):0,deg=a+cant,id=parts.length+1,phase=key==='V8'&&b?[90,540,360,270][j]:(order[j]+b*(flat?360:interval))%720;
+  const cant=vr?(j%2?7.5:-7.5):0,deg=a+cant,id=parts.length+1,phase=audi&&key==='V10'&&b?order[j]+90:key==='V8'&&b?[90,540,360,270][j]:(order[j]+b*(flat?360:interval))%720;
   parts.push({id,b,j,cant,deg,phase,x:(j-(length-1)*.5)*spacing+(dual?(b?1:-1)*(flat?16:11):0),pin:(deg-phase+1080)%360,face:flat&&b? -1:1,row:b*(vr?2:1)+(vr?j%2:0)})
  }
  return {...spec,vr,flat,dual,n,length,spacing,span,interval,centres,parts,rows:centres.length*(vr?2:1),sequence:[...parts].sort((a,b)=>a.phase-b.phase).map(p=>p.id)}

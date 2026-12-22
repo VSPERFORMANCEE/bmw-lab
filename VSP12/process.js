@@ -5,10 +5,10 @@ function fxFor(car,s,p){
  const work=limit(p.power/car.values[2][0]),boost=limit(air*.8+p.torque/1100);
  return {
   spin:(car.turbo==='IS38'?.22:0)+air*1.93+work*.6,
-  glow:limit(.8+(p.torque/350-1)*1.32+air*.32,.4,2.1),
+  glow:limit(.8+(p.torque/car.values[0][1]-1)*1.32+air*.32,.4,2.1),
   jet:limit(.9+s.mix*.073+air*.42-p.loss*.65+work*.18,.35,2.1),
   ignition:s.advance*2.35-p.knock*2.2,heat,knock:limit(p.knock/4),
-  stress:limit((p.torque-460)/85),work,boost,
+  stress:limit((p.torque-car.values[1][1])/85),work,boost,
   turbine:limit(.15+work*.46+boost*.18+heat*.39),
   exhaust:limit(.14+work*.47+boost*.11+heat*.53+max(0,-s.advance)*.035),
   piston:limit(.08+work*.4+boost*.12+heat*.34+p.knock*.06)
@@ -26,9 +26,9 @@ function updateProcess(p){
  if(lens==='flow'){
   $('lensInfo').innerHTML='<span class="air">● Воздух</span><span class="fuel">● Впрыск</span><span class="gas">● Выпуск</span>'
  }else{
-  $('lensInfo').innerHTML=[['Поршни',fx.piston],['Выпуск',fx.exhaust],['Турбина',fx.turbine]].map(([label,f])=>'<span>'+label+'<i style="--pct:'+Math.round(f*100)+'%"></i></span>').join('')
+  $('lensInfo').innerHTML=[['Поршни',fx.piston],['Выпуск',fx.exhaust],[thermalName(CAR),CAR.kind==='na'?fx.heat:fx.turbine]].map(([label,f])=>'<span>'+label+'<i style="--pct:'+Math.round(f*100)+'%"></i></span>').join('')
  }
- $('lensInfo').insertAdjacentHTML('beforeend','<small>'+(warn?'Риск детонации · ЭБУ сдвигает искру позже':lens==='flow'?'Путь через интеркулер показан условно.':'Относительная тепловая нагрузка. Ярче — горячее.')+'</small>');
+ $('lensInfo').insertAdjacentHTML('beforeend','<small>'+(warn?(CAR.diesel?'Жёсткое сгорание · подача ограничена':'Риск детонации · ЭБУ сдвигает искру позже'):lens==='flow'?'Маршруты потоков показаны условно.':'Относительная тепловая нагрузка. Ярче — горячее.')+'</small>');
  $('lensInfo').classList.toggle('warn',warn)
 }
 // Draw time-coded paths through the ports and runner centre lines.
@@ -85,6 +85,6 @@ function processFrame(states,deg,speed,fx){
 for(const b of document.querySelectorAll('[data-lens]'))b.onclick=()=>{
  lens=b.dataset.lens;
  for(const v of document.querySelectorAll('[data-lens]'))v.setAttribute('aria-pressed',String(v===b));
- if(lens!=='metal'){mode='cut';focusPart('all',true);if(lens==='flow'){goal.yaw=-41;goal.pitch=22;goal.zoom=.92}}
+ if(lens!=='metal'){mode='cut';focusPart('all',true);if(lens==='flow'){goal.yaw=CAR.variant?-19:-41;goal.pitch=motor.spec?.dual?-14:22;goal.zoom=.92}}
  updateProcess(Model.compute(config,rpm));dirty=true
 };

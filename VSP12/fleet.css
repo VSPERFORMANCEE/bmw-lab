@@ -46,6 +46,8 @@ dialog .x{float:right;line-height:1;font-size:25px;border:1px solid #fff2;width:
 #compare{width:920px;max-width:96vw;max-height:92dvh;background:#13191e;overscroll-behavior:contain}
 #twins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
 .twin{border:1px solid #ffffff21;overflow:hidden;border-radius:13px;min-width:0;background:#1a222b}
+.twin .pickSide{background:#293541;border-bottom:1px solid #ffffff20;border-radius:0;text-align:left;width:100%;font-size:clamp(12px,3vw,16px);min-height:44px;padding:5px 9px;white-space:normal;line-height:1.25}
+.twin .pickSide:hover{background:#394654}
 .twin select{font-size:16px;width:100%;background:#242d37;display:block;padding:0 12px;height:42px;border-radius:0;border-bottom:1px solid #ffffff0f;font-weight:530;white-space:nowrap;text-overflow:ellipsis}
 .twin select+select{background:#1b222a;color:#c1cedd;font-size:14px}
 .twin canvas{position:static;width:100%;height:clamp(170px,34svh,360px);touch-action:pan-y;cursor:auto;background:radial-gradient(ellipse at center,#40505b,#101416 85%)}

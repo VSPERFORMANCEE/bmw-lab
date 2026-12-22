@@ -12,4 +12,5 @@ const page=`<!DOCTYPE html>
 <a class="hero" href="Golf-GTI.html"><div><em>Симулятор чип-тюнинга</em><h1>Volkswagen Golf GTI</h1><p>EA888 Gen 3 &nbsp; · &nbsp; 220 → 330 л. с. &nbsp; · &nbsp; 3D-разрез</p><b>Настроить двигатель ↗</b></div><img src="data:image/png;base64,${b('golf.png')}" alt="Volkswagen Golf GTI"></a>
 <h2>12 компоновок двигателя</h2><p class="note">Выберите мотор, чтобы рассмотреть разрез, разобрать его на узлы и проследить за движением поршней.</p><section>${cards}</section>
 <footer>Числа под моделями показывают предварительный охват каталога VSP. Иллюстрации объясняют устройство компоновок. У отдельных модификаций отличаются размеры, порядок работы и оборудование. Полный симулятор тюнинга доступен для Golf GTI VII.</footer></main></body></html>`;
+fs.writeFileSync('../output/VSP12/Audi.html',require('./fleet.cjs').gallery(page,true)+'<!--'+fs.readFileSync('GolosText-OFL.txt','utf8').replaceAll('--','—')+'-->');
 fs.writeFileSync('../output/VSP12/index.html',require('./fleet.cjs').gallery(page)+'<!--'+fs.readFileSync('GolosText-OFL.txt','utf8').replaceAll('--','—')+'-->');
