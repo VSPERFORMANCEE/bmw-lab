@@ -1,0 +1,50 @@
+.finder{color:#f3f6f9;--panel:#192129;--edge:#ffffff18}
+.finder button,.finder input{color:inherit;font:inherit;outline-offset:3px}
+.finder input{box-sizing:border-box;width:100%;height:46px;padding:0 15px;border-radius:10px;border:1px solid #ffffff36;background:#0d1218;font-size:16px;appearance:auto}
+.finder input::placeholder{color:#99a8b7;font-size:14px}
+.finder .makes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.finder .makes button,.finder .noCars button{font-size:14px;cursor:pointer;background:var(--panel);border:1px solid var(--edge);min-height:39px;border-radius:9px;padding:0 16px;display:inline-flex;justify-content:center;align-items:center}
+.finder .makes button[aria-pressed=true]{background:#e30017;border-color:#ff4150;color:white}
+.finder .found{font-size:13px;font-weight:450;color:#b8c5d2;margin:13px 0}
+.finder .matches{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:10px;align-items:start}
+.finder .modelTile{overflow:hidden;background:linear-gradient(112deg,#25323f,#161d24);border:1px solid var(--edge);padding:0;margin:0;border-radius:13px;min-width:0}
+.finder a.modelTile,.finder summary{box-sizing:border-box;list-style:none;display:grid;grid-template-columns:38% 1fr auto;align-items:center;gap:8px;cursor:pointer;padding:9px;min-height:96px;font-size:15px;line-height:1.28;text-decoration:none}
+.finder .carArt{background-position:center 40%;background-size:100% auto;background-repeat:no-repeat;filter:drop-shadow(0 6px 6px #0007);height:89px}
+.finder .modelTile:hover,.finder details[open]{border-color:#f33447}
+.finder summary::-webkit-details-marker,.finder summary:after,.finder summary:before{display:none}
+.finder .carName b{display:block;font-weight:600;letter-spacing:-.03em;font-size:19px}
+.finder .carName small,.finder .variants small{color:#b7c5d2;font-size:13px;font-weight:430;display:block;margin:3px 0}
+.finder .modelTile i{padding:5px;color:#e0e9f2;font:540 13px Golos,Arial,sans-serif;align-self:start;white-space:nowrap}
+.finder .variants{background:#12181e;padding:9px 10px 10px}
+.finder .variants>small{margin:0 0 8px 4px;font-size:12px}
+.finder a.version{color:inherit;display:flex;gap:4px;justify-content:space-between;align-items:center;min-height:59px;font-size:13px;line-height:1.3;padding:6px 9px;border-radius:9px;background:#1f2933;border:1px solid transparent;text-decoration:none;box-sizing:border-box;margin:4px 0 0}
+.finder a.version:hover,.finder a[aria-current]{border-color:#ff354b}
+.finder .version strong{font-size:13px;font-weight:550;white-space:nowrap;color:#f5f8fb}
+.finder .version b{font-weight:550}
+.finder .noCars{padding:16px 0 25px}
+.finder .noCars button{margin-left:6px}
+#garage .matches{display:block;overflow:auto;overscroll-behavior:contain;max-height:51dvh}
+#garage .modelTile{margin:5px 0}
+#garage .version{min-height:53px}
+#garage summary{grid-template-columns:25% 1fr auto;min-height:68px;padding:5px 10px}
+#garage .carArt{height:65px}
+#garage .carName b{font-size:16px}
+#garage .carName small{font-size:12px}
+#garage h2{margin-bottom:13px}
+#garage .makes button,.finder.compact .makes button{font-size:12px;min-height:36px;padding:0 10px}
+@media(max-width:640px){
+ .finder .matches{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .finder .modelTile[open]{grid-column:1/-1}
+ .finder a.modelTile,.finder summary{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:148px;padding:9px 11px}
+ .finder .modelTile i{position:absolute;right:4px;top:3px;background:#182129b8;border-radius:6px;font-size:12px}
+ .finder .carArt{height:82px;background-size:auto 155px;background-position:center 40%}
+ .finder .carName b{font-size:16px}
+ .finder .carName small{font-size:12px;line-height:1.13}
+ .finder .modelTile[open] summary,#garage summary{display:grid;grid-template-columns:36% 1fr auto;gap:8px;min-height:74px}
+ .finder .modelTile[open] i,#garage i{position:static;background:none}
+ .finder .modelTile[open] .carArt,#garage .carArt{background-size:100% auto}
+ .finder .makes button,.finder .noCars button{font-size:13px;padding:0 12px}
+ .finder .makes,#garage .finder .makes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
+ .finder .makes button,#garage .finder .makes button{font-size:13px;padding:0 3px;min-height:38px}
+}
+@media(max-width:380px){.finder .carArt{background-size:auto 134px;height:77px}.finder .carName b{font-size:15px}.finder .makes button{padding:0 9px}}

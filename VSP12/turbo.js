@@ -97,12 +97,17 @@ tube(shell,dark,[[-148,198,68],[-162,151,73],[-143,52,115],[-110,-8,118],[16,-6,
 for(let x of [-83,-40,15])ring(shell,steel,x,-6,120,10,7,5,'x',24);
 for(let x of [-147,-72,0,72,147])for(let s of [-1,1])box(headCover,dark,x,381,s*45,6,7,65,2);
 pack();
-function runMotor(angle,rot){
+const throwsByCylinder=shaft.children.filter(g=>g.name.startsWith('Throw '));
+function runMotor(angle,rot,cc=1984){
  shaft.rotation.x=angle*rad;rotor.rotation.z=rot;
  for(let c of cams)c.rotation.x=angle*rad/2;
  for(let [i,o] of gears.entries())o.rotation.x=angle*rad/(i?2:1);
- let states=xs.map((x,i)=>kinematics(angle,i));
+ // Keep deck height constant in the educational cutaway.
+ const radius=cc===1798?42.05:R,length=L+(R-radius);
+ let states=xs.map((x,i)=>kinematics(angle,i,radius,length));
  for(let [i,v] of states.entries()){
+  throwsByCylinder[i].position.y=(radius-R)*(i===0||i===3?1:-1);
+  conrods[i].scale.y=length/L;
   pistons[i].position.y=v.p;conrods[i].position.set(xs[i],v.y,v.z);conrods[i].rotation.x=v.swing
  }
  for(let {stem,spring,i,s} of lifters){

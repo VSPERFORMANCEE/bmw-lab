@@ -1,6 +1,5 @@
 const cars=require('./cars.json');
 const files=require('node:fs');
-const inline=name=>'url(data:image/png;base64,'+files.readFileSync(__dirname+'/'+name+'.png').toString('base64')+')';
 // Source rectangles in the transparent side-profile atlas. Keep wheels aligned with hubs.
 const carsArt=[null,[46,327,204,801,57],[438,711,244,812,55],[803,1074,237,805,54],[1165,1450,211,796,55]];
 function skin(c,scope){
@@ -13,38 +12,61 @@ function skin(c,scope){
  }
  return style
 }
-function picker(current){
- return '<dialog id="garage"><button class="x" aria-label="Закрыть" data-exit>×</button><div class="eyebrow"><em></em>EA888 Gen 3</div><h2>Выберите автомобиль</h2><p>Мощность в л. с. для стока, Stage 1 и Stage 2</p>'+cars.map(c=>
- '<a href="'+c.slug+'.html" '+(current.id===c.id?'aria-current="page"':'')+'><span><b>'+c.brand+' '+c.name+'</b><small>'+c.gen+' · '+c.years+' · '+c.turbo+'</small></span><strong>'+c.values.map(r=>r[0]).join(' → ')+'</strong></a>').join('')+'</dialog>'
+const photos=require('./thumbnails.json');
+const read=f=>files.readFileSync(__dirname+'/'+f,'utf8');
+function prepare(out){
+ files.mkdirSync(out+'cars',{recursive:true});
+ for(const [name,img] of Object.entries(photos))files.writeFileSync(out+'cars/'+name+'.webp',Buffer.from(img.data,'base64'));
+ for(const name of ['golf.png','fleet.png','VSP_on_dark.svg','GolosText.ttf','preview.webp'])files.copyFileSync(__dirname+'/'+name,out+'cars/'+name);
+}
+function picker(compact=false){
+ const makes=['',...new Set(cars.map(c=>c.brand))];
+ return '<div class="finder'+(compact?' compact':'')+'"><input aria-label="Поиск автомобиля" placeholder="Модель, год или мощность в стоке" type="search" autocomplete="off"><div class="makes">'+makes.map(make=>'<button data-make="'+make+'">'+(make||'Все')+'</button>').join('')+'</div><div class="found" role="status"></div><div class="matches"></div><div class="noCars" hidden>Нет совпадений <button>Сбросить фильтры</button></div></div>'
+}
+function appearance(c){
+ const preset=cars.slice(0,5).find(x=>x.photo===c.photo);
+ if(preset)return '.sideCar,.vehicle,.wheel{background-image:url(cars/'+(preset.sprite?'fleet':'golf')+'.png)}'+skin(preset,'body');
+ const [l,t,r,b]=photos[c.photo].rect,w=r-l,h=b-t;
+ const img='background-image:url(cars/'+c.photo+'.webp);background-size:'+20000/w+'% auto;background-position:'+l/(200-w)*100+'% '+t/(200-h)*100+'%;';
+ return 'body{--ratio:'+w/h+'}.sideCar,.vehicle{'+img+'}.vehicle{transform:scaleX(-1)}.vehicle .wheel{display:none}.heroCar{width:min(44%,'+Math.round(95*w/h)+'px)}@media(max-width:950px){.heroCar{width:min(43%,'+Math.round(75*w/h)+'px);right:4%}}'
 }
 function buildCar(template,c){
- const vehicle=c.brand+' '+c.name+' '+c.gen,engine=c.brand==='Audi'?'2.0 TFSI':'2.0 TSI';
+ const vehicle=c.brand+' '+c.name+' '+c.gen+' · '+c.years+' · '+(c.listed||c.values[0][0])+' л. с.';
+ const engine=(c.cc===1798?'1.8':'2.0')+(c.brand==='Audi'?' TFSI':c.brand==='Porsche'?' Turbo':' TSI');
  const data='<div class="powertrain"><span>'+c.turbo+'</span><span>'+(c.awd?'Полный привод':'Передний привод')+'</span><span>'+c.gear+'</span><span>≈ '+c.mass+' кг</span></div>';
  const names=c.name.split(' '),end=names.pop();
  const title=names.join(' ')+' <strong>'+end+'</strong>';
- const description='<p>Данные по мощности, моменту, разгону и доработкам взяты из карточки VSP. Для расчёта выбрана типовая комплектация '+c.gear+' с водителем. Масса ориентировочная. Модель турбины, форма кривых, сцепление шин, потери и нагрев иллюстративны. Цвет нагретого металла усилен.</p>'+data+'<a target="_blank" rel="noopener" href="'+c.spec+'">Справочные данные комплектации ↗</a>';
- return template
- .replace(/(?:Volkswagen )?Golf GTI VII/g,vehicle)
+ const alert=(c.listed?'В названии VSP '+c.listed+' л. с., в таблице '+c.values[0][0]+'. Расчёт по таблице. ':'')+(c.estimated?'В VSP нет времени 0–100. Разгон расчётный. ':'')+(c.check?'Для этой версии уточните код двигателя.':'');
+ const note=alert?'<div class="catalogNote">'+alert+'</div>':'';
+ const description='<p>Мощность и момент взяты из таблиц VSP. Для примера выбрана типовая комплектация. Масса с водителем, трансмиссия, турбина, форма кривых и нагрев ориентировочные. Для конкретного автомобиля сверьте код двигателя. Изображение кузова иллюстративное.</p>'+data+(c.spec?'<a target="_blank" rel="noopener" href="'+c.spec+'">Справочные данные комплектации ↗</a>':'');
+ const [hp,nm,time]=c.values[0];
+ return template.replace(/(?:Volkswagen )?Golf GTI VII/g,vehicle)
  .replace('Симулятор тюнинга Golf GTI','Симулятор тюнинга '+vehicle)
  .replaceAll('2.0 TSI',engine)
+ .replaceAll('92,8 мм',c.cc===1798?'84,1 мм':'92,8 мм')
  .replaceAll(cars[0].url,c.url)
- .replace('https://www.volkswagen-newsroom.com/en/new-golf-gti-international-press-presentation-2976','https://www.garrettmotion.com/wp-content/uploads/2021/08/Garrett_Performance_PowerMax_2.0L_VW_Turbocharger_898199-5001W-898200-5001W.pdf')
- .replace('Техническое описание Volkswagen','Семейство турбокомпрессоров')
- .replace('VOLKSWAGEN • VII',c.brand+' · '+c.gen)
+ .replace('https://www.volkswagen-newsroom.com/en/new-golf-gti-international-press-presentation-2976','https://www.bar-tek.com/ea888-engine-codes')
+ .replace('Техническое описание Volkswagen','Семейство EA888')
+ .replace('VOLKSWAGEN • VII',c.brand+' · '+c.gen+' · '+c.years)
  .replace('Golf <strong>GTI</strong>',title)
+ .replace('EA888 Gen 3</p>','EA888 Gen '+(c.cycle||'3')+' · '+hp+' л. с.</p>')
+ .replace('id="power">220','id="power">'+hp).replace('id="torque">350','id="torque">'+nm).replace('id="accel">6,5','id="accel">'+(time?String(time).replace('.',','):'—'))
  .replace(/<div class="heroCar">.*?<\/div>/,'<div class="heroCar"><div class="sideCar" role="img" aria-label="'+vehicle+'"></div></div><button id="switchCar" aria-label="Сменить автомобиль" aria-haspopup="dialog"><span>Сменить авто ⌄</span></button>')
  .replace('<div class="stick">',data+'<div class="stick">')
- .replace('<dialog id="about">',picker(c)+'<dialog id="about">')
+ .replace('<dialog id="about">','<dialog id="garage"><button class="x" aria-label="Закрыть" data-exit>×</button><h2>Выберите автомобиль</h2>'+picker(true)+'</dialog><dialog id="about">')
  .replace('<h2>О модели</h2>','<h2>О модели</h2>'+description)
- .replace('</style>',()=>'.sideCar,.vehicle,.wheel{background-image:'+inline(c.sprite?'fleet':'golf')+'}'+skin(c,'body')+'</style>')
- .replace('@@PROFILE@@',()=> 'const CARS='+JSON.stringify(cars)+',CAR=CARS['+c.sprite+'];')
+ .replace('</header>','</header>'+note)
+ .replace('Три эталонных результата приведены по каталогу VSP.',c.estimated?'В каталоге нет времени разгона. Все четыре результата рассчитаны симулятором.':'Три эталонных результата приведены по каталогу VSP.')
+ .replace('Пики мощности, момента и время разгона для трёх эталонных вариантов взяты из каталога VSP.',c.estimated?'Время разгона рассчитано симулятором.':'Время разгона трёх базовых вариантов взято из VSP.')
+ .replace('</style>',()=>appearance(c)+'</style>')
+ .replace('@@ID@@',String(c.id))
 }
 function gallery(page){
- const cards=cars.map(c=>'<a class="fleetCard f'+c.sprite+'" href="'+c.slug+'.html"><small>'+c.brand+' · '+c.gen+'</small><div class="artBox"><div class="sideCar"></div></div><strong>'+c.name+' ↗</strong><small>'+c.values[0][0]+' → '+c.values[2][0]+' л. с.</small></a>').join('');
- const style='.roster .sideCar{background-image:'+inline('fleet')+'}.roster .f0 .sideCar{background-image:'+inline('golf')+'}'+cars.map(c=>skin(c,'.f'+c.sprite)).join('')+
- '.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 42px}.fleetCard{min-width:0;background:linear-gradient(140deg,#2c3944,#14191e);border:1px solid #fff2;padding:14px;border-radius:14px}.fleetCard:hover{border-color:#ff2639}.fleetCard strong{font-size:clamp(15px,1.35vw,23px)}.fleetCard small{margin:0}.artBox{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;aspect-ratio:2.1;overflow:hidden;margin:6px -9px}.sideCar{width:100%;aspect-ratio:var(--ratio);background-position:center var(--offset);background-size:100% auto;background-repeat:no-repeat;filter:drop-shadow(0 6px 4px #0007)}.f0 .sideCar{transform:translateY(-18%)}.f0 .artBox{display:flex;align-items:flex-start}@media(max-width:850px){.roster{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.roster{grid-template-columns:repeat(2,1fr);gap:9px}.fleetCard{padding:10px}.fleetCard small{font-size:12px}.fleetCard:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}.fleetCard:last-child .artBox{grid-column:2;grid-row:1/4;margin:0}}';
- return page.replace(/<a class="hero"[^]*?<\/a>/,'<div style="margin-top:24px"><em>Симулятор чип-тюнинга</em><h1 style="margin:5px 0 0">EA888 Gen 3</h1><p class="note">Выберите автомобиль. Сравните программы, проследите за работой двигателя и запустите заезд до 100 км/ч.</p></div><div class="roster">'+cards+'</div>')
- .replace('Полный симулятор тюнинга доступен для Golf GTI VII.','Для пяти автомобилей с EA888 доступны полные симуляторы.')
- .replace('</style>',()=>style+'</style>')
+ const content='<div class="garageHero"><em>Симулятор чип-тюнинга</em><h1>EA888 Gen 3</h1><p class="note">Выберите автомобиль и мощность в стоке. Сравните Stage 1 и Stage 2 на 3D-модели и в разгоне до 100 км/ч.</p></div>'+picker()+'<p class="note">Включены версии 1.8 и 2.0, в том числе Gen 3B. Годы указаны по каталогу VSP. На переходных версиях сверьте код двигателя.</p>';
+ const css=read('finder.css')+'.garageHero{margin-top:24px}.garageHero h1{font-size:clamp(35px,4vw,54px);margin:2px 0;letter-spacing:-.05em}.finder{margin-bottom:20px}';
+ const init=read('finder.js')+'\nmountFinder(document.querySelector(".finder"),'+JSON.stringify(cars)+');';
+ return page.replace(/<a class="hero"[^]*?<\/a>/,()=>content)
+ .replace('Полный симулятор тюнинга доступен для Golf GTI VII.','')
+ .replace('</style>',()=>css+'</style>').replace('</body>',()=>'<script>'+init+'</script></body>')
 }
-module.exports={cars,buildCar,gallery};
+module.exports={cars,prepare,buildCar,gallery};

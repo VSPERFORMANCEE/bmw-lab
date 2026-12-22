@@ -1,5 +1,5 @@
 const fs=require('fs');process.chdir(__dirname);
-const src=f=>fs.readFileSync(f,'utf8'),asset=f=>fs.readFileSync(f).toString('base64');
+const src=f=>fs.readFileSync(f,'utf8');
 const out='../output/VSP12/';fs.mkdirSync(out,{recursive:true});
 let html=src('index.html');
 let expl=html.slice(html.indexOf('<div class="sectionLabel">Узлы'),html.indexOf('<div class="phases">'));
@@ -32,12 +32,23 @@ app=app.replace(/programs=\[\[220.*?\];/,"programs=Model.catalog.map(c=>[c.hp,c.
  .replace('heatMaterials(st)','heatMaterials(st);processFrame(st,angle,rpm,engineFX)')
  .replace('if(!engineVisible)return;','if(!engineVisible||comparing)return;');
 const fleet=require('./fleet.cjs');
-let code=[src('base.js'),'@@PROFILE@@',src('simulation.js'),src('block.js'),src('head.js'),src('chain.js'),
+fleet.prepare(out);
+const profiles='const CARS='+JSON.stringify(fleet.cars)+',CAR=CARS.find(c=>c.id===Number(document.body.dataset.vehicle));';
+let code=[src('base.js'),profiles,src('finder.js'),src('simulation.js'),src('block.js'),src('head.js'),src('chain.js'),
  src('turbo.js').replace('pack();',()=>src('detailing.js')+'\npack();'),effects,src('post.js'),src('control.js'),
  src('process.js'),app,src('live.js'),src('compare.js'),src('phone.js')].join('\n');
 html=html.replace('<div id="tele">',src('instruments.html')+'<div id="tele">')
  .replace('<dialog id="about">',src('comparison.html')+'<dialog id="about">');
-for(let [tag,v] of Object.entries({LOGO:asset('VSP_on_dark.svg'),CSS:['style','dashboard','phone','fleet'].map(f=>src(f+'.css')).join('\n'),FONT:asset('GolosText.ttf'),LIB:src('three.min.js'),APP:code,PREVIEW:asset('preview.webp')}))html=html.replace('@@'+tag+'@@',()=>v);
+const css=['style','dashboard','phone','fleet','finder'].map(f=>src(f+'.css')).join('\n').replace('data:font/ttf;base64,@@FONT@@','GolosText.ttf');
+fs.writeFileSync(out+'cars/lab.css',css);
+html=html.replace('data:image/svg+xml;base64,@@LOGO@@','cars/VSP_on_dark.svg')
+ .replace('data:image/webp;base64,@@PREVIEW@@','cars/preview.webp')
+ .replace('<style>@@CSS@@</style>','<link rel="stylesheet" href="cars/lab.css?v='+require('node:crypto').createHash('sha256').update(css).digest('hex').slice(0,12)+'"><style></style>');
+// Share the heavy renderer across models and invalidate it when the source changes.
+const bundle=src('three.min.js')+';\n'+code;
+const hash=require('node:crypto').createHash('sha256').update(bundle).digest('hex').slice(0,12);
+fs.writeFileSync(out+'ea888.js',bundle);
+html=html.replace('<body','<body data-vehicle="@@ID@@"').replace('<script>@@LIB@@</script><script>@@APP@@</script>','<script src="ea888.js?v='+hash+'"></script>');
 for(const car of fleet.cars){
  const page=fleet.buildCar(html,car);
  if(/@@[A-Z]+@@/.test(page)||!page.includes('id="phase"'))throw Error('Missing component '+car.slug);

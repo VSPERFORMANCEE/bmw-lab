@@ -17,7 +17,7 @@ function hermite(x,a,b,u,v,du=0,dv=0){
 function reference(r,i){
  const cap=catalog[i].nm,peak=catalog[i].hp;
  const top=i?(large?5800+100*i:5320+100*i):car.peak;
- const end=i?(large?Math.floor(peak*K/cap/20)*20-480:3940-40*i):car.end;
+ const end=i?Math.min(large?Infinity:3940-40*i,Math.floor(peak*K/cap/20)*20-(large?480:160)):car.end;
  const start=i?(large?2260:1900)+80*i:car.start;
  if(r<start)return i?reference(r,0)+(cap-catalog[0].nm)*smooth((r-1250)/(start-1250)):hermite(r,1000,start,162,cap,.28,0);
  if(r<=end)return cap;
@@ -46,7 +46,7 @@ function compute(s,r){
  const request=base+effort*(b1*19+b2*17)*(1-smooth((r-3000)/780));
  const lowCut=low*.01*(1-smooth((r-1900)/1500));
  const target=Math.min(cap,request)*(1-lowCut);
- const utilization=target*r/K*(1+m/100)/((large?423:358)*pump/100);
+ const utilization=target*r/K*(1+m/100)/((large?423:car.cc===1798?282:358)*pump/100);
  const deficit=pos(utilization-1);
  const risks=[
  ['Предел подачи топлива',deficit/.1,'Расчётная потребность превышает доступную подачу. Модель снижает нагрузку. На машине проверяют, совпадает ли фактическое давление в рампе с заданным.'],
@@ -101,7 +101,10 @@ const Acceleration=(()=>{
   return {times,distances,total:times[100]}
  }
  const bases=Model.presets.map(s=>trace(Model.curve(s),s));
- const refs=Model.catalog.map(o=>o.seconds);
+ // Missing times stay null in the catalogue. In that case use the integrated
+ // trace with illustrative launch delay and shift losses, labelled in the UI.
+ const refs=Model.catalog.map((o,i)=>o.seconds??Math.round((bases[i].total+shifts.length*cut+.55)*10)/10);
+ Model.catalog.forEach((o,i)=>{o.seconds=refs[i]});
  function estimate(curve,s){
   const raw=trace(curve,s),t=raw.total;
   // Continuous piecewise calibration against all three VSP reference times.

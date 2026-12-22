@@ -15,6 +15,10 @@ const parts={
  block:['Блок цилиндров','Четыре цилиндра диаметром 82,5 мм образуют рабочий объём 1 984 см³. Красная кромка показывает плоскость разреза.','Чип-тюнинг не меняет объём цилиндров. Дополнительная тяга связана с массой воздуха, топливом и моментом зажигания.',[0,125,0],1.52,-14,10],
  intake:['Впускной коллектор','После охлаждения сжатый воздух через дроссель и четыре канала поступает к впускным клапанам.','ЭБУ согласует положение дросселя и наддув с запрошенным моментом. При нагреве плотность воздуха падает.',[5,178,132],1.54,24,7]
 };
+if(typeof CAR!=='undefined'&&CAR.cc===1798){
+ parts.piston[2]=parts.piston[2].replace('92,8','84,1');
+ parts.crank[1]=parts.crank[1].replace('46,4','42,05').replace('92,8','84,1')
+}
 const keys=Object.keys(parts),programs=[[220,350,'6,5',1],[310,450,'5,6',1.31],[330,480,'5,4',1.53]];
 for(let k of keys)$('part').add(new Option(parts[k][0],k));
 let mode='cut',selected='all',tune=0,angle=82,rot=0,rpm=2400,slow=60,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,pinsOn=true;
@@ -129,7 +133,7 @@ function frame(now){
  }
  for(let g of Object.values(layers))g.position.set(...g.userData.move).multiplyScalar(cam.apart);
  intake.position.x=370*cam.apart;intake.position.z=235*cam.apart;shadow.position.y=-169-138*cam.apart;
- let st=runMotor(angle,rot);gases(st,programs[tune][3],rpm/6500);readout(st);
+ let st=runMotor(angle,rot,typeof CAR==='undefined'?1984:CAR.cc);gases(st,programs[tune][3],rpm/6500);readout(st);
  let span=max(608*H/max(100,H-100),746/camera.aspect)/cam.zoom;
  let a=cam.yaw*rad,b=cam.pitch*rad;
  let d=span/(2*Math.tan(camera.fov*rad/2));

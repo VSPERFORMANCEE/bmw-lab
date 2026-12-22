@@ -18,6 +18,13 @@ for (const page of ['VSP12/index.html', ...require('./cars.json').map(c=>'VSP12/
   assert(!/@@[A-Z]+@@/.test(fs.readFileSync(src, 'utf8')), page);
   fs.copyFileSync(src, path.join(dest, path.basename(page)));
 }
+fs.copyFileSync(path.join(out,'VSP12/ea888.js'),path.join(dest,'ea888.js'));
+fs.cpSync(path.join(out,'VSP12/cars'),path.join(dest,'cars'),{recursive:true});
+for(const car of require('./cars.json')){
+ const doc=fs.readFileSync(path.join(dest,car.slug+'.html'),'utf8');
+ assert(doc.includes('data-vehicle="'+car.id+'"')&&doc.includes(car.url)&&doc.includes('src="ea888.js?v='),car.slug);
+ assert(fs.statSync(path.join(dest,'cars',car.photo+'.webp')).size>500);
+}
 const gallery = fs.readFileSync(path.join(dest, 'index.html'), 'utf8');
 const keys = new Set(Array.from(gallery.matchAll(/Motors\.html#([A-Z0-9]+)/g), m => m[1]));
 assert.equal(keys.size, 12);

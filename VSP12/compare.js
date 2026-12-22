@@ -1,17 +1,27 @@
-$('switchCar').onclick=()=>$('garage').showModal();
+let resetGarage;
+function openGarage(){
+ const root=$('garage').querySelector('.finder');
+ if(!resetGarage)resetGarage=mountFinder(root,CARS,CAR);
+ else resetGarage();
+ $('garage').showModal();
+ const list=root.querySelector('.matches'),active=list.querySelector('[aria-current]');
+ if(active)list.scrollTop+=active.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.35
+}
+$('switchCar').onclick=()=>openGarage();
 for(const b of document.querySelectorAll('[data-exit]'))b.onclick=()=>b.closest('dialog').close();
 for(const dlg of [$('compare'),$('garage')])dlg.addEventListener('click',e=>{
  if(e.target!==dlg)return;
  const b=dlg.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()
 });
-const sides=[],simulators=CARS.map(vehicleModel);
+const sides=[],simulators=new Map([[CAR.id,{Model,Acceleration}]]);
+const orderedCars=[...CARS].sort((a,b)=>a.brand.localeCompare(b.brand)||a.name.localeCompare(b.name)||a.years.localeCompare(b.years)||a.values[0][0]-b.values[0][0]);
 let compareAngle=0,compareView='motor',compareSpeed=2400,compareDirty=true,compareRunning=false,previousTime=0;
 let savedView;
 for(let i=0;i<2;i++){
  const node=document.createElement('div');node.className='twin';
  const tag=i?'Б':'А';
- node.innerHTML='<select aria-label="Автомобиль '+tag+'">'+CARS.map(c=>'<option>'+c.brand+' '+c.name+'</option>').join('')+'</select>'+
+ node.innerHTML='<select aria-label="Автомобиль '+tag+'">'+orderedCars.map(c=>'<option value="'+c.id+'">'+c.brand+' '+c.name+' · '+(c.listed||c.values[0][0])+' · '+c.gen+' '+c.years+'</option>').join('')+'</select>'+
  '<select aria-label="Программа '+tag+'"><option>Сток</option><option>Stage 1</option><option>Stage 2</option><option>Свой</option></select>'+
  '<canvas aria-label="Разрез '+tag+'"></canvas><div class="twinNumbers"></div>';
  $('twins').append(node);
@@ -24,14 +34,17 @@ function updateComparison(){
  compareSpeed=+$('compRpm').value;
  $('compSpeed').textContent=fmt(compareSpeed);range('compRpm');
  for(const d of sides){
-  const n=d.car.selectedIndex,c=CARS[n],{Model:m,Acceleration:a}=simulators[n],j=d.program.selectedIndex;
+  const c=orderedCars[d.car.selectedIndex],n=c.id,j=d.program.selectedIndex;
+  if(!simulators.has(n))simulators.set(n,vehicleModel(c));
+  const {Model:m,Acceleration:a}=simulators.get(n);
+  d.cc=c.cc;
   const s=j===3?(c.id===CAR.id?custom:savedProfile(c,m.presets[1])):m.presets[j];
   const p=m.compute(s,compareSpeed),key=n+'-'+j+'-'+JSON.stringify(s);
   if(d.key!==key){
    const curve=m.curve(s);d.seconds=a.estimate(curve,s).seconds;d.peak=curve.hp.power;d.key=key
   }
   d.fx=fxFor(c,s,p);d.sample=p;
-  d.out.innerHTML='<b>'+fmt(p.power)+' л. с.</b><b>'+fmt(p.torque)+' Н·м</b><span>Пик <strong>'+fmt(d.peak)+' л. с.</strong></span><span>0–100 <strong>'+fmt(d.seconds,j===3?2:1)+' с</strong></span><span>Впуск <strong>'+fmt(p.heat)+' °C</strong></span><span>'+c.turbo+' · '+(c.awd?'4×4':'передний')+'</span>'+(p.knock>.15?'<em>Риск детонации</em>':'')
+  d.out.innerHTML='<b>'+fmt(p.power)+' л. с.</b><b>'+fmt(p.torque)+' Н·м</b><span>Пик <strong>'+fmt(d.peak)+' л. с.</strong></span><span>0–100 <strong>'+(c.estimated?'≈':'')+fmt(d.seconds,j===3?2:1)+' с</strong></span><span>Впуск <strong>'+fmt(p.heat)+' °C</strong></span><span>'+c.turbo+' · '+(c.awd?'4×4':'передний')+'</span><span>'+c.gen+' · '+c.years+'</span><span>Сток '+c.values[0][0]+' л. с.</span>'+(c.listed?'<em>В названии '+c.listed+' л. с.</em>':'')+(p.knock>.15?'<em>Риск детонации</em>':'')
  }
  const [a,b]=sides;
  function diff(x,n=0){const z=+x.toFixed(n);return (z>0?'+':'')+fmt(z,n)}
@@ -83,7 +96,7 @@ function compareTick(now){
   if(d.canvas.width!==w||d.canvas.height!==h){d.canvas.width=w;d.canvas.height=h}
   Object.assign(engineFX,d.fx);
   d.rotor+=step*rad*(2.1+d.fx.spin+compareSpeed/4200);
-  const st=runMotor(compareAngle,d.rotor);
+  const st=runMotor(compareAngle,d.rotor,d.cc);
   gases(st,d.fx.glow,compareSpeed/6500,d.fx.ignition,d.fx.jet);heatMaterials(st);processFrame(st,compareAngle,compareSpeed,d.fx);
   if(screenFX)screenFX.draw();else renderer.render(scene,camera);
   d.ctx.clearRect(0,0,w,h);d.ctx.drawImage(renderer.domElement,0,0)
@@ -96,7 +109,7 @@ $('compareBtn').onclick=()=>{
  savedView={mode,selected,isolated,playing};
  compareAngle=angle;comparing=true;compareView='motor';
  for(let i=0;i<2;i++){
-  sides[i].car.selectedIndex=CAR.sprite;sides[i].program.selectedIndex=i?tune||2:0;
+  sides[i].car.value=String(CAR.id);sides[i].program.selectedIndex=i?tune||2:0;
   sides[i].rotor=rot
  }
  $('compRpm').value=rpm;compToggle(playing);updateComparison();

@@ -16,6 +16,10 @@ for(let a=0;a<720;a++){
  }
 }
 assert(abs(maxP-minP-92.8)<1e-9);
+for(const [cc,stroke] of [[1798,84.1],[1984,92.8]]){
+ const high=runMotor(0,0,cc)[0].p,low=runMotor(180,0,cc)[0].p;
+ assert(abs(high-low-stroke)<1e-9&&abs(high-190.4)<1e-9);
+}
 for(let mesh of rigid){mesh.geometry.computeBoundingSphere();assert(Number.isFinite(mesh.geometry.boundingSphere.radius))}
 console.log({pieces,draws:rigid.length,triangles:rigid.reduce((a,b)=>a+b.geometry.index.count/3,0),minP,maxP,order:xs.map((_,i)=>i+1).sort((a,b)=>firing[a-1]-firing[b-1])});
 `;

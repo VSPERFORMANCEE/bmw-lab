@@ -6,13 +6,12 @@
     "name": "Golf GTI",
     "gen": "VII",
     "years": "2013–2017",
+    "cc": 1984,
     "mass": 1400,
     "awd": false,
-    "sprite": 0,
     "start": 1500,
     "end": 4400,
     "peak": 4500,
-    "spec": "https://xr793.com/wp-content/uploads/2022/12/2013-VW-Golf-2-UK.pdf#page=36",
     "gear": "DSG 6",
     "turbo": "IS20",
     "url": "https://vsperformance.ru/volkswagen/golf-gti/vii-mk1-2013-2017/2-0-tsi-220-ls/vii-mk1-2013-2017-2-0-tsi-220-ls.html",
@@ -32,7 +31,10 @@
         480,
         5.4
       ]
-    ]
+    ],
+    "photo": "2f7064b8",
+    "sprite": 0,
+    "spec": "https://xr793.com/wp-content/uploads/2022/12/2013-VW-Golf-2-UK.pdf#page=36"
   },
   {
     "id": 2800,
@@ -41,13 +43,12 @@
     "name": "Golf R",
     "gen": "VII",
     "years": "2013–2017",
+    "cc": 1984,
     "mass": 1495,
     "awd": true,
-    "sprite": 1,
     "start": 1800,
     "end": 5500,
     "peak": 5560,
-    "spec": "https://www.volkswagen-newsroom.com/en/the-new-golf-r-2432/download#page=15",
     "gear": "DSG 6",
     "turbo": "IS38",
     "url": "https://vsperformance.ru/volkswagen/golf-r/vii-mk1-2013-2017/2-0-tsi-300-ls/vii-mk1-2013-2017-2-0-tsi-300-ls.html",
@@ -67,7 +68,10 @@
         500,
         3.7
       ]
-    ]
+    ],
+    "photo": "7e9dda34",
+    "sprite": 1,
+    "spec": "https://www.volkswagen-newsroom.com/en/the-new-golf-r-2432/download#page=15"
   },
   {
     "id": 381,
@@ -76,13 +80,12 @@
     "name": "S3",
     "gen": "8V",
     "years": "2013–2016",
+    "cc": 1984,
     "mass": 1535,
     "awd": true,
-    "sprite": 2,
     "start": 1800,
     "end": 5500,
     "peak": 5560,
-    "spec": "https://www.auto-data.net/en/audi-s3-sedan-8v-2-0-tfsi-300hp-quattro-s-tronic-19030",
     "gear": "S tronic 6",
     "turbo": "IS38",
     "url": "https://vsperformance.ru/audi/s3/8v-mk1-2013-2016/2-0-tfsi-300-ls/8v-mk1-2013-2016-2-0-tfsi-300-ls.html",
@@ -102,7 +105,10 @@
         500,
         3.6
       ]
-    ]
+    ],
+    "photo": "b7a92450",
+    "sprite": 2,
+    "spec": "https://www.auto-data.net/en/audi-s3-sedan-8v-2-0-tfsi-300hp-quattro-s-tronic-19030"
   },
   {
     "id": 2530,
@@ -111,13 +117,12 @@
     "name": "Octavia RS",
     "gen": "A7",
     "years": "2013–2017",
+    "cc": 1984,
     "mass": 1445,
     "awd": false,
-    "sprite": 3,
     "start": 1500,
     "end": 4400,
     "peak": 4500,
-    "spec": "https://ownersmanuals.blob.core.windows.net/ownersmanuals/en/Octavia_5E/05-2014/OwnersManual.pdf#page=243",
     "gear": "DSG 6",
     "turbo": "IS20",
     "url": "https://vsperformance.ru/skoda/octavia-rs/a7-2013-2017/2-0-tsi-220-ls/a7-2013-2017-2-0-tsi-220-ls.html",
@@ -137,7 +142,10 @@
         480,
         5.8
       ]
-    ]
+    ],
+    "photo": "dee3d4c3",
+    "sprite": 3,
+    "spec": "https://ownersmanuals.blob.core.windows.net/ownersmanuals/en/Octavia_5E/05-2014/OwnersManual.pdf#page=243"
   },
   {
     "id": 2457,
@@ -146,13 +154,12 @@
     "name": "Leon Cupra",
     "gen": "5F",
     "years": "2012–2016",
+    "cc": 1984,
     "mass": 1441,
     "awd": false,
-    "sprite": 4,
     "start": 1750,
     "end": 5300,
     "peak": 5600,
-    "spec": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-Cupra-280-2014-UK.pdf#page=12",
     "gear": "DSG 6",
     "turbo": "IS38",
     "url": "https://vsperformance.ru/seat/leon-cupra/2012-2016/2-0-280-ls/2012-2016-2-0-280-ls.html",
@@ -172,6 +179,4290 @@
         500,
         5.1
       ]
-    ]
+    ],
+    "photo": "79a4cda0",
+    "sprite": 4,
+    "spec": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-Cupra-280-2014-UK.pdf#page=12"
+  },
+  {
+    "id": 57,
+    "slug": "Audi-A1-8X-2015-192",
+    "brand": "Audi",
+    "name": "A1",
+    "gen": "8X",
+    "years": "2015–2018",
+    "cc": 1798,
+    "mass": 1290,
+    "awd": false,
+    "start": 1500,
+    "end": 5200,
+    "peak": 5440,
+    "gear": "S tronic",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/a1/2015-2018/1-8-tfsi-192-ls/2015-2018-1-8-tfsi-192-ls.html",
+    "values": [
+      [
+        192,
+        250,
+        6.8
+      ],
+      [
+        235,
+        360,
+        5.5
+      ],
+      [
+        250,
+        380,
+        5.2
+      ]
+    ],
+    "photo": "da818367",
+    "sprite": 5
+  },
+  {
+    "id": 61,
+    "slug": "Audi-A1-GB-2018-200",
+    "brand": "Audi",
+    "name": "A1",
+    "gen": "GB",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1290,
+    "awd": false,
+    "start": 1500,
+    "end": 4200,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a1/2018/40-tfsi-2-0-200-ls/2018-40-tfsi-2-0-200-ls.html",
+    "values": [
+      [
+        200,
+        320,
+        6.5
+      ],
+      [
+        260,
+        420,
+        5.8
+      ],
+      [
+        273,
+        441,
+        5.5
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "da818367",
+    "sprite": 6
+  },
+  {
+    "id": 78,
+    "slug": "Audi-A3-8V-2012-180",
+    "brand": "Audi",
+    "name": "A3",
+    "gen": "8V",
+    "years": "2012–2016",
+    "cc": 1798,
+    "mass": 1430,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "S tronic",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/a3/8v-mk1-2012-2016/1-8-tfsi-180-ls/8v-mk1-2012-2016-1-8-tfsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        6.7
+      ],
+      [
+        235,
+        360,
+        5.6
+      ],
+      [
+        250,
+        380,
+        5.4
+      ]
+    ],
+    "photo": "ab05af60",
+    "sprite": 7
+  },
+  {
+    "id": 82,
+    "slug": "Audi-A3-8V-2012-220",
+    "brand": "Audi",
+    "name": "A3",
+    "gen": "8V",
+    "years": "2012–2016",
+    "cc": 1984,
+    "mass": 1495,
+    "awd": true,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a3/8v-mk1-2012-2016/2-0-tfsi-220-ls/8v-mk1-2012-2016-2-0-tfsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.0
+      ],
+      [
+        310,
+        450,
+        4.7
+      ],
+      [
+        330,
+        480,
+        4.5
+      ]
+    ],
+    "photo": "ab05af60",
+    "sprite": 8
+  },
+  {
+    "id": 90,
+    "slug": "Audi-A3-8V-2016-190",
+    "brand": "Audi",
+    "name": "A3",
+    "gen": "8V",
+    "years": "2016–2019",
+    "cc": 1984,
+    "mass": 1495,
+    "awd": true,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a3/8v-mk2-2016-2019/2-0-tfsi-190-ls/8v-mk2-2016-2019-2-0-tfsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        6.2
+      ],
+      [
+        260,
+        420,
+        5.3
+      ],
+      [
+        273,
+        441,
+        5.0
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "ab05af60",
+    "sprite": 9
+  },
+  {
+    "id": 91,
+    "slug": "Audi-A3-8V-2016-220",
+    "brand": "Audi",
+    "name": "A3",
+    "gen": "8V",
+    "years": "2016–2019",
+    "cc": 1984,
+    "mass": 1495,
+    "awd": true,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a3/8v-mk2-2016-2019/2-0-tfsi-220-ls/8v-mk2-2016-2019-2-0-tfsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.0
+      ],
+      [
+        310,
+        450,
+        4.7
+      ],
+      [
+        330,
+        480,
+        4.5
+      ]
+    ],
+    "photo": "ab05af60",
+    "sprite": 10
+  },
+  {
+    "id": 94,
+    "slug": "Audi-A3-8V-2019-190",
+    "brand": "Audi",
+    "name": "A3",
+    "gen": "8V",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1495,
+    "awd": true,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a3/8v-mk3-2019/40-tfsi-2-0-190-ls/8v-mk3-2019-40-tfsi-2-0-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        6.2
+      ],
+      [
+        260,
+        420,
+        5.3
+      ],
+      [
+        273,
+        441,
+        5.0
+      ]
+    ],
+    "cycle": "3B",
+    "check": true,
+    "photo": "ab05af60",
+    "sprite": 11
+  },
+  {
+    "id": 102,
+    "slug": "Audi-A4-B8-2011-170",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B8",
+    "years": "2011–2015",
+    "cc": 1798,
+    "mass": 1580,
+    "awd": false,
+    "start": 1500,
+    "end": 3540,
+    "peak": 4700,
+    "gear": "Вариатор",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/a4/b8-mk2-2011-2015/1-8-tfsi-170-ls/b8-mk2-2011-2015-1-8-tfsi-170-ls.html",
+    "values": [
+      [
+        170,
+        320,
+        8.2
+      ],
+      [
+        240,
+        360,
+        7.4
+      ],
+      [
+        255,
+        380,
+        7.1
+      ]
+    ],
+    "photo": "211acf25",
+    "sprite": 12
+  },
+  {
+    "id": 112,
+    "slug": "Audi-A4-B8-2011-225",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B8",
+    "years": "2011–2015",
+    "cc": 1984,
+    "mass": 1645,
+    "awd": true,
+    "start": 1500,
+    "end": 4320,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b8-mk2-2011-2015/2-0-tfsi-225-ls/b8-mk2-2011-2015-2-0-tfsi-225-ls.html",
+    "values": [
+      [
+        225,
+        350,
+        6.4
+      ],
+      [
+        310,
+        450,
+        5.2
+      ],
+      [
+        325,
+        480,
+        4.9
+      ]
+    ],
+    "photo": "211acf25",
+    "sprite": 13
+  },
+  {
+    "id": 131,
+    "slug": "Audi-A4-B9-2015-190",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B9",
+    "years": "2015–2019",
+    "cc": 1984,
+    "mass": 1580,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b9-mk1-2015-2019/2-0-tfsi-190-ls/b9-mk1-2015-2019-2-0-tfsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.3
+      ],
+      [
+        260,
+        420,
+        6.2
+      ],
+      [
+        273,
+        441,
+        5.8
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "211acf25",
+    "sprite": 14
+  },
+  {
+    "id": 132,
+    "slug": "Audi-A4-B9-2015-249",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B9",
+    "years": "2015–2019",
+    "cc": 1984,
+    "mass": 1645,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b9-mk1-2015-2019/2-0-tfsi-249-ls/b9-mk1-2015-2019-2-0-tfsi-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        5.8
+      ],
+      [
+        320,
+        480,
+        4.8
+      ],
+      [
+        335,
+        510,
+        4.5
+      ]
+    ],
+    "photo": "211acf25",
+    "sprite": 15
+  },
+  {
+    "id": 133,
+    "slug": "Audi-A4-B9-2015-252",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B9",
+    "years": "2015–2019",
+    "cc": 1984,
+    "mass": 1645,
+    "awd": true,
+    "start": 1500,
+    "end": 4600,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b9-mk1-2015-2019/2-0-tfsi-252-ls/b9-mk1-2015-2019-2-0-tfsi-252-ls.html",
+    "values": [
+      [
+        252,
+        370,
+        5.8
+      ],
+      [
+        320,
+        480,
+        4.8
+      ],
+      [
+        335,
+        510,
+        4.5
+      ]
+    ],
+    "photo": "211acf25",
+    "sprite": 16
+  },
+  {
+    "id": 138,
+    "slug": "Audi-A4-B9-2019-150",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B9",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1580,
+    "awd": false,
+    "start": 1500,
+    "end": 3720,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b9-mk2-2019/35-tfsi-2-0-150-ls/b9-mk2-2019-35-tfsi-2-0-150-ls.html",
+    "values": [
+      [
+        150,
+        270,
+        8.9
+      ],
+      [
+        260,
+        420,
+        6.3
+      ],
+      [
+        273,
+        441,
+        5.9
+      ]
+    ],
+    "cycle": "3B",
+    "check": true,
+    "photo": "211acf25",
+    "sprite": 17
+  },
+  {
+    "id": 140,
+    "slug": "Audi-A4-B9-2019-190",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B9",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1580,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b9-mk2-2019/40-tfsi-2-0-190-ls/b9-mk2-2019-40-tfsi-2-0-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.3
+      ],
+      [
+        260,
+        420,
+        6.3
+      ],
+      [
+        273,
+        441,
+        5.9
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "211acf25",
+    "sprite": 18
+  },
+  {
+    "id": 142,
+    "slug": "Audi-A4-B9-2019-245",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B9",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1645,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b9-mk2-2019/45-tfsi-2-0-245-ls/b9-mk2-2019-45-tfsi-2-0-245-ls.html",
+    "values": [
+      [
+        245,
+        370,
+        5.8
+      ],
+      [
+        320,
+        480,
+        4.8
+      ],
+      [
+        336,
+        504,
+        4.5
+      ]
+    ],
+    "photo": "211acf25",
+    "sprite": 19
+  },
+  {
+    "id": 143,
+    "slug": "Audi-A4-B9-2019-249",
+    "brand": "Audi",
+    "name": "A4",
+    "gen": "B9",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1645,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a4/b9-mk2-2019/45-tfsi-2-0-249-ls/b9-mk2-2019-45-tfsi-2-0-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        5.8
+      ],
+      [
+        320,
+        480,
+        4.8
+      ],
+      [
+        336,
+        504,
+        4.5
+      ]
+    ],
+    "unspecified": true,
+    "photo": "211acf25",
+    "sprite": 20
+  },
+  {
+    "id": 154,
+    "slug": "Audi-A5-8T-2011-144",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "8T",
+    "years": "2011–2016",
+    "cc": 1798,
+    "mass": 1610,
+    "awd": false,
+    "start": 1500,
+    "end": 3420,
+    "peak": 4700,
+    "gear": "Вариатор",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/a5/2011-2016/1-8-tfsi-144-ls/2011-2016-1-8-tfsi-144-ls.html",
+    "values": [
+      [
+        144,
+        280,
+        9.3
+      ],
+      [
+        220,
+        340,
+        7.8
+      ],
+      [
+        231,
+        357,
+        7.3
+      ]
+    ],
+    "photo": "53d6ee9e",
+    "sprite": 21
+  },
+  {
+    "id": 155,
+    "slug": "Audi-A5-8T-2011-170",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "8T",
+    "years": "2011–2016",
+    "cc": 1798,
+    "mass": 1610,
+    "awd": false,
+    "start": 1500,
+    "end": 3540,
+    "peak": 4700,
+    "gear": "Вариатор",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/a5/2011-2016/1-8-tfsi-170-ls/2011-2016-1-8-tfsi-170-ls.html",
+    "values": [
+      [
+        170,
+        320,
+        8.4
+      ],
+      [
+        240,
+        360,
+        7.2
+      ],
+      [
+        255,
+        380,
+        6.9
+      ]
+    ],
+    "photo": "53d6ee9e",
+    "sprite": 22
+  },
+  {
+    "id": 156,
+    "slug": "Audi-A5-8T-2011-177",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "8T",
+    "years": "2011–2016",
+    "cc": 1798,
+    "mass": 1610,
+    "awd": false,
+    "start": 1500,
+    "end": 3700,
+    "peak": 4700,
+    "gear": "Вариатор",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/a5/2011-2016/1-8-tfsi-177-ls/2011-2016-1-8-tfsi-177-ls.html",
+    "values": [
+      [
+        177,
+        320,
+        8.2
+      ],
+      [
+        240,
+        360,
+        7.2
+      ],
+      [
+        255,
+        380,
+        6.9
+      ]
+    ],
+    "photo": "53d6ee9e",
+    "sprite": 23
+  },
+  {
+    "id": 162,
+    "slug": "Audi-A5-8T-2011-225",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "8T",
+    "years": "2011–2016",
+    "cc": 1984,
+    "mass": 1675,
+    "awd": true,
+    "start": 1500,
+    "end": 4320,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2011-2016/2-0-tfsi-225-ls/2011-2016-2-0-tfsi-225-ls.html",
+    "values": [
+      [
+        225,
+        350,
+        6.4
+      ],
+      [
+        310,
+        450,
+        5.1
+      ],
+      [
+        325,
+        480,
+        4.8
+      ]
+    ],
+    "photo": "53d6ee9e",
+    "sprite": 24
+  },
+  {
+    "id": 163,
+    "slug": "Audi-A5-8T-2011-230",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "8T",
+    "years": "2011–2016",
+    "cc": 1984,
+    "mass": 1675,
+    "awd": true,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2011-2016/2-0-tfsi-230-ls/2011-2016-2-0-tfsi-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.5
+      ],
+      [
+        310,
+        450,
+        5.1
+      ],
+      [
+        325,
+        480,
+        4.8
+      ]
+    ],
+    "photo": "53d6ee9e",
+    "sprite": 25
+  },
+  {
+    "id": 169,
+    "slug": "Audi-A5-F5-2016-150",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "F5",
+    "years": "2016–2019",
+    "cc": 1984,
+    "mass": 1610,
+    "awd": false,
+    "start": 1500,
+    "end": 3100,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2016-2019/2-0-tfsi-150-ls/2016-2019-2-0-tfsi-150-ls.html",
+    "values": [
+      [
+        150,
+        320,
+        8.7
+      ],
+      [
+        260,
+        420,
+        6.3
+      ],
+      [
+        273,
+        441,
+        5.9
+      ]
+    ],
+    "cycle": "3B",
+    "check": true,
+    "photo": "53d6ee9e",
+    "sprite": 26
+  },
+  {
+    "id": 170,
+    "slug": "Audi-A5-F5-2016-190",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "F5",
+    "years": "2016–2019",
+    "cc": 1984,
+    "mass": 1610,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2016-2019/2-0-tfsi-190-ls/2016-2019-2-0-tfsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.5
+      ],
+      [
+        260,
+        420,
+        6.3
+      ],
+      [
+        273,
+        441,
+        5.9
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "53d6ee9e",
+    "sprite": 27
+  },
+  {
+    "id": 171,
+    "slug": "Audi-A5-F5-2016-249",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "F5",
+    "years": "2016–2019",
+    "cc": 1984,
+    "mass": 1675,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2016-2019/2-0-tfsi-249-ls/2016-2019-2-0-tfsi-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        5.8
+      ],
+      [
+        320,
+        480,
+        4.8
+      ],
+      [
+        335,
+        510,
+        4.5
+      ]
+    ],
+    "photo": "53d6ee9e",
+    "sprite": 28
+  },
+  {
+    "id": 172,
+    "slug": "Audi-A5-F5-2016-252",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "F5",
+    "years": "2016–2019",
+    "cc": 1984,
+    "mass": 1675,
+    "awd": true,
+    "start": 1500,
+    "end": 4600,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2016-2019/2-0-tfsi-252-ls/2016-2019-2-0-tfsi-252-ls.html",
+    "values": [
+      [
+        252,
+        370,
+        5.8
+      ],
+      [
+        320,
+        480,
+        4.8
+      ],
+      [
+        335,
+        510,
+        4.5
+      ]
+    ],
+    "photo": "53d6ee9e",
+    "sprite": 29
+  },
+  {
+    "id": 176,
+    "slug": "Audi-A5-F5-2019-150",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "F5",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1610,
+    "awd": false,
+    "start": 1500,
+    "end": 3720,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2019/35-tfsi-2-0-150-ls/2019-35-tfsi-2-0-150-ls.html",
+    "values": [
+      [
+        150,
+        270,
+        8.9
+      ],
+      [
+        260,
+        420,
+        6.3
+      ],
+      [
+        273,
+        441,
+        5.9
+      ]
+    ],
+    "cycle": "3B",
+    "check": true,
+    "photo": "53d6ee9e",
+    "sprite": 30
+  },
+  {
+    "id": 178,
+    "slug": "Audi-A5-F5-2019-190",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "F5",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1610,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2019/40-tfsi-2-0-190-ls/2019-40-tfsi-2-0-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.3
+      ],
+      [
+        260,
+        420,
+        6.3
+      ],
+      [
+        273,
+        441,
+        5.9
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "53d6ee9e",
+    "sprite": 31
+  },
+  {
+    "id": 181,
+    "slug": "Audi-A5-F5-2019-245",
+    "brand": "Audi",
+    "name": "A5",
+    "gen": "F5",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1675,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a5/2019/45-tfsi-2-0-245-ls/2019-45-tfsi-2-0-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        5.8
+      ],
+      [
+        320,
+        480,
+        4.8
+      ],
+      [
+        336,
+        504,
+        4.5
+      ]
+    ],
+    "check": true,
+    "listed": 245,
+    "photo": "53d6ee9e",
+    "sprite": 32
+  },
+  {
+    "id": 192,
+    "slug": "Audi-A6-C7-2014-190",
+    "brand": "Audi",
+    "name": "A6",
+    "gen": "C7",
+    "years": "2014–2018",
+    "cc": 1798,
+    "mass": 1750,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/a6/c7-mk2-2014-2018/1-8-tfsi-190-ls/c7-mk2-2014-2018-1-8-tfsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.9
+      ],
+      [
+        240,
+        360,
+        7.3
+      ],
+      [
+        255,
+        380,
+        7.0
+      ]
+    ],
+    "photo": "c1596641",
+    "sprite": 33
+  },
+  {
+    "id": 195,
+    "slug": "Audi-A6-C7-2014-249",
+    "brand": "Audi",
+    "name": "A6",
+    "gen": "C7",
+    "years": "2014–2018",
+    "cc": 1984,
+    "mass": 1750,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a6/c7-mk2-2014-2018/2-0-tfsi-249-ls/c7-mk2-2014-2018-2-0-tfsi-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        6.5
+      ],
+      [
+        320,
+        480,
+        5.2
+      ],
+      [
+        335,
+        510,
+        4.9
+      ]
+    ],
+    "photo": "c1596641",
+    "sprite": 34
+  },
+  {
+    "id": 196,
+    "slug": "Audi-A6-C7-2014-252",
+    "brand": "Audi",
+    "name": "A6",
+    "gen": "C7",
+    "years": "2014–2018",
+    "cc": 1984,
+    "mass": 1750,
+    "awd": true,
+    "start": 1500,
+    "end": 4600,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a6/c7-mk2-2014-2018/2-0-tfsi-252-ls/c7-mk2-2014-2018-2-0-tfsi-252-ls.html",
+    "values": [
+      [
+        252,
+        370,
+        6.5
+      ],
+      [
+        320,
+        480,
+        5.2
+      ],
+      [
+        335,
+        510,
+        4.9
+      ]
+    ],
+    "photo": "c1596641",
+    "sprite": 35
+  },
+  {
+    "id": 206,
+    "slug": "Audi-A6-C8-2018-190",
+    "brand": "Audi",
+    "name": "A6",
+    "gen": "C8",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1750,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a6/c8-2018/40-tfsi-2-0-190-ls/c8-2018-40-tfsi-2-0-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.9
+      ],
+      [
+        240,
+        440,
+        6.9
+      ],
+      [
+        252,
+        462,
+        6.5
+      ]
+    ],
+    "unspecified": true,
+    "cycle": "3B",
+    "check": true,
+    "photo": "c1596641",
+    "sprite": 36
+  },
+  {
+    "id": 209,
+    "slug": "Audi-A6-C8-2018-245",
+    "brand": "Audi",
+    "name": "A6",
+    "gen": "C8",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1750,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a6/c8-2018/45-tfsi-2-0-245-ls/c8-2018-45-tfsi-2-0-245-ls.html",
+    "values": [
+      [
+        245,
+        370,
+        6.0
+      ],
+      [
+        320,
+        480,
+        5.0
+      ],
+      [
+        336,
+        504,
+        4.7
+      ]
+    ],
+    "photo": "c1596641",
+    "sprite": 37
+  },
+  {
+    "id": 210,
+    "slug": "Audi-A6-C8-2018-249",
+    "brand": "Audi",
+    "name": "A6",
+    "gen": "C8",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1750,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a6/c8-2018/45-tfsi-2-0-249-ls/c8-2018-45-tfsi-2-0-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        6.0
+      ],
+      [
+        320,
+        480,
+        5.0
+      ],
+      [
+        336,
+        504,
+        4.7
+      ]
+    ],
+    "unspecified": true,
+    "photo": "c1596641",
+    "sprite": 38
+  },
+  {
+    "id": 238,
+    "slug": "Audi-A7-4G-2014-249",
+    "brand": "Audi",
+    "name": "A7",
+    "gen": "4G",
+    "years": "2014–2018",
+    "cc": 1984,
+    "mass": 1860,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a7/4g-mk2-2014-2018/2-0-tfsi-249-ls/4g-mk2-2014-2018-2-0-tfsi-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        6.5
+      ],
+      [
+        320,
+        480,
+        5.2
+      ],
+      [
+        335,
+        510,
+        4.9
+      ]
+    ],
+    "photo": "cdd46032",
+    "sprite": 39
+  },
+  {
+    "id": 229,
+    "slug": "Audi-A7-4K-2018-245",
+    "brand": "Audi",
+    "name": "A7",
+    "gen": "4K",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1860,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a7/2018/45-tfsi-2-0-245-ls/2018-45-tfsi-2-0-245-ls.html",
+    "values": [
+      [
+        245,
+        370,
+        6.2
+      ],
+      [
+        320,
+        480,
+        5.2
+      ],
+      [
+        336,
+        504,
+        4.9
+      ]
+    ],
+    "photo": "cdd46032",
+    "sprite": 40
+  },
+  {
+    "id": 230,
+    "slug": "Audi-A7-4K-2018-249",
+    "brand": "Audi",
+    "name": "A7",
+    "gen": "4K",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1860,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/a7/2018/45-tfsi-2-0-249-ls/2018-45-tfsi-2-0-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        6.2
+      ],
+      [
+        320,
+        480,
+        5.2
+      ],
+      [
+        336,
+        504,
+        4.9
+      ]
+    ],
+    "unspecified": true,
+    "photo": "cdd46032",
+    "sprite": 41
+  },
+  {
+    "id": 274,
+    "slug": "Audi-Q2-GA-2016-190",
+    "brand": "Audi",
+    "name": "Q2",
+    "gen": "GA",
+    "years": "2016–2019",
+    "cc": 1984,
+    "mass": 1510,
+    "awd": true,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q2/2016-2019/2-0-tfsi-190-ls/2016-2019-2-0-tfsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        6.8
+      ],
+      [
+        270,
+        440,
+        5.2
+      ],
+      [
+        290,
+        460,
+        4.9
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "bda72f04",
+    "sprite": 42
+  },
+  {
+    "id": 279,
+    "slug": "Audi-Q2-GA-2019-190",
+    "brand": "Audi",
+    "name": "Q2",
+    "gen": "GA",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1510,
+    "awd": true,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q2/2019/40-tfsi-2-0-190-ls/2019-40-tfsi-2-0-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        6.8
+      ],
+      [
+        260,
+        420,
+        5.5
+      ],
+      [
+        273,
+        441,
+        5.2
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "bda72f04",
+    "sprite": 43
+  },
+  {
+    "id": 288,
+    "slug": "Audi-Q3-8U-2014-180",
+    "brand": "Audi",
+    "name": "Q3",
+    "gen": "8U",
+    "years": "2014–2018",
+    "cc": 1984,
+    "mass": 1670,
+    "awd": true,
+    "start": 1500,
+    "end": 3760,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q3/8u-mk2-2014-2018/2-0-tfsi-180-ls/8u-mk2-2014-2018-2-0-tfsi-180-ls.html",
+    "values": [
+      [
+        180,
+        320,
+        7.6
+      ],
+      [
+        270,
+        440,
+        5.7
+      ],
+      [
+        290,
+        460,
+        5.4
+      ]
+    ],
+    "photo": "cc1ef0f9",
+    "sprite": 44
+  },
+  {
+    "id": 289,
+    "slug": "Audi-Q3-8U-2014-220",
+    "brand": "Audi",
+    "name": "Q3",
+    "gen": "8U",
+    "years": "2014–2018",
+    "cc": 1984,
+    "mass": 1670,
+    "awd": true,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q3/8u-mk2-2014-2018/2-0-tfsi-220-ls/8u-mk2-2014-2018-2-0-tfsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.4
+      ],
+      [
+        270,
+        440,
+        5.5
+      ],
+      [
+        290,
+        460,
+        5.2
+      ]
+    ],
+    "photo": "cc1ef0f9",
+    "sprite": 45
+  },
+  {
+    "id": 293,
+    "slug": "Audi-Q3-F3-2018-190",
+    "brand": "Audi",
+    "name": "Q3",
+    "gen": "F3",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1670,
+    "awd": true,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q3/f3-2018/40-tfsi-2-0-190-ls/f3-2018-40-tfsi-2-0-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.4
+      ],
+      [
+        260,
+        420,
+        6.4
+      ],
+      [
+        273,
+        441,
+        6.0
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "cc1ef0f9",
+    "sprite": 46
+  },
+  {
+    "id": 294,
+    "slug": "Audi-Q3-F3-2018-230",
+    "brand": "Audi",
+    "name": "Q3",
+    "gen": "F3",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1670,
+    "awd": true,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q3/f3-2018/45-tfsi-2-0-230-ls/f3-2018-45-tfsi-2-0-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.3
+      ],
+      [
+        320,
+        480,
+        5.3
+      ],
+      [
+        336,
+        504,
+        5.0
+      ]
+    ],
+    "photo": "cc1ef0f9",
+    "sprite": 47
+  },
+  {
+    "id": 306,
+    "slug": "Audi-Q5-8R-2012-225",
+    "brand": "Audi",
+    "name": "Q5",
+    "gen": "8R",
+    "years": "2012–2017",
+    "cc": 1984,
+    "mass": 1890,
+    "awd": true,
+    "start": 1500,
+    "end": 4320,
+    "peak": 5200,
+    "gear": "Автомат",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q5/8r-mk2-2012-2017/2-0-tfsi-225-ls/8r-mk2-2012-2017-2-0-tfsi-225-ls.html",
+    "values": [
+      [
+        225,
+        350,
+        7.1
+      ],
+      [
+        310,
+        450,
+        5.9
+      ],
+      [
+        325,
+        480,
+        5.6
+      ]
+    ],
+    "photo": "522e1def",
+    "sprite": 48
+  },
+  {
+    "id": 307,
+    "slug": "Audi-Q5-8R-2012-230",
+    "brand": "Audi",
+    "name": "Q5",
+    "gen": "8R",
+    "years": "2012–2017",
+    "cc": 1984,
+    "mass": 1890,
+    "awd": true,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "Автомат",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q5/8r-mk2-2012-2017/2-0-tfsi-230-ls/8r-mk2-2012-2017-2-0-tfsi-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.9
+      ],
+      [
+        310,
+        450,
+        5.9
+      ],
+      [
+        325,
+        480,
+        5.6
+      ]
+    ],
+    "photo": "522e1def",
+    "sprite": 49
+  },
+  {
+    "id": 316,
+    "slug": "Audi-Q5-FY-2017-245",
+    "brand": "Audi",
+    "name": "Q5",
+    "gen": "FY",
+    "years": "2017–2019",
+    "cc": 1984,
+    "mass": 1890,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q5/fy-mk1-2017-2019/45-tfsi-2-0-245-ls/fy-mk1-2017-2019-45-tfsi-2-0-245-ls.html",
+    "values": [
+      [
+        245,
+        370,
+        6.3
+      ],
+      [
+        320,
+        480,
+        5.4
+      ],
+      [
+        335,
+        510,
+        5.1
+      ]
+    ],
+    "unspecified": true,
+    "photo": "522e1def",
+    "sprite": 50
+  },
+  {
+    "id": 313,
+    "slug": "Audi-Q5-FY-2017-249",
+    "brand": "Audi",
+    "name": "Q5",
+    "gen": "FY",
+    "years": "2017–2019",
+    "cc": 1984,
+    "mass": 1890,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q5/fy-mk1-2017-2019/2-0-tfsi-249-ls/fy-mk1-2017-2019-2-0-tfsi-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        6.3
+      ],
+      [
+        320,
+        480,
+        5.4
+      ],
+      [
+        335,
+        510,
+        5.1
+      ]
+    ],
+    "photo": "522e1def",
+    "sprite": 51
+  },
+  {
+    "id": 314,
+    "slug": "Audi-Q5-FY-2017-252",
+    "brand": "Audi",
+    "name": "Q5",
+    "gen": "FY",
+    "years": "2017–2019",
+    "cc": 1984,
+    "mass": 1890,
+    "awd": true,
+    "start": 1500,
+    "end": 4600,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q5/fy-mk1-2017-2019/2-0-tfsi-252-ls/fy-mk1-2017-2019-2-0-tfsi-252-ls.html",
+    "values": [
+      [
+        252,
+        370,
+        6.3
+      ],
+      [
+        320,
+        480,
+        5.4
+      ],
+      [
+        335,
+        510,
+        5.1
+      ]
+    ],
+    "photo": "522e1def",
+    "sprite": 52
+  },
+  {
+    "id": 321,
+    "slug": "Audi-Q5-FY-2019-245",
+    "brand": "Audi",
+    "name": "Q5",
+    "gen": "FY",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1890,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q5/fy-mk2-2019/45-tfsi-2-0-245-ls/fy-mk2-2019-45-tfsi-2-0-245-ls.html",
+    "values": [
+      [
+        245,
+        370,
+        6.3
+      ],
+      [
+        320,
+        480,
+        5.3
+      ],
+      [
+        336,
+        504,
+        5.0
+      ]
+    ],
+    "photo": "522e1def",
+    "sprite": 53
+  },
+  {
+    "id": 322,
+    "slug": "Audi-Q5-FY-2019-249",
+    "brand": "Audi",
+    "name": "Q5",
+    "gen": "FY",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1890,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q5/fy-mk2-2019/45-tfsi-2-0-249-ls/fy-mk2-2019-45-tfsi-2-0-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        6.3
+      ],
+      [
+        320,
+        480,
+        5.3
+      ],
+      [
+        336,
+        504,
+        5.0
+      ]
+    ],
+    "unspecified": true,
+    "photo": "522e1def",
+    "sprite": 54
+  },
+  {
+    "id": 334,
+    "slug": "Audi-Q7-4M-2015-252",
+    "brand": "Audi",
+    "name": "Q7",
+    "gen": "4M",
+    "years": "2015–2019",
+    "cc": 1984,
+    "mass": 2130,
+    "awd": true,
+    "start": 1500,
+    "end": 4600,
+    "peak": 5200,
+    "gear": "Автомат",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/q7/2015-2019/2-0-tfsi-252-ls/2015-2019-2-0-tfsi-252-ls.html",
+    "values": [
+      [
+        252,
+        370,
+        6.9
+      ],
+      [
+        320,
+        480,
+        5.6
+      ],
+      [
+        335,
+        510,
+        5.3
+      ]
+    ],
+    "photo": "2256438d",
+    "sprite": 55
+  },
+  {
+    "id": 379,
+    "slug": "Audi-S1-8X-2014-231",
+    "brand": "Audi",
+    "name": "S1",
+    "gen": "8X",
+    "years": "2014+",
+    "cc": 1984,
+    "mass": 1410,
+    "awd": true,
+    "start": 1500,
+    "end": 4200,
+    "peak": 5200,
+    "gear": "МКПП",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/s1/8x-2014/2-0-tfsi-231-ls/8x-2014-2-0-tfsi-231-ls.html",
+    "values": [
+      [
+        231,
+        370,
+        5.8
+      ],
+      [
+        310,
+        440,
+        4.6
+      ],
+      [
+        330,
+        480,
+        4.3
+      ]
+    ],
+    "photo": "76b3eeda",
+    "sprite": 56
+  },
+  {
+    "id": 382,
+    "slug": "Audi-S3-8V-2016-310",
+    "brand": "Audi",
+    "name": "S3",
+    "gen": "8V",
+    "years": "2016+",
+    "cc": 1984,
+    "mass": 1535,
+    "awd": true,
+    "start": 1800,
+    "end": 5260,
+    "peak": 5500,
+    "gear": "S tronic",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/audi/s3/8v-mk2-2016/2-0-tfsi-310-ls/8v-mk2-2016-2-0-tfsi-310-ls.html",
+    "values": [
+      [
+        310,
+        400,
+        4.6
+      ],
+      [
+        350,
+        480,
+        3.9
+      ],
+      [
+        380,
+        520,
+        3.6
+      ]
+    ],
+    "photo": "b7a92450",
+    "sprite": 57
+  },
+  {
+    "id": 407,
+    "slug": "Audi-SQ2-GA-2019-310",
+    "brand": "Audi",
+    "name": "SQ2",
+    "gen": "GA",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1610,
+    "awd": true,
+    "start": 1800,
+    "end": 5260,
+    "peak": 5500,
+    "gear": "S tronic",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/audi/sq2/2019/2-0-tfsi-310-ls/2019-2-0-tfsi-310-ls.html",
+    "values": [
+      [
+        310,
+        400,
+        4.8
+      ],
+      [
+        350,
+        480,
+        4.1
+      ],
+      [
+        380,
+        520,
+        3.8
+      ]
+    ],
+    "unspecified": true,
+    "check": true,
+    "photo": "561f5259",
+    "sprite": 58
+  },
+  {
+    "id": 428,
+    "slug": "Audi-TT-8S-2014-180",
+    "brand": "Audi",
+    "name": "TT",
+    "gen": "8S",
+    "years": "2014–2018",
+    "cc": 1798,
+    "mass": 1410,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "S tronic",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/audi/tt/8s-mk1-2014-2018/1-8-tfsi-180-ls/8s-mk1-2014-2018-1-8-tfsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        7.0
+      ],
+      [
+        240,
+        360,
+        5.7
+      ],
+      [
+        255,
+        380,
+        5.5
+      ]
+    ],
+    "photo": "c3b5d4b1",
+    "sprite": 59
+  },
+  {
+    "id": 430,
+    "slug": "Audi-TT-8S-2014-230",
+    "brand": "Audi",
+    "name": "TT",
+    "gen": "8S",
+    "years": "2014–2018",
+    "cc": 1984,
+    "mass": 1410,
+    "awd": true,
+    "start": 1500,
+    "end": 4180,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/tt/8s-mk1-2014-2018/2-0-tfsi-230-ls/8s-mk1-2014-2018-2-0-tfsi-230-ls.html",
+    "values": [
+      [
+        230,
+        370,
+        5.3
+      ],
+      [
+        310,
+        450,
+        4.4
+      ],
+      [
+        325,
+        480,
+        4.2
+      ]
+    ],
+    "photo": "c3b5d4b1",
+    "sprite": 60
+  },
+  {
+    "id": 431,
+    "slug": "Audi-TT-8S-2018-197",
+    "brand": "Audi",
+    "name": "TT",
+    "gen": "8S",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1410,
+    "awd": false,
+    "start": 1500,
+    "end": 4140,
+    "peak": 4700,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/tt/8s-mk2-2018/40-tfsi-2-0-197-ls/8s-mk2-2018-40-tfsi-2-0-197-ls.html",
+    "values": [
+      [
+        197,
+        320,
+        6.6
+      ],
+      [
+        260,
+        420,
+        5.8
+      ],
+      [
+        273,
+        441,
+        5.5
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "c3b5d4b1",
+    "sprite": 61
+  },
+  {
+    "id": 432,
+    "slug": "Audi-TT-8S-2018-245",
+    "brand": "Audi",
+    "name": "TT",
+    "gen": "8S",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1410,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "S tronic",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/audi/tt/8s-mk2-2018/45-tfsi-2-0-245-ls/8s-mk2-2018-45-tfsi-2-0-245-ls.html",
+    "values": [
+      [
+        245,
+        370,
+        5.2
+      ],
+      [
+        320,
+        480,
+        4.4
+      ],
+      [
+        336,
+        504,
+        4.1
+      ]
+    ],
+    "photo": "c3b5d4b1",
+    "sprite": 62
+  },
+  {
+    "id": 437,
+    "slug": "Audi-TT-S-8S-2014-306",
+    "brand": "Audi",
+    "name": "TT S",
+    "gen": "8S",
+    "years": "2014+",
+    "cc": 1984,
+    "mass": 1480,
+    "awd": true,
+    "start": 1800,
+    "end": 5180,
+    "peak": 5420,
+    "gear": "S tronic",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/audi/tt-s/8s-2014/2-0-tfsi-306-ls/8s-2014-2-0-tfsi-306-ls.html",
+    "values": [
+      [
+        306,
+        400,
+        4.5
+      ],
+      [
+        350,
+        480,
+        3.8
+      ],
+      [
+        380,
+        520,
+        3.5
+      ]
+    ],
+    "unspecified": true,
+    "photo": "e6c795db",
+    "sprite": 63
+  },
+  {
+    "id": 438,
+    "slug": "Audi-TT-S-8S-2014-310",
+    "brand": "Audi",
+    "name": "TT S",
+    "gen": "8S",
+    "years": "2014+",
+    "cc": 1984,
+    "mass": 1480,
+    "awd": true,
+    "start": 1800,
+    "end": 5540,
+    "peak": 5780,
+    "gear": "S tronic",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/audi/tt-s/8s-2014/2-0-tfsi-310-ls/8s-2014-2-0-tfsi-310-ls.html",
+    "values": [
+      [
+        310,
+        380,
+        4.6
+      ],
+      [
+        350,
+        480,
+        3.8
+      ],
+      [
+        380,
+        520,
+        3.5
+      ]
+    ],
+    "photo": "e6c795db",
+    "sprite": 64
+  },
+  {
+    "id": 2306,
+    "slug": "Porsche-Macan-95B-2014-252",
+    "brand": "Porsche",
+    "name": "Macan",
+    "gen": "95B",
+    "years": "2014–2018",
+    "cc": 1984,
+    "mass": 1900,
+    "awd": true,
+    "start": 1500,
+    "end": 4600,
+    "peak": 5200,
+    "gear": "PDK",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/porsche/macan/2014-2018/2-0-tfsi-252-ls/2014-2018-2-0-tfsi-252-ls.html",
+    "values": [
+      [
+        252,
+        370,
+        6.7
+      ],
+      [
+        320,
+        480,
+        5.4
+      ],
+      [
+        335,
+        510,
+        5.2
+      ]
+    ],
+    "photo": "d6829922",
+    "sprite": 65
+  },
+  {
+    "id": 2313,
+    "slug": "Porsche-Macan-95B-2019-245",
+    "brand": "Porsche",
+    "name": "Macan",
+    "gen": "95B",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1900,
+    "awd": true,
+    "start": 1500,
+    "end": 4460,
+    "peak": 5200,
+    "gear": "PDK",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/porsche/macan/2019/2-0-245-ls/2019-2-0-245-ls.html",
+    "values": [
+      [
+        245,
+        370,
+        6.7
+      ],
+      [
+        320,
+        480,
+        5.4
+      ],
+      [
+        336,
+        504,
+        5.1
+      ]
+    ],
+    "photo": "d6829922",
+    "sprite": 66
+  },
+  {
+    "id": 2314,
+    "slug": "Porsche-Macan-95B-2019-252",
+    "brand": "Porsche",
+    "name": "Macan",
+    "gen": "95B",
+    "years": "2019+",
+    "cc": 1984,
+    "mass": 1900,
+    "awd": true,
+    "start": 1500,
+    "end": 4600,
+    "peak": 5200,
+    "gear": "PDK",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/porsche/macan/2019/2-0-tfsi-252-ls/2019-2-0-tfsi-252-ls.html",
+    "values": [
+      [
+        252,
+        370,
+        6.7
+      ],
+      [
+        320,
+        480,
+        5.4
+      ],
+      [
+        336,
+        504,
+        5.1
+      ]
+    ],
+    "unspecified": true,
+    "photo": "d6829922",
+    "sprite": 67
+  },
+  {
+    "id": 2441,
+    "slug": "Seat-Leon-5F-2012-180",
+    "brand": "SEAT",
+    "name": "Leon",
+    "gen": "5F",
+    "years": "2012–2016",
+    "cc": 1798,
+    "mass": 1340,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/seat/leon/2012-2016/1-8-tsi-180-ls/2012-2016-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        7.5
+      ],
+      [
+        235,
+        360,
+        6.6
+      ],
+      [
+        250,
+        380,
+        6.4
+      ]
+    ],
+    "photo": "a04f8bd7",
+    "sprite": 68
+  },
+  {
+    "id": 2451,
+    "slug": "Seat-Leon-5F-2016-180",
+    "brand": "SEAT",
+    "name": "Leon",
+    "gen": "5F",
+    "years": "2016+",
+    "cc": 1798,
+    "mass": 1340,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/seat/leon/2016/1-8-tsi-180-ls/2016-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        7.5
+      ],
+      [
+        235,
+        360,
+        6.6
+      ],
+      [
+        250,
+        380,
+        6.4
+      ]
+    ],
+    "photo": "a04f8bd7",
+    "sprite": 69
+  },
+  {
+    "id": 2456,
+    "slug": "Seat-Leon-Cupra-5F-2012-265",
+    "brand": "SEAT",
+    "name": "Leon Cupra",
+    "gen": "5F",
+    "years": "2012–2016",
+    "cc": 1984,
+    "mass": 1441,
+    "awd": false,
+    "start": 1800,
+    "end": 5120,
+    "peak": 5360,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/seat/leon-cupra/2012-2016/2-0-265-ls/2012-2016-2-0-265-ls.html",
+    "values": [
+      [
+        265,
+        350,
+        5.9
+      ],
+      [
+        370,
+        480,
+        5.4
+      ],
+      [
+        390,
+        500,
+        5.2
+      ]
+    ],
+    "photo": "79a4cda0",
+    "sprite": 70
+  },
+  {
+    "id": 2458,
+    "slug": "Seat-Leon-Cupra-5F-2012-290",
+    "brand": "SEAT",
+    "name": "Leon Cupra",
+    "gen": "5F",
+    "years": "2012–2016",
+    "cc": 1984,
+    "mass": 1441,
+    "awd": false,
+    "start": 1800,
+    "end": 5620,
+    "peak": 5860,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/seat/leon-cupra/2012-2016/2-0-290-ls/2012-2016-2-0-290-ls.html",
+    "values": [
+      [
+        290,
+        350,
+        5.7
+      ],
+      [
+        370,
+        480,
+        5.3
+      ],
+      [
+        390,
+        500,
+        5.1
+      ]
+    ],
+    "photo": "79a4cda0",
+    "sprite": 71
+  },
+  {
+    "id": 2459,
+    "slug": "Seat-Leon-Cupra-5F-2016-300",
+    "brand": "SEAT",
+    "name": "Leon Cupra",
+    "gen": "5F",
+    "years": "2016+",
+    "cc": 1984,
+    "mass": 1441,
+    "awd": false,
+    "start": 1800,
+    "end": 5360,
+    "peak": 5600,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/seat/leon-cupra/2016/2-0-300-ls/2016-2-0-300-ls.html",
+    "values": [
+      [
+        300,
+        380,
+        5.7
+      ],
+      [
+        370,
+        480,
+        5.3
+      ],
+      [
+        390,
+        500,
+        5.1
+      ]
+    ],
+    "photo": "79a4cda0",
+    "sprite": 72
+  },
+  {
+    "id": 2460,
+    "slug": "Seat-Leon-Cupra-5F-2016-310",
+    "brand": "SEAT",
+    "name": "Leon Cupra",
+    "gen": "5F",
+    "years": "2016+",
+    "cc": 1984,
+    "mass": 1441,
+    "awd": true,
+    "start": 1800,
+    "end": 5540,
+    "peak": 5780,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/seat/leon-cupra/2016/2-0-310-ls/2016-2-0-310-ls.html",
+    "values": [
+      [
+        310,
+        380,
+        5.7
+      ],
+      [
+        370,
+        480,
+        5.3
+      ],
+      [
+        390,
+        500,
+        5.1
+      ]
+    ],
+    "check": true,
+    "photo": "79a4cda0",
+    "sprite": 73
+  },
+  {
+    "id": 2691,
+    "slug": "Volkswagen-Arteon-I-2017-190",
+    "brand": "Volkswagen",
+    "name": "Arteon",
+    "gen": "I",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1640,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/arteon/2017/2-0-tsi-190-ls/2017-2-0-tsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.7
+      ],
+      [
+        250,
+        420,
+        6.2
+      ],
+      [
+        262,
+        441,
+        5.8
+      ]
+    ],
+    "unspecified": true,
+    "cycle": "3B",
+    "photo": "b5932f4a",
+    "sprite": 74
+  },
+  {
+    "id": 2692,
+    "slug": "Volkswagen-Arteon-I-2017-272",
+    "brand": "Volkswagen",
+    "name": "Arteon",
+    "gen": "I",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1705,
+    "awd": true,
+    "start": 1800,
+    "end": 5260,
+    "peak": 5500,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/arteon/2017/2-0-tsi-272-ls/2017-2-0-tsi-272-ls.html",
+    "values": [
+      [
+        272,
+        350,
+        5.6
+      ],
+      [
+        370,
+        480,
+        4.7
+      ],
+      [
+        390,
+        500,
+        4.4
+      ]
+    ],
+    "unspecified": true,
+    "photo": "b5932f4a",
+    "sprite": 75
+  },
+  {
+    "id": 2693,
+    "slug": "Volkswagen-Arteon-I-2017-280",
+    "brand": "Volkswagen",
+    "name": "Arteon",
+    "gen": "I",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1705,
+    "awd": true,
+    "start": 1800,
+    "end": 5420,
+    "peak": 5660,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/arteon/2017/2-0-tsi-280-ls/2017-2-0-tsi-280-ls.html",
+    "values": [
+      [
+        280,
+        350,
+        5.6
+      ],
+      [
+        370,
+        480,
+        4.7
+      ],
+      [
+        390,
+        500,
+        4.4
+      ]
+    ],
+    "photo": "b5932f4a",
+    "sprite": 76
+  },
+  {
+    "id": 2696,
+    "slug": "Volkswagen-Arteon-I-2020-190",
+    "brand": "Volkswagen",
+    "name": "Arteon",
+    "gen": "I",
+    "years": "2020+",
+    "cc": 1984,
+    "mass": 1640,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/arteon/2020/2-0-tsi-190-ls/2020-2-0-tsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.7
+      ],
+      [
+        250,
+        420,
+        6.2
+      ],
+      [
+        262,
+        441,
+        5.8
+      ]
+    ],
+    "unspecified": true,
+    "cycle": "3B",
+    "check": true,
+    "photo": "b5932f4a",
+    "sprite": 77
+  },
+  {
+    "id": 2697,
+    "slug": "Volkswagen-Arteon-I-2020-220",
+    "brand": "Volkswagen",
+    "name": "Arteon",
+    "gen": "I",
+    "years": "2020+",
+    "cc": 1984,
+    "mass": 1640,
+    "awd": false,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/arteon/2020/2-0-tsi-220-ls/2020-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.7
+      ],
+      [
+        310,
+        450,
+        5.8
+      ],
+      [
+        330,
+        480,
+        5.6
+      ]
+    ],
+    "unspecified": true,
+    "check": true,
+    "photo": "b5932f4a",
+    "sprite": 78
+  },
+  {
+    "id": 2699,
+    "slug": "Volkswagen-Atlas-Teramont-I-2017-220",
+    "brand": "Volkswagen",
+    "name": "Atlas-Teramont",
+    "gen": "I",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 2110,
+    "awd": true,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "Автомат",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/atlas-teramont/2017/2-0-tsi-220-ls/2017-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        8.6
+      ],
+      [
+        310,
+        450,
+        7.1
+      ],
+      [
+        330,
+        480,
+        6.8
+      ]
+    ],
+    "photo": "ba10fd5a",
+    "sprite": 79
+  },
+  {
+    "id": 2709,
+    "slug": "Volkswagen-Beetle-A5-2011-210",
+    "brand": "Volkswagen",
+    "name": "Beetle",
+    "gen": "A5",
+    "years": "2011+",
+    "cc": 1984,
+    "mass": 1430,
+    "awd": false,
+    "start": 1500,
+    "end": 5080,
+    "peak": 5320,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/beetle/2011/2-0-tsi-210-ls/2011-2-0-tsi-210-ls.html",
+    "values": [
+      [
+        210,
+        280,
+        7.3
+      ],
+      [
+        270,
+        400,
+        6.4
+      ],
+      [
+        285,
+        430,
+        6.2
+      ]
+    ],
+    "check": true,
+    "photo": "578abd57",
+    "sprite": 80
+  },
+  {
+    "id": 2710,
+    "slug": "Volkswagen-Beetle-A5-2011-220",
+    "brand": "Volkswagen",
+    "name": "Beetle",
+    "gen": "A5",
+    "years": "2011+",
+    "cc": 1984,
+    "mass": 1430,
+    "awd": false,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/beetle/2011/2-0-tsi-220-ls/2011-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.7
+      ],
+      [
+        310,
+        450,
+        5.9
+      ],
+      [
+        330,
+        480,
+        5.7
+      ]
+    ],
+    "photo": "578abd57",
+    "sprite": 81
+  },
+  {
+    "id": 2772,
+    "slug": "Volkswagen-Golf-VII-2012-180",
+    "brand": "Volkswagen",
+    "name": "Golf",
+    "gen": "VII",
+    "years": "2012–2017",
+    "cc": 1798,
+    "mass": 1390,
+    "awd": false,
+    "start": 1500,
+    "end": 4320,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/volkswagen/golf/vii-mk1-2012-2017/1-8-tsi-180-ls/vii-mk1-2012-2017-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        280,
+        7.8
+      ],
+      [
+        235,
+        360,
+        6.9
+      ],
+      [
+        250,
+        380,
+        6.7
+      ]
+    ],
+    "check": true,
+    "photo": "7048aa20",
+    "sprite": 82
+  },
+  {
+    "id": 2781,
+    "slug": "Volkswagen-Golf-VII-2017-180",
+    "brand": "Volkswagen",
+    "name": "Golf",
+    "gen": "VII",
+    "years": "2017+",
+    "cc": 1798,
+    "mass": 1390,
+    "awd": false,
+    "start": 1500,
+    "end": 4320,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/volkswagen/golf/vii-mk2-2017/1-8-tsi-180-ls/vii-mk2-2017-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        280,
+        7.8
+      ],
+      [
+        235,
+        360,
+        6.9
+      ],
+      [
+        250,
+        380,
+        6.7
+      ]
+    ],
+    "check": true,
+    "photo": "7048aa20",
+    "sprite": 83
+  },
+  {
+    "id": 2792,
+    "slug": "Volkswagen-Golf-GTI-VII-2013-230",
+    "brand": "Volkswagen",
+    "name": "Golf GTI",
+    "gen": "VII",
+    "years": "2013–2017",
+    "cc": 1984,
+    "mass": 1400,
+    "awd": false,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/golf-gti/vii-mk1-2013-2017/2-0-tsi-230-ls/vii-mk1-2013-2017-2-0-tsi-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.4
+      ],
+      [
+        310,
+        450,
+        5.6
+      ],
+      [
+        330,
+        480,
+        5.4
+      ]
+    ],
+    "photo": "2f7064b8",
+    "sprite": 84
+  },
+  {
+    "id": 2793,
+    "slug": "Volkswagen-Golf-GTI-VII-2013-265",
+    "brand": "Volkswagen",
+    "name": "Golf GTI",
+    "gen": "VII",
+    "years": "2013–2017",
+    "cc": 1984,
+    "mass": 1400,
+    "awd": false,
+    "start": 1800,
+    "end": 5120,
+    "peak": 5360,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/golf-gti/vii-mk1-2013-2017/2-0-tsi-265-ls/vii-mk1-2013-2017-2-0-tsi-265-ls.html",
+    "values": [
+      [
+        265,
+        350,
+        6.3
+      ],
+      [
+        370,
+        480,
+        5.5
+      ],
+      [
+        390,
+        500,
+        5.3
+      ]
+    ],
+    "photo": "2f7064b8",
+    "sprite": 85
+  },
+  {
+    "id": 2794,
+    "slug": "Volkswagen-Golf-GTI-VII-2017-230",
+    "brand": "Volkswagen",
+    "name": "Golf GTI",
+    "gen": "VII",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1400,
+    "awd": false,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/golf-gti/vii-mk2-2017/2-0-tsi-230-ls/vii-mk2-2017-2-0-tsi-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.4
+      ],
+      [
+        310,
+        450,
+        5.6
+      ],
+      [
+        330,
+        480,
+        5.4
+      ]
+    ],
+    "photo": "2f7064b8",
+    "sprite": 86
+  },
+  {
+    "id": 2795,
+    "slug": "Volkswagen-Golf-GTI-VII-2017-245",
+    "brand": "Volkswagen",
+    "name": "Golf GTI",
+    "gen": "VII",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1400,
+    "awd": false,
+    "start": 1500,
+    "end": 4580,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/golf-gti/vii-mk2-2017/2-0-tsi-245-ls/vii-mk2-2017-2-0-tsi-245-ls.html",
+    "values": [
+      [
+        245,
+        360,
+        6.3
+      ],
+      [
+        310,
+        450,
+        5.6
+      ],
+      [
+        330,
+        480,
+        5.4
+      ]
+    ],
+    "photo": "2f7064b8",
+    "sprite": 87
+  },
+  {
+    "id": 2801,
+    "slug": "Volkswagen-Golf-R-VII-2017-310",
+    "brand": "Volkswagen",
+    "name": "Golf R",
+    "gen": "VII",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1495,
+    "awd": true,
+    "start": 1800,
+    "end": 5540,
+    "peak": 5780,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/golf-r/vii-mk2-2017/2-0-tsi-310-ls/vii-mk2-2017-2-0-tsi-310-ls.html",
+    "values": [
+      [
+        310,
+        380,
+        4.6
+      ],
+      [
+        370,
+        480,
+        3.9
+      ],
+      [
+        390,
+        500,
+        3.6
+      ]
+    ],
+    "photo": "7e9dda34",
+    "sprite": 88
+  },
+  {
+    "id": 2823,
+    "slug": "Volkswagen-Jetta-VI-2014-180",
+    "brand": "Volkswagen",
+    "name": "Jetta",
+    "gen": "VI",
+    "years": "2014+",
+    "cc": 1798,
+    "mass": 1460,
+    "awd": false,
+    "start": 1500,
+    "end": 4320,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/volkswagen/jetta/vi-mk2-2014/1-8-tsi-180-ls/vi-mk2-2014-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        280,
+        7.8
+      ],
+      [
+        235,
+        360,
+        6.9
+      ],
+      [
+        250,
+        380,
+        6.7
+      ]
+    ],
+    "check": true,
+    "photo": "7e0ffe8f",
+    "sprite": 89
+  },
+  {
+    "id": 2825,
+    "slug": "Volkswagen-Jetta-VII-2018-230",
+    "brand": "Volkswagen",
+    "name": "Jetta",
+    "gen": "VII",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1460,
+    "awd": false,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/jetta/vii-mk1-2018/2-0-tsi-230-ls/vii-mk1-2018-2-0-tsi-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        null
+      ],
+      [
+        310,
+        450,
+        null
+      ],
+      [
+        330,
+        480,
+        null
+      ]
+    ],
+    "estimated": true,
+    "unspecified": true,
+    "photo": "7e0ffe8f",
+    "sprite": 90
+  },
+  {
+    "id": 2830,
+    "slug": "Volkswagen-Lamando-I-2014-180",
+    "brand": "Volkswagen",
+    "name": "Lamando",
+    "gen": "I",
+    "years": "2014–2018",
+    "cc": 1798,
+    "mass": 1460,
+    "awd": false,
+    "start": 1500,
+    "end": 4320,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/volkswagen/lamando/2014-2018/1-8-tsi-180-ls/2014-2018-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        280,
+        7.8
+      ],
+      [
+        235,
+        360,
+        6.9
+      ],
+      [
+        250,
+        380,
+        6.7
+      ]
+    ],
+    "unspecified": true,
+    "check": true,
+    "photo": "e0356e3b",
+    "sprite": 91
+  },
+  {
+    "id": 2833,
+    "slug": "Volkswagen-Lamando-I-2018-230",
+    "brand": "Volkswagen",
+    "name": "Lamando",
+    "gen": "I",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1460,
+    "awd": false,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/lamando/2018/2-0-tsi-gli-230-ls/2018-2-0-tsi-gli-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.4
+      ],
+      [
+        310,
+        450,
+        5.6
+      ],
+      [
+        325,
+        472,
+        5.3
+      ]
+    ],
+    "unspecified": true,
+    "check": true,
+    "photo": "e0356e3b",
+    "sprite": 92
+  },
+  {
+    "id": 2876,
+    "slug": "Volkswagen-Passat-B8-2014-180",
+    "brand": "Volkswagen",
+    "name": "Passat",
+    "gen": "B8",
+    "years": "2014+",
+    "cc": 1798,
+    "mass": 1540,
+    "awd": false,
+    "start": 1500,
+    "end": 4320,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/volkswagen/passat/b8-2014/1-8-tsi-180-ls/b8-2014-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        280,
+        7.8
+      ],
+      [
+        235,
+        360,
+        7.0
+      ],
+      [
+        250,
+        380,
+        6.8
+      ]
+    ],
+    "photo": "97a0312f",
+    "sprite": 93
+  },
+  {
+    "id": 2880,
+    "slug": "Volkswagen-Passat-B8-2014-190",
+    "brand": "Volkswagen",
+    "name": "Passat",
+    "gen": "B8",
+    "years": "2014+",
+    "cc": 1984,
+    "mass": 1540,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/passat/b8-2014/2-0-tsi-190-ls/b8-2014-2-0-tsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.5
+      ],
+      [
+        250,
+        420,
+        6.0
+      ],
+      [
+        262,
+        441,
+        5.6
+      ]
+    ],
+    "unspecified": true,
+    "cycle": "3B",
+    "photo": "97a0312f",
+    "sprite": 94
+  },
+  {
+    "id": 2881,
+    "slug": "Volkswagen-Passat-B8-2014-220",
+    "brand": "Volkswagen",
+    "name": "Passat",
+    "gen": "B8",
+    "years": "2014+",
+    "cc": 1984,
+    "mass": 1540,
+    "awd": false,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/passat/b8-2014/2-0-tsi-220-ls/b8-2014-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.7
+      ],
+      [
+        310,
+        450,
+        5.8
+      ],
+      [
+        330,
+        480,
+        5.6
+      ]
+    ],
+    "photo": "97a0312f",
+    "sprite": 95
+  },
+  {
+    "id": 2882,
+    "slug": "Volkswagen-Passat-B8-2014-272",
+    "brand": "Volkswagen",
+    "name": "Passat",
+    "gen": "B8",
+    "years": "2014+",
+    "cc": 1984,
+    "mass": 1605,
+    "awd": true,
+    "start": 1800,
+    "end": 5260,
+    "peak": 5500,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/passat/b8-2014/2-0-tsi-272-ls/b8-2014-2-0-tsi-272-ls.html",
+    "values": [
+      [
+        272,
+        350,
+        5.6
+      ],
+      [
+        370,
+        480,
+        4.7
+      ],
+      [
+        390,
+        500,
+        4.4
+      ]
+    ],
+    "unspecified": true,
+    "photo": "97a0312f",
+    "sprite": 96
+  },
+  {
+    "id": 2883,
+    "slug": "Volkswagen-Passat-B8-2014-280",
+    "brand": "Volkswagen",
+    "name": "Passat",
+    "gen": "B8",
+    "years": "2014+",
+    "cc": 1984,
+    "mass": 1605,
+    "awd": true,
+    "start": 1800,
+    "end": 5420,
+    "peak": 5660,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/passat/b8-2014/2-0-tsi-280-ls/b8-2014-2-0-tsi-280-ls.html",
+    "values": [
+      [
+        280,
+        350,
+        5.5
+      ],
+      [
+        370,
+        480,
+        4.6
+      ],
+      [
+        390,
+        500,
+        4.4
+      ]
+    ],
+    "photo": "97a0312f",
+    "sprite": 97
+  },
+  {
+    "id": 2929,
+    "slug": "Volkswagen-Polo-GTI-6C-2014-192",
+    "brand": "Volkswagen",
+    "name": "Polo GTI",
+    "gen": "6C",
+    "years": "2014–2017",
+    "cc": 1798,
+    "mass": 1310,
+    "awd": false,
+    "start": 1500,
+    "end": 4020,
+    "peak": 4700,
+    "gear": "МКПП",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/volkswagen/polo-gti/2014-2017/1-8-tsi-192-ls/2014-2017-1-8-tsi-192-ls.html",
+    "values": [
+      [
+        192,
+        320,
+        6.7
+      ],
+      [
+        235,
+        360,
+        6.2
+      ],
+      [
+        250,
+        380,
+        6.0
+      ]
+    ],
+    "photo": "79f73723",
+    "sprite": 98
+  },
+  {
+    "id": 2930,
+    "slug": "Volkswagen-Polo-GTI-AW-2017-200",
+    "brand": "Volkswagen",
+    "name": "Polo GTI",
+    "gen": "AW",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1310,
+    "awd": false,
+    "start": 1500,
+    "end": 4200,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/polo-gti/2017/2-0-tsi-200-ls/2017-2-0-tsi-200-ls.html",
+    "values": [
+      [
+        200,
+        320,
+        6.7
+      ],
+      [
+        250,
+        420,
+        6.2
+      ],
+      [
+        262,
+        441,
+        5.9
+      ]
+    ],
+    "unspecified": true,
+    "cycle": "3B",
+    "photo": "79f73723",
+    "sprite": 99
+  },
+  {
+    "id": 2942,
+    "slug": "Volkswagen-Scirocco-III-2014-180",
+    "brand": "Volkswagen",
+    "name": "Scirocco",
+    "gen": "III",
+    "years": "2014–2017",
+    "cc": 1984,
+    "mass": 1410,
+    "awd": false,
+    "start": 1500,
+    "end": 4320,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/scirocco/2014-2017/2-0-tsi-180-ls/2014-2017-2-0-tsi-180-ls.html",
+    "values": [
+      [
+        200,
+        280,
+        7.2
+      ],
+      [
+        270,
+        430,
+        6.2
+      ],
+      [
+        285,
+        455,
+        6.0
+      ]
+    ],
+    "listed": 180,
+    "photo": "589e4b28",
+    "sprite": 100
+  },
+  {
+    "id": 2943,
+    "slug": "Volkswagen-Scirocco-III-2014-220",
+    "brand": "Volkswagen",
+    "name": "Scirocco",
+    "gen": "III",
+    "years": "2014–2017",
+    "cc": 1984,
+    "mass": 1410,
+    "awd": false,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/scirocco/2014-2017/2-0-tsi-220-ls/2014-2017-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.5
+      ],
+      [
+        310,
+        450,
+        5.6
+      ],
+      [
+        330,
+        480,
+        5.4
+      ]
+    ],
+    "photo": "589e4b28",
+    "sprite": 101
+  },
+  {
+    "id": 2956,
+    "slug": "Volkswagen-Sharan-II-2015-220",
+    "brand": "Volkswagen",
+    "name": "Sharan",
+    "gen": "II",
+    "years": "2015+",
+    "cc": 1984,
+    "mass": 1810,
+    "awd": false,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/sharan/2015/2-0-tsi-220-ls/2015-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        7.8
+      ],
+      [
+        310,
+        450,
+        6.5
+      ],
+      [
+        330,
+        480,
+        6.3
+      ]
+    ],
+    "photo": "2bc7d7f3",
+    "sprite": 102
+  },
+  {
+    "id": 2966,
+    "slug": "Volkswagen-T-Roc-I-2018-190",
+    "brand": "Volkswagen",
+    "name": "T-Roc",
+    "gen": "I",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1560,
+    "awd": true,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/volkswagen-t-roc-2.0-tsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.2
+      ],
+      [
+        250,
+        420,
+        5.7
+      ],
+      [
+        262,
+        441,
+        5.3
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "0d7b5fa3",
+    "sprite": 103
+  },
+  {
+    "id": 2967,
+    "slug": "Volkswagen-T-Roc-I-2018-300",
+    "brand": "Volkswagen",
+    "name": "T-Roc",
+    "gen": "I",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 1560,
+    "awd": true,
+    "start": 1800,
+    "end": 5080,
+    "peak": 5320,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/volkswagen-t-roc-2.0-tsi-300-ls.html",
+    "values": [
+      [
+        300,
+        400,
+        4.8
+      ],
+      [
+        370,
+        480,
+        4.0
+      ],
+      [
+        390,
+        500,
+        3.7
+      ]
+    ],
+    "photo": "0d7b5fa3",
+    "sprite": 104
+  },
+  {
+    "id": 2991,
+    "slug": "Volkswagen-Tiguan-II-2016-180",
+    "brand": "Volkswagen",
+    "name": "Tiguan",
+    "gen": "II",
+    "years": "2016–2020",
+    "cc": 1984,
+    "mass": 1710,
+    "awd": true,
+    "start": 1500,
+    "end": 3760,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/tiguan/2016-2020/2-0-tsi-180-ls/2016-2-0-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        320,
+        7.7
+      ],
+      [
+        250,
+        420,
+        6.2
+      ],
+      [
+        262,
+        441,
+        5.8
+      ]
+    ],
+    "cycle": "3B",
+    "photo": "58be0e08",
+    "sprite": 105
+  },
+  {
+    "id": 2992,
+    "slug": "Volkswagen-Tiguan-II-2016-220",
+    "brand": "Volkswagen",
+    "name": "Tiguan",
+    "gen": "II",
+    "years": "2016–2020",
+    "cc": 1984,
+    "mass": 1710,
+    "awd": true,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/tiguan/2016-2020/2-0-tsi-220-ls/2016-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.5
+      ],
+      [
+        310,
+        450,
+        4.9
+      ],
+      [
+        330,
+        480,
+        4.7
+      ]
+    ],
+    "photo": "58be0e08",
+    "sprite": 106
+  },
+  {
+    "id": 2999,
+    "slug": "Volkswagen-Tiguan-II-2020-180",
+    "brand": "Volkswagen",
+    "name": "Tiguan",
+    "gen": "II",
+    "years": "2020+",
+    "cc": 1984,
+    "mass": 1710,
+    "awd": true,
+    "start": 1500,
+    "end": 3760,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/tiguan/2020/2.0-tsi-180-ls/2020-...-2.0-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        320,
+        8.1
+      ],
+      [
+        250,
+        420,
+        6.3
+      ],
+      [
+        262,
+        441,
+        6.1
+      ]
+    ],
+    "cycle": "3B",
+    "check": true,
+    "photo": "58be0e08",
+    "sprite": 107
+  },
+  {
+    "id": 3022,
+    "slug": "Volkswagen-Touareg-III-2018-249",
+    "brand": "Volkswagen",
+    "name": "Touareg",
+    "gen": "III",
+    "years": "2018+",
+    "cc": 1984,
+    "mass": 2110,
+    "awd": true,
+    "start": 1500,
+    "end": 4540,
+    "peak": 5200,
+    "gear": "Автомат",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/volkswagen/touareg/2018/2-0-tfsi-249-ls/2018-2-0-tfsi-249-ls.html",
+    "values": [
+      [
+        249,
+        370,
+        6.8
+      ],
+      [
+        320,
+        480,
+        5.7
+      ],
+      [
+        336,
+        504,
+        5.4
+      ]
+    ],
+    "check": true,
+    "photo": "5116155b",
+    "sprite": 108
+  },
+  {
+    "id": 3039,
+    "slug": "Volkswagen-Touran-II-2015-180",
+    "brand": "Volkswagen",
+    "name": "Touran",
+    "gen": "II",
+    "years": "2015+",
+    "cc": 1798,
+    "mass": 1570,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/volkswagen/touran/2015/1-8-tsi-180-ls/2015-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        8.3
+      ],
+      [
+        235,
+        360,
+        7.4
+      ],
+      [
+        250,
+        380,
+        7.2
+      ]
+    ],
+    "photo": "3a1c72a3",
+    "sprite": 109
+  },
+  {
+    "id": 2485,
+    "slug": "Skoda-Karoq-I-2017-190",
+    "brand": "Škoda",
+    "name": "Karoq",
+    "gen": "I",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1570,
+    "awd": true,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/karoq/2017/2-0-tsi-190-ls/2017-2-0-tsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.0
+      ],
+      [
+        250,
+        420,
+        5.8
+      ],
+      [
+        262,
+        441,
+        5.5
+      ]
+    ],
+    "unspecified": true,
+    "cycle": "3B",
+    "photo": "12fad6b3",
+    "sprite": 110
+  },
+  {
+    "id": 2491,
+    "slug": "Skoda-Kodiaq-I-2016-180",
+    "brand": "Škoda",
+    "name": "Kodiaq",
+    "gen": "I",
+    "years": "2016+",
+    "cc": 1984,
+    "mass": 1760,
+    "awd": true,
+    "start": 1500,
+    "end": 3760,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/kodiaq/2016/2-0-tsi-180-ls/2016-2-0-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        320,
+        7.8
+      ],
+      [
+        250,
+        420,
+        6.3
+      ],
+      [
+        262,
+        441,
+        5.9
+      ]
+    ],
+    "photo": "7f727c19",
+    "sprite": 111
+  },
+  {
+    "id": 2492,
+    "slug": "Skoda-Kodiaq-I-2016-220",
+    "brand": "Škoda",
+    "name": "Kodiaq",
+    "gen": "I",
+    "years": "2016+",
+    "cc": 1984,
+    "mass": 1760,
+    "awd": true,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/kodiaq/2016/2-0-tsi-220-ls/2016-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        7.5
+      ],
+      [
+        310,
+        450,
+        6.2
+      ],
+      [
+        325,
+        472,
+        5.8
+      ]
+    ],
+    "unspecified": true,
+    "check": true,
+    "photo": "7f727c19",
+    "sprite": 112
+  },
+  {
+    "id": 2511,
+    "slug": "Skoda-Octavia-A7-2013-180",
+    "brand": "Škoda",
+    "name": "Octavia",
+    "gen": "A7",
+    "years": "2013–2017",
+    "cc": 1798,
+    "mass": 1390,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/skoda/octavia/a7-2013-2017/1-8-tsi-180-ls/a7-2013-2017-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        7.4
+      ],
+      [
+        235,
+        360,
+        6.6
+      ],
+      [
+        250,
+        380,
+        6.4
+      ]
+    ],
+    "photo": "79eb73e5",
+    "sprite": 113
+  },
+  {
+    "id": 2514,
+    "slug": "Skoda-Octavia-A7-2013-220",
+    "brand": "Škoda",
+    "name": "Octavia",
+    "gen": "A7",
+    "years": "2013–2017",
+    "cc": 1984,
+    "mass": 1390,
+    "awd": false,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/octavia/a7-2013-2017/2-0-tsi-220-ls/a7-2013-2017-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.9
+      ],
+      [
+        310,
+        450,
+        6.0
+      ],
+      [
+        330,
+        480,
+        5.8
+      ]
+    ],
+    "check": true,
+    "photo": "79eb73e5",
+    "sprite": 114
+  },
+  {
+    "id": 2520,
+    "slug": "Skoda-Octavia-A7-2017-180",
+    "brand": "Škoda",
+    "name": "Octavia",
+    "gen": "A7",
+    "years": "2017+",
+    "cc": 1798,
+    "mass": 1390,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/skoda/octavia/a7-2017/1-8-tsi-180-ls/a7-2017-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        7.4
+      ],
+      [
+        235,
+        360,
+        6.6
+      ],
+      [
+        250,
+        380,
+        6.4
+      ]
+    ],
+    "photo": "79eb73e5",
+    "sprite": 115
+  },
+  {
+    "id": 2531,
+    "slug": "Skoda-Octavia-RS-A7-2013-230",
+    "brand": "Škoda",
+    "name": "Octavia RS",
+    "gen": "A7",
+    "years": "2013–2017",
+    "cc": 1984,
+    "mass": 1445,
+    "awd": false,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/octavia-rs/a7-2013-2017/2-0-tsi-230-ls/a7-2013-2017-2-0-tsi-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.8
+      ],
+      [
+        310,
+        450,
+        6.0
+      ],
+      [
+        330,
+        480,
+        5.8
+      ]
+    ],
+    "photo": "dee3d4c3",
+    "sprite": 116
+  },
+  {
+    "id": 2533,
+    "slug": "Skoda-Octavia-RS-A7-2017-230",
+    "brand": "Škoda",
+    "name": "Octavia RS",
+    "gen": "A7",
+    "years": "2017+",
+    "cc": 1984,
+    "mass": 1445,
+    "awd": false,
+    "start": 1500,
+    "end": 4420,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/octavia-rs/a7-2017/2-0-tsi-230-ls/a7-2017-2-0-tsi-230-ls.html",
+    "values": [
+      [
+        230,
+        350,
+        6.8
+      ],
+      [
+        310,
+        450,
+        6.0
+      ],
+      [
+        330,
+        480,
+        5.8
+      ]
+    ],
+    "photo": "dee3d4c3",
+    "sprite": 117
+  },
+  {
+    "id": 2564,
+    "slug": "Skoda-Superb-III-2015-180",
+    "brand": "Škoda",
+    "name": "Superb",
+    "gen": "III",
+    "years": "2015+",
+    "cc": 1798,
+    "mass": 1560,
+    "awd": false,
+    "start": 1500,
+    "end": 4860,
+    "peak": 5100,
+    "gear": "DSG",
+    "turbo": "Турбо 1.8",
+    "url": "https://vsperformance.ru/skoda/superb/2015/1-8-tsi-180-ls/2015-1-8-tsi-180-ls.html",
+    "values": [
+      [
+        180,
+        250,
+        8.2
+      ],
+      [
+        235,
+        360,
+        7.3
+      ],
+      [
+        250,
+        380,
+        7.0
+      ]
+    ],
+    "photo": "739007a3",
+    "sprite": 118
+  },
+  {
+    "id": 2568,
+    "slug": "Skoda-Superb-III-2015-190",
+    "brand": "Škoda",
+    "name": "Superb",
+    "gen": "III",
+    "years": "2015+",
+    "cc": 1984,
+    "mass": 1560,
+    "awd": false,
+    "start": 1500,
+    "end": 3980,
+    "peak": 4700,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/superb/2015/2-0-tsi-190-ls/2015-2-0-tsi-190-ls.html",
+    "values": [
+      [
+        190,
+        320,
+        7.7
+      ],
+      [
+        250,
+        420,
+        6.9
+      ],
+      [
+        262,
+        441,
+        6.5
+      ]
+    ],
+    "unspecified": true,
+    "cycle": "3B",
+    "photo": "739007a3",
+    "sprite": 119
+  },
+  {
+    "id": 2569,
+    "slug": "Skoda-Superb-III-2015-220",
+    "brand": "Škoda",
+    "name": "Superb",
+    "gen": "III",
+    "years": "2015+",
+    "cc": 1984,
+    "mass": 1560,
+    "awd": false,
+    "start": 1500,
+    "end": 4220,
+    "peak": 5200,
+    "gear": "DSG",
+    "turbo": "Турбо 2.0",
+    "url": "https://vsperformance.ru/skoda/superb/2015/2-0-tsi-220-ls/2015-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        7.1
+      ],
+      [
+        310,
+        450,
+        6.3
+      ],
+      [
+        330,
+        480,
+        6.0
+      ]
+    ],
+    "photo": "739007a3",
+    "sprite": 120
+  },
+  {
+    "id": 2570,
+    "slug": "Skoda-Superb-III-2015-280",
+    "brand": "Škoda",
+    "name": "Superb",
+    "gen": "III",
+    "years": "2015+",
+    "cc": 1984,
+    "mass": 1625,
+    "awd": true,
+    "start": 1800,
+    "end": 5420,
+    "peak": 5660,
+    "gear": "DSG",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/skoda/superb/2015/2-0-tsi-280-ls/2015-2-0-tsi-280-ls.html",
+    "values": [
+      [
+        280,
+        350,
+        5.8
+      ],
+      [
+        370,
+        480,
+        4.9
+      ],
+      [
+        390,
+        500,
+        4.6
+      ]
+    ],
+    "photo": "739007a3",
+    "sprite": 121
   }
 ]

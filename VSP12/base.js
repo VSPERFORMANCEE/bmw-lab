@@ -96,7 +96,8 @@ function pack(){
  cache.clear()
 }
 const xs=[-132,-44,44,132], firing=[0,540,180,360], R=46.4,L=144;
-function kinematics(angle,i){
+function kinematics(angle,i,radius=R,length=L){
+ const R=radius,L=length;
  let t=(angle-firing[i]+1440)%720,a=t*rad,z=R*sin(a),y=R*cos(a),p=y+sqrt(L*L-z*z);
  return {t,z,y,p,swing:-Math.asin(z/L),inlet:lift(t,451,218),outlet:lift(t,266,220)}
 }

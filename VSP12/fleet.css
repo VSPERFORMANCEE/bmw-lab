@@ -1,4 +1,18 @@
 .heroCar{top:48%;width:51%}
+.catalogNote{background:#402916;border-bottom:1px solid #ffbd6338;color:#ffd9a3;padding:6px 4%;font-size:13px;text-align:center}
+#carhead h1,#carhead p,#carhead .eyebrow{max-width:54%}
+#carhead p{line-height:1.35}
+#carhead .eyebrow{flex-wrap:wrap;line-height:1.35}
+@media(max-width:950px) and (orientation:portrait){
+ body:not(.viewEngine):has(.catalogNote) #lab #stage{height:clamp(280px,calc(min(103vw,49svh) - 42px),538px)}
+}
+#garage .finder input{height:44px}
+#garage .finder .makes{margin-top:7px}
+#garage .found{margin:7px 0}
+#garage .finder .modelTile{padding:0}
+#garage .finder .modelTile summary{color:white}
+@media(max-width:950px){.catalogNote{font-size:11px;padding:5px 10px}}
+@media(max-width:385px){#carhead h1{overflow-wrap:anywhere}}
 .sideCar,.vehicle,.wheel{background-position:center var(--offset);background-size:100% auto;background-repeat:no-repeat}
 .sideCar,.runner{aspect-ratio:var(--ratio)}
 .sideCar{width:100%;filter:drop-shadow(0 6px 6px #0007)}

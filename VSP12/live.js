@@ -76,6 +76,7 @@ function zones(){
   let bar=$('zones-'+k);if(!bar)continue;
   const affects={boost:[0,1,2,3,4,5,6,7],cap:[0,5],mix:[0,1,2,6],advance:[1,7],air:[1,4],pull:[1,4],pump:[0]};
   let byName=['Предел подачи топлива','Детонация','Нехватка топлива','Пропускная способность','Горячий впуск','Нагрузка на трансмиссию','Избыток топлива','Поздняя искра'];
+  if(k==='cap')step=10;
   let samples=Math.round((hi-lo)/step),states=[];
   for(let j=0;j<=samples;j++){
    let c={...config,[k]:lo+j*step},risk=0;
@@ -101,7 +102,7 @@ function refresh(persist=false,drag=false){
  const customCurve=tune===3?currentCurve:Model.curve(custom);
  customRun=tune===3?currentRun:Acceleration.estimate(customCurve,custom);
  textInfo();
- $('power').textContent=fmt(currentCurve.hp.power);$('torque').textContent=fmt(currentCurve.nm.torque);$('accel').textContent=fmt(currentRun.seconds,tune===3?2:1);
+ $('power').textContent=fmt(currentCurve.hp.power);$('torque').textContent=fmt(currentCurve.nm.torque);$('accel').textContent=(CAR.estimated?'≈':'')+fmt(currentRun.seconds,tune===3?2:1);
  for(let [k,label,lo,hi,step,u] of controls){
   let x=$('val-'+k);x.value=config[k];range(x.id);
   let display=(['mix','advance'].includes(k)&&config[k]>0?'+':'')+config[k]+u;
