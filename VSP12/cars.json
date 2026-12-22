@@ -1,0 +1,177 @@
+[
+  {
+    "id": 2791,
+    "slug": "Golf-GTI",
+    "brand": "Volkswagen",
+    "name": "Golf GTI",
+    "gen": "VII",
+    "years": "2013–2017",
+    "mass": 1400,
+    "awd": false,
+    "sprite": 0,
+    "start": 1500,
+    "end": 4400,
+    "peak": 4500,
+    "spec": "https://xr793.com/wp-content/uploads/2022/12/2013-VW-Golf-2-UK.pdf#page=36",
+    "gear": "DSG 6",
+    "turbo": "IS20",
+    "url": "https://vsperformance.ru/volkswagen/golf-gti/vii-mk1-2013-2017/2-0-tsi-220-ls/vii-mk1-2013-2017-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.5
+      ],
+      [
+        310,
+        450,
+        5.6
+      ],
+      [
+        330,
+        480,
+        5.4
+      ]
+    ]
+  },
+  {
+    "id": 2800,
+    "slug": "Golf-R",
+    "brand": "Volkswagen",
+    "name": "Golf R",
+    "gen": "VII",
+    "years": "2013–2017",
+    "mass": 1495,
+    "awd": true,
+    "sprite": 1,
+    "start": 1800,
+    "end": 5500,
+    "peak": 5560,
+    "spec": "https://www.volkswagen-newsroom.com/en/the-new-golf-r-2432/download#page=15",
+    "gear": "DSG 6",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/volkswagen/golf-r/vii-mk1-2013-2017/2-0-tsi-300-ls/vii-mk1-2013-2017-2-0-tsi-300-ls.html",
+    "values": [
+      [
+        300,
+        380,
+        4.9
+      ],
+      [
+        370,
+        480,
+        4
+      ],
+      [
+        390,
+        500,
+        3.7
+      ]
+    ]
+  },
+  {
+    "id": 381,
+    "slug": "Audi-S3",
+    "brand": "Audi",
+    "name": "S3",
+    "gen": "8V",
+    "years": "2013–2016",
+    "mass": 1535,
+    "awd": true,
+    "sprite": 2,
+    "start": 1800,
+    "end": 5500,
+    "peak": 5560,
+    "spec": "https://www.auto-data.net/en/audi-s3-sedan-8v-2-0-tfsi-300hp-quattro-s-tronic-19030",
+    "gear": "S tronic 6",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/audi/s3/8v-mk1-2013-2016/2-0-tfsi-300-ls/8v-mk1-2013-2016-2-0-tfsi-300-ls.html",
+    "values": [
+      [
+        300,
+        380,
+        4.9
+      ],
+      [
+        350,
+        480,
+        3.9
+      ],
+      [
+        380,
+        500,
+        3.6
+      ]
+    ]
+  },
+  {
+    "id": 2530,
+    "slug": "Octavia-RS",
+    "brand": "Škoda",
+    "name": "Octavia RS",
+    "gen": "A7",
+    "years": "2013–2017",
+    "mass": 1445,
+    "awd": false,
+    "sprite": 3,
+    "start": 1500,
+    "end": 4400,
+    "peak": 4500,
+    "spec": "https://ownersmanuals.blob.core.windows.net/ownersmanuals/en/Octavia_5E/05-2014/OwnersManual.pdf#page=243",
+    "gear": "DSG 6",
+    "turbo": "IS20",
+    "url": "https://vsperformance.ru/skoda/octavia-rs/a7-2013-2017/2-0-tsi-220-ls/a7-2013-2017-2-0-tsi-220-ls.html",
+    "values": [
+      [
+        220,
+        350,
+        6.9
+      ],
+      [
+        310,
+        450,
+        6
+      ],
+      [
+        330,
+        480,
+        5.8
+      ]
+    ]
+  },
+  {
+    "id": 2457,
+    "slug": "Leon-Cupra",
+    "brand": "SEAT",
+    "name": "Leon Cupra",
+    "gen": "5F",
+    "years": "2012–2016",
+    "mass": 1441,
+    "awd": false,
+    "sprite": 4,
+    "start": 1750,
+    "end": 5300,
+    "peak": 5600,
+    "spec": "https://autocatalogarchive.com/wp-content/uploads/2017/05/Seat-Leon-Cupra-280-2014-UK.pdf#page=12",
+    "gear": "DSG 6",
+    "turbo": "IS38",
+    "url": "https://vsperformance.ru/seat/leon-cupra/2012-2016/2-0-280-ls/2012-2016-2-0-280-ls.html",
+    "values": [
+      [
+        280,
+        350,
+        5.7
+      ],
+      [
+        370,
+        480,
+        5.3
+      ],
+      [
+        390,
+        500,
+        5.1
+      ]
+    ]
+  }
+]

@@ -14,21 +14,32 @@ html=html.replace('EA888 Gen 3 · Моторная лаборатория VSP','
 .replace('Пики мощности, момента и время разгона взяты из каталога VSP для этой версии.','Пики мощности, момента и время разгона для трёх эталонных вариантов взяты из каталога VSP. Для своего варианта симулятор учитывает выбранные параметры.');
 let app=src('app.js').replace(/for\(let b of document.querySelectorAll\('\[data-tune\]'\)\)b.onclick=.*?\n/,'').replace('let a=programs[tune],p=parts[selected];','let a=programs[tune]||programs[0],p=parts[selected];').replace('textInfo();layout()','textInfo();layout();if(typeof switchTab==="function")switchTab(k!=="all",k!=="all")')
 .replace('2.15+.9*tune+rpm/4200','2.1+engineFX.spin+rpm/4200')
-.replace('gases(st,programs[tune][3],rpm/6500)','gases(st,engineFX.glow,rpm/6500);heatMaterials(st)')
+.replace('gases(st,programs[tune][3],rpm/6500)','gases(st,engineFX.glow,rpm/6500,engineFX.ignition,engineFX.jet);heatMaterials(st)')
 .replace('textInfo();layout();\nconst labels','textInfo();layout();\nconst labels')
 .replace("for(let [i,id] of ['power','torque','accel'].entries())$(id).textContent=a[i];",'')
 .replace('selected===\'all\'&&tune?', 'selected===\'all\'&&tune>0&&tune<3?')
 .replace('tune?(\'Stage ', 'tune===3?\'Ваш вариант\':tune?(\'Stage ')
 .replace('if(document.hidden||(!dirty&&!playing))return;', 'if(document.hidden||(!dirty&&!playing))return;');
-let effects=src('effects.js').replace('o.material.uniforms.phase.value=st.t','o.material.uniforms.phase.value=(st.t+engineFX.ignition+720)%720').replace('let a=st.t>690?st.t-720:st.t;', 'let shifted=(st.t+engineFX.ignition+720)%720;let a=shifted>690?shifted-720:shifted;').replace('pulse*strength*.52','pulse*engineFX.jet*.59').replace('519+strength*22','519+engineFX.jet*22');
-// Only the GTI page has a scrolling dashboard below the WebGL scene.
+let effects=src('effects.js');
+// All simulator pages have a scrolling dashboard below the WebGL scene.
 app="const phoneView=matchMedia('(max-width:950px)');let engineVisible=true,immersive=false;\n"+app.replace('if(stage.getBoundingClientRect().bottom<0&&!dirty)return;',
  'if(!engineVisible)return;')
  .replace('else {goal.yaw-=dx*.38;goal.pitch=',"else {goal.yaw-=dx*.38;if(e.pointerType!=='touch'||!phoneView.matches||immersive)goal.pitch=")
  .replace('c.onpointercancel=e=>','c.onlostpointercapture=c.onpointercancel=e=>')
  .replace('min(1.5,devicePixelRatio)','min(phoneView.matches?1.35:1.5,devicePixelRatio)');
-let code=['base','block','head','chain','turbo'].map(s=>src(s+'.js')).concat([src('simulation.js'),effects,src('post.js'),src('control.js'),app,src('live.js'),src('phone.js')]).join('\n');
-html=html.replace('@@CSS@@','@@CSS@@'+src('phone.css'));
-for(let [tag,v] of Object.entries({LOGO:asset('VSP_on_dark.svg'),CSS:src('style.css')+src('dashboard.css'),FONT:asset('GolosText.ttf'),CAR:asset('golf.png'),LIB:src('three.min.js'),APP:code,PREVIEW:asset('preview.webp')}))html=html.replace('@@'+tag+'@@',()=>v);
-if(/@@[A-Z]+@@/.test(html)||!html.includes('id="phase"'))throw Error('Missing component');
-fs.writeFileSync(out+'Golf-GTI.html',html+'<!--\n'+src('THREE-LICENSE.txt')+'\n'+src('GolosText-OFL.txt').replaceAll('--','—')+'\n-->');
+app=app.replace(/programs=\[\[220.*?\];/,"programs=Model.catalog.map(c=>[c.hp,c.nm,c.seconds]);")
+ .replace('a[0]-220','a[0]-programs[0][0]').replace('a[1]-350','a[1]-programs[0][1]')
+ .replace('heatMaterials(st)','heatMaterials(st);processFrame(st,angle,rpm,engineFX)')
+ .replace('if(!engineVisible)return;','if(!engineVisible||comparing)return;');
+const fleet=require('./fleet.cjs');
+let code=[src('base.js'),'@@PROFILE@@',src('simulation.js'),src('block.js'),src('head.js'),src('chain.js'),
+ src('turbo.js').replace('pack();',()=>src('detailing.js')+'\npack();'),effects,src('post.js'),src('control.js'),
+ src('process.js'),app,src('live.js'),src('compare.js'),src('phone.js')].join('\n');
+html=html.replace('<div id="tele">',src('instruments.html')+'<div id="tele">')
+ .replace('<dialog id="about">',src('comparison.html')+'<dialog id="about">');
+for(let [tag,v] of Object.entries({LOGO:asset('VSP_on_dark.svg'),CSS:['style','dashboard','phone','fleet'].map(f=>src(f+'.css')).join('\n'),FONT:asset('GolosText.ttf'),LIB:src('three.min.js'),APP:code,PREVIEW:asset('preview.webp')}))html=html.replace('@@'+tag+'@@',()=>v);
+for(const car of fleet.cars){
+ const page=fleet.buildCar(html,car);
+ if(/@@[A-Z]+@@/.test(page)||!page.includes('id="phase"'))throw Error('Missing component '+car.slug);
+ fs.writeFileSync(out+car.slug+'.html',page+'<!--\n'+src('THREE-LICENSE.txt')+'\n'+src('GolosText-OFL.txt').replaceAll('--','—')+'\n-->');
+}

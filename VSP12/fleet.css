@@ -1,0 +1,81 @@
+.heroCar{top:48%;width:51%}
+.sideCar,.vehicle,.wheel{background-position:center var(--offset);background-size:100% auto;background-repeat:no-repeat}
+.sideCar,.runner{aspect-ratio:var(--ratio)}
+.sideCar{width:100%;filter:drop-shadow(0 6px 6px #0007)}
+.heroCar:after{display:none}
+#carhead{min-height:135px;padding-block:12px 34px}
+#carhead h1{font-size:clamp(23px,2.1vw,32px)}
+#switchCar{position:absolute;inset:0;width:100%;height:100%;z-index:2;border-radius:0;align-items:end;justify-content:start;padding:0 0 9px;color:#eaedf3;font-size:13px;font-weight:540}
+#switchCar span{border-bottom:1px dashed #ffffff47}
+#switchCar:hover{background:#ffffff06}
+.powertrain{display:flex;flex-wrap:wrap;gap:4px 12px;color:#b8c5d1;font-size:12px;border-top:1px solid #fff1;padding:9px 0}
+.powertrain span:first-child{color:#fff;font-weight:600}
+#tools,#processModes,.compTools{display:flex;align-items:center;gap:6px}
+#tools,#lensInfo{margin:0 3.3% 9px}
+#tools button{background:#192027;border:1px solid #ffffff1f;color:#cbd6df;padding:0 12px;font-size:13px;font-weight:540}
+#tools button[aria-pressed=true]{color:white;background:#34424f;border-color:#8399a8}
+#tools #compareBtn{margin-left:auto;background:#202833;color:white}
+#tools #compareBtn:hover,#tools button:hover{border-color:#ff4d5b}
+#compareBtn svg,#compPlay svg{width:19px;height:19px}
+#lensInfo{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 15px;text-align:center;font-size:13px;font-weight:550}
+#lensInfo small{grid-column:1/-1;color:#aab8c5;font-weight:420}
+#lensInfo.warn small,.twinNumbers em{color:#ff9156}
+#lensInfo i{margin:3px auto;width:95%;height:4px;border-radius:8px;background:linear-gradient(to right,#ffbd48,#ff512d var(--pct),#43484d var(--pct))}
+.air{color:#4ccafa}.gas{color:#ff8551}.fuel{color:#ffe484}
+dialog .x{float:right;line-height:1;font-size:25px;border:1px solid #fff2;width:42px;height:42px;min-height:42px}
+#garage{width:min(94vw,480px)}
+#garage a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:62px;background:#232c35;border:1px solid #fff1;padding:9px 12px;border-radius:11px}
+#garage a[aria-current],#garage a:hover{border-color:#ff3a4b}
+#garage a span{display:flex;flex-direction:column}
+#garage a strong{color:#f5f8fb;white-space:nowrap;font-size:14px}
+#garage a b{font-weight:550}
+#compare{width:920px;max-width:96vw;max-height:92dvh;background:#13191e;overscroll-behavior:contain}
+#twins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
+.twin{border:1px solid #ffffff21;overflow:hidden;border-radius:13px;min-width:0;background:#1a222b}
+.twin select{font-size:16px;width:100%;background:#242d37;display:block;padding:0 12px;height:42px;border-radius:0;border-bottom:1px solid #ffffff0f;font-weight:530;white-space:nowrap;text-overflow:ellipsis}
+.twin select+select{background:#1b222a;color:#c1cedd;font-size:14px}
+.twin canvas{position:static;width:100%;height:clamp(170px,34svh,360px);touch-action:pan-y;cursor:auto;background:radial-gradient(ellipse at center,#40505b,#101416 85%)}
+.twinNumbers{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;padding:12px 15px;font-size:13px;color:#b6c4cf;font-variant-numeric:tabular-nums}
+.twinNumbers b{font-size:21px;color:#ff6e7c}.twinNumbers b+b{color:#58d4ed}
+.twinNumbers strong{color:#fff;font-weight:550}.twinNumbers em{grid-column:1/-1}
+.compTools{gap:16px;font-variant-numeric:tabular-nums}.compTools label{min-width:116px}
+#compPlay{background:var(--red)}#compRpm{width:50%;height:44px}
+#compView{max-width:460px;margin:8px auto 0}#compView button{min-height:38px}
+#verdict{margin:13px 0 8px;line-height:1.4;color:#eff4f7}
+.static #processModes,.static .twin canvas,.static #compPlay,.static #compView{display:none}
+.static #tools #compareBtn{width:100%}
+@media(min-width:951px){
+ #lab{height:calc(100svh - 126px);min-height:702px}
+ #lab:has(#lensInfo:not([hidden])){min-height:757px}
+}
+@media(max-width:950px){
+ #carhead{min-height:94px;padding:7px var(--pad) 25px}
+ #carhead .eyebrow{font-size:10px;letter-spacing:.08em}
+ #carhead h1{font-size:clamp(20px,5.7vw,27px);margin:2px 0 1px}
+ #carhead p{font-size:11px}
+ #switchCar{padding:0 var(--pad) 5px;font-size:12px}
+ .heroCar{max-width:202px;width:47%;top:50%}
+ #tools,#lensInfo{margin:0 var(--pad) 7px}
+ #tools,#processModes{gap:4px}
+ #tools button{height:41px;padding:0 8px;font-size:12px}
+ #tools #compareBtn{gap:5px}
+ #lensInfo{font-size:12px;gap:3px 8px}
+ .powertrain{justify-content:space-between;font-size:12px;gap:4px}
+ .viewEngine #tools,.viewEngine #lensInfo{display:none}
+}
+@media(max-width:610px){
+ #compare,#garage{padding:14px 12px;max-height:91dvh}
+ #compare h2,#garage h2{font-size:19px}
+ #garage a{font-size:13px;padding:8px}#garage a strong{font-size:12px}#garage small{font-size:11px}
+ #twins{gap:6px;margin:11px 0 7px}
+ .twin select,.twin select+select{font-size:13px;padding-inline:5px}
+ .twinNumbers{grid-template-columns:1fr;padding:7px 10px;gap:2px;font-size:12px}
+ .twinNumbers b{font-size:16px}.twin canvas{height:clamp(130px,41vw,226px)}
+ #compView button{padding-inline:6px}.compTools{gap:9px;font-size:13px}
+ .compTools label{min-width:86px}
+}
+@media(max-width:370px){
+ #tools button{font-size:11px;padding:0 6px}#compareBtn svg{display:none}
+ .powertrain{font-size:11px}.twin select{font-size:12px}
+ #garage a{display:grid;gap:2px}#garage a span{flex-direction:row;gap:5px;flex-wrap:wrap}
+}

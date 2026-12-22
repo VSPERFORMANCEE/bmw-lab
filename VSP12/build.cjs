@@ -1,7 +1,8 @@
 const fs=require('fs'),vm=require('vm'),dir=__dirname+'/';
 const read=f=>fs.readFileSync(dir+f,'utf8'),b64=f=>fs.readFileSync(dir+f).toString('base64');
 fs.mkdirSync(dir+'../tmp/ea888',{recursive:true});fs.mkdirSync(dir+'../output/EA888',{recursive:true});
-const model=['base','block','head','chain','turbo'].map(s=>read(s+'.js')).join('\n');
+const model=['base','block','head','chain','turbo'].map(s=>read(s+'.js')).join('\n')
+ .replace('pack();',()=>read('detailing.js')+'\npack();');
 const check=String.raw`
 const assert=require('node:assert/strict');
 let minP=Infinity,maxP=0;

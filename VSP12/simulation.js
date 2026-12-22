@@ -1,15 +1,12 @@
+function vehicleModel(car){
 const Model=(()=>{
-// VSP catalogue for the Volkswagen Golf GTI VII. The RPM anchors below are illustrative.
-const catalog=[
- {name:'Сток',hp:220,nm:350,seconds:6.5},
- {name:'Stage 1',hp:310,nm:450,seconds:5.6},
- {name:'Stage 2',hp:330,nm:480,seconds:5.4}
-];
+const catalog=car.values.map(([hp,nm,seconds],i)=>({name:['Сток','Stage 1','Stage 2'][i],hp,nm,seconds}));
+const large=car.turbo==='IS38';
 const presets=[
  {boost:0,advance:0,mix:0,fuel:98,air:20,kit:0},
  {boost:32,advance:2,mix:3,fuel:98,air:20,kit:0},
  {boost:46,advance:3,mix:5,fuel:98,air:20,kit:1}
-].map((s,i)=>({...s,cap:catalog[i].nm,cool:s.kit,pull:1,pump:100,low:0,drive:14}));
+].map((s,i)=>({...s,cap:catalog[i].nm,cool:s.kit,pull:1,pump:100,low:0,drive:car.awd?17:14}));
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b)),pos=x=>Math.max(0,x);
 function smooth(x){x=clamp(x);return x*x*(3-2*x)}
 const K=60*735.49875/(2*Math.PI);
@@ -18,8 +15,11 @@ function hermite(x,a,b,u,v,du=0,dv=0){
  return u+(v-u)*smooth(t)+(b-a)*t*(1-t)*((1-t)*du-t*dv)
 }
 function reference(r,i){
- const cap=catalog[i].nm,peak=catalog[i].hp,top=[4500,5420,5520][i],end=[4400,3900,3860][i],start=[1500,1980,2060][i];
- if(r<start)return i?reference(r,0)+(cap-350)*smooth((r-1250)/(start-1250)):hermite(r,1000,start,162,cap,.28,0);
+ const cap=catalog[i].nm,peak=catalog[i].hp;
+ const top=i?(large?5800+100*i:5320+100*i):car.peak;
+ const end=i?(large?Math.floor(peak*K/cap/20)*20-480:3940-40*i):car.end;
+ const start=i?(large?2260:1900)+80*i:car.start;
+ if(r<start)return i?reference(r,0)+(cap-catalog[0].nm)*smooth((r-1250)/(start-1250)):hermite(r,1000,start,162,cap,.28,0);
  if(r<=end)return cap;
  const p0=cap*end/K;
  // Exponential ease-out avoids overshooting the published maximum.
@@ -42,11 +42,11 @@ function compute(s,r){
  const nominal=catalog[0].nm+(catalog[1].nm-catalog[0].nm)*b1+(catalog[2].nm-catalog[1].nm)*Math.min(1,b2);
  const stress=pos(Math.min(cap,nominal+19*b1+17*b2)-nominal)/20;
  const stock=reference(r,0),one=reference(r,1),two=reference(r,2);
- const base=stock+b1*(one-stock)+b2*pos(two-one);
+ const base=stock+b1*(one-stock)+b2*(two-one);
  const request=base+effort*(b1*19+b2*17)*(1-smooth((r-3000)/780));
  const lowCut=low*.01*(1-smooth((r-1900)/1500));
  const target=Math.min(cap,request)*(1-lowCut);
- const utilization=target*r/K*(1+m/100)/(358*pump/100);
+ const utilization=target*r/K*(1+m/100)/((large?423:358)*pump/100);
  const deficit=pos(utilization-1);
  const risks=[
  ['Предел подачи топлива',deficit/.1,'Расчётная потребность превышает доступную подачу. Модель снижает нагрузку. На машине проверяют, совпадает ли фактическое давление в рампе с заданным.'],
@@ -78,9 +78,11 @@ return {catalog,presets,compute,curve,clamp,smooth,K}
 // wheel torque, gear leverage and short shift interruptions. The gear
 // windows and heat compensation are illustrative, not gearbox telemetry.
 const Acceleration=(()=>{
- const shifts=[44,73],cut=.12;
+ const shifts=car.awd?[48,78]:[44,73],cut=car.gear.startsWith('S')?.11:.12;
+ const leverage=[6600/shifts[0],6660/shifts[1],63];
+ const ratio=v=>leverage[v<shifts[0]?0:v<shifts[1]?1:2];
  function rpm(v){
-  return v<44?Math.max(1700,150*v):v<73?92*v:63*v
+  return Math.max(1700,ratio(v)*v)
  }
  function trace(curve,s){
   const times=[0],distances=[0];
@@ -89,8 +91,10 @@ const Acceleration=(()=>{
    const v=i-.5,x=(rpm(v)-1000)/20,j=Math.floor(x);
    const p=curve.points[j],next=curve.points[j+1];
    const wheelTorque=(p.torque+(next.torque-p.torque)*(x-j))*(1-s.drive/100);
-   const ratio=v<44?150:v<73?92:63;
-   const dt=airFactor*1900/(ratio*wheelTorque);
+   const force=ratio(v)*wheelTorque*2*Math.PI*3.6/60;
+   const drag=car.mass*.12+.405*(v/3.6)**2;
+   const grip=car.mass*(car.awd?10.6:6.9);
+   const dt=airFactor*car.mass/(3.6*Math.max(300,Math.min(force,grip)-drag));
    times.push(times[i-1]+dt);
    distances.push(distances[i-1]+v*dt/3.6)
   }
@@ -135,3 +139,6 @@ const Acceleration=(()=>{
  }
  return {estimate,point}
 })();
+return {Model,Acceleration}
+}
+const {Model,Acceleration}=vehicleModel(CAR);

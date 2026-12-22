@@ -26,22 +26,26 @@ function environment(renderer,scene){
 }
 const gasV='varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
 const gasF=`
- varying vec3 v;uniform float phase,intensity,rpm;
+ varying vec3 v;uniform float phase,intensity,rpm,ignition;
  float hash(vec3 p){p=fract(p*vec3(.1031,.103,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  float noise(vec3 p){vec3 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);
  return mix(mix(mix(hash(a),hash(a+vec3(1,0,0)),b.x),mix(hash(a+vec3(0,1,0)),hash(a+vec3(1,1,0)),b.x),b.y),
  mix(mix(hash(a+vec3(0,0,1)),hash(a+vec3(1,0,1)),b.x),mix(hash(a+vec3(0,1,1)),hash(a+vec3(1)),b.x),b.y),b.z);}
  void main(){
  float a=phase,y=v.y+.5,x=v.x*2.,r=abs(x);
- float t=a>675.?a-720.:a;
- float f=smoothstep(-9.,18.,t)*(1.-smoothstep(60.,184.,t));
+ float shifted=mod(a+ignition+720.,720.);
+ float t=shifted>675.?shifted-720.:shifted;
+ float f=smoothstep(-9.,9.,t)*(1.-smoothstep(60.,184.,t));
  float cool=smoothstep(344.,405.,a)*(1.-smoothstep(651.,715.,a));
  float exhaust=smoothstep(132.,186.,a)*(1.-smoothstep(286.,358.,a));
  float streak=sin(x*14.+y*4.+a*.028);
  vec3 q=vec3(x*3.+streak*.24,y*3.-t*.035,v.z*3.+t*.017);
  float n=noise(q)*.65+noise(q*2.7)*.25+noise(q*6.8)*.1;
  float rim=1.-smoothstep(.76,1.,r);
- float heat=clamp(1.05-r*.66-y*.38+(n-.49)*1.8,0.,1.);
+ float front=(t+8.)*(.029+.004*rpm)-length(vec2(x,(1.-y)*.64))+(n-.5)*.37;
+ f*=smoothstep(-.12,.08,front);
+ float edge=1.-smoothstep(.0,.16,abs(front));
+ float heat=clamp(1.05-r*.66-y*.38+(n-.49)*1.8+.28*edge,0.,1.);
  vec3 flame=mix(vec3(.83,.045,.002),vec3(1.,.47,.038),smoothstep(.08,.72,heat));
  flame=mix(flame,vec3(1.,.96,.68),smoothstep(.72,1.,heat));
  vec3 rgb=flame*f*(.23+.78*heat)*intensity+vec3(.025,.43,.83)*cool*(.28+.5*n)*intensity+vec3(.58,.14,.045)*exhaust*(.16+.32*n);
@@ -54,7 +58,7 @@ const gasF=`
  gl_FragColor=vec4(rgb,1.);
  }`;
 const fires=xs.map((x,i)=>{
- let uniforms={phase:{value:0},intensity:{value:1},rpm:{value:0}};
+ let uniforms={phase:{value:0},intensity:{value:1},rpm:{value:0},ignition:{value:0}};
  let o=new T.Mesh(new T.CylinderGeometry(.5,.5,1,48),new T.ShaderMaterial({vertexShader:gasV,fragmentShader:gasF,uniforms,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
  o.position.x=x;o.renderOrder=3;sceneRoot.add(o);
  return o
@@ -68,11 +72,12 @@ const jets=xs.map(x=>{
 });
 let flash=new T.PointLight(0xff7022,0,131,1.56);sceneRoot.add(flash);
 let ignite=new T.PointLight(0x9cebff,0,80,1.6);sceneRoot.add(ignite);
-function gases(states,strength,load){
+function gases(states,strength,load,advance=0,jetStrength=strength){
  flash.intensity=0;ignite.intensity=0;
  for(let [i,o] of fires.entries()){
   let st=states[i],y=st.p+28.75;
-  let a=st.t>690?st.t-720:st.t;
+  o.material.uniforms.ignition.value=advance;o.material.uniforms.rpm.value=load;
+  let shifted=(st.t+advance+720)%720,a=shifted>690?shifted-720:shifted;
   let fire=(1-Math.exp(-max(0,a+7)*.069))*max(0,1-abs(a-30)/130);
   if(o.visible&&fire>0){
    flash.position.set(xs[i],(y+222)/2,14);
@@ -81,7 +86,7 @@ function gases(states,strength,load){
   if(o.visible&&abs(a+5)<14){
    ignite.position.set(xs[i],220,5);ignite.intensity=260*(1-abs(a+5)/14)
   }
-  let particles=jets[i],pulse=min(1,max(0,(a-404)/29),max(0,(519+strength*22-a)/35));
+  let particles=jets[i],pulse=min(1,max(0,(st.t-404)/29),max(0,(519+jetStrength*22-st.t)/35));
   particles.visible=o.visible&&pulse>0;
   if(particles.visible){
     let pos=particles.geometry.attributes.position;
@@ -90,7 +95,7 @@ function gases(states,strength,load){
      let reach=min(78,219-y)*u;
      pos.setXYZ(n,sin(d)*reach*.36,221-reach,30+reach*(-.44+.29*cos(d)))
     }
-    particles.material.opacity=pulse*strength*.52;pos.needsUpdate=true
+    particles.material.opacity=min(1,pulse*jetStrength*.59);pos.needsUpdate=true
   }
   o.position.y=(y+223)*.5;o.scale.set(82.36,223-y,82.36);o.material.uniforms.phase.value=st.t;o.material.uniforms.intensity.value=strength*(.82+load*.35)
  }

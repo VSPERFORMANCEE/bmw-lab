@@ -1,12 +1,14 @@
 const refs=Model.presets.map(s=>Model.curve(s)),stockRuns=refs.map((c,i)=>Acceleration.estimate(c,Model.presets[i]));
-const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}),storage='vsp-ea888-gti-custom-1';
+const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}),storage=profileKey(CAR);
+function profileKey(c){return c.sprite?'vsp-ea888-'+c.slug+'-custom-1':'vsp-ea888-gti-custom-1'}
 let config,custom={...Model.presets[1]},currentCurve,currentRun,customRun,heatSnapshot=null,helpPart,pausedAt=0,measureStart=null,raceStart=null,raceTime=0,profiles,modeFlags=[true,true,true],chartSize,runLimit,distMax;
-function restore(){
- try{let s=JSON.parse(localStorage.getItem(storage));
- if(s&&controls.every(([k,,lo,hi])=>Number.isFinite(s[k])&&s[k]>=lo&&s[k]<=hi)&&opts.every(([k,,,v])=>v.includes(s[k])))custom={...custom,...s}
+function savedProfile(car,base){
+ try{let s=JSON.parse(localStorage.getItem(profileKey(car)));
+ if(s&&controls.every(([k,,lo,hi])=>Number.isFinite(s[k])&&s[k]>=lo&&s[k]<=hi)&&opts.every(([k,,,v])=>v.includes(s[k])))return {...base,...s}
  }catch{}
+ return {...base}
 }
-restore();
+custom=savedProfile(CAR,Model.presets[1]);
 function switchTab(partsActive,viaEngine=false){
  $('params').hidden=partsActive;$('explainer').hidden=!partsActive;
  $('settingsTab').classList.toggle('active',!partsActive);$('partsTab').classList.toggle('active',partsActive);
@@ -116,7 +118,8 @@ function refresh(persist=false,drag=false){
  $('risks').innerHTML=rows.map(([t,v,d])=>'<details class="risk level'+(v>=1?2:v>.08?1:0)+'"><summary><i class="lamp"></i>'+t+'<small>'+(v>=1?'Риск':v>.08?'Внимание':'Без ограничения')+'</small></summary><p>'+d+'</p></details>').join('');
  $('hot').textContent=heatSnapshot?'Вернуть настройки':'Проверить нагрев';
  $('heatHelp').textContent=heatSnapshot?'Пятый заезд, +35 °C, штатное охлаждение. Пиковая мощность '+fmt(c.hp.power)+' л. с. Время разгона '+fmt(currentRun.seconds,2)+' с.':'Сравните этот вариант с пятым заездом подряд при +35 °C на штатном охлаждении.';
- $('delta').textContent='Ваш вариант '+(customRun.seconds===6.5?'повторяет результат стока.':(customRun.seconds<6.5?'быстрее':'медленнее')+' стока на '+fmt(abs(6.5-customRun.seconds),2)+' с.')+'  '+fmt(customRun.seconds,2)+' с до 100 км/ч.';
+ const stockTime=Model.catalog[0].seconds;
+ $('delta').textContent='Ваш вариант '+(customRun.seconds===stockTime?'повторяет результат стока.':(customRun.seconds<stockTime?'быстрее':'медленнее')+' стока на '+fmt(abs(stockTime-customRun.seconds),2)+' с.')+'  '+fmt(customRun.seconds,2)+' с до 100 км/ч.';
  profiles=[...stockRuns,customRun];
  runLimit=Math.max(...profiles.map(r=>r.seconds));distMax=Math.max(...profiles.map(r=>r.steps.at(-1).metres));
  $('timer').max=Math.round(runLimit*100);raceStart=null;raceTime=0;raceFrame(0);
@@ -140,8 +143,8 @@ function live(){
   let k=x(rpm);$('cursor').setAttribute('x1',k);$('cursor').setAttribute('x2',k);
   for(let id of ['cp','ct']){$(id).setAttribute('cx',k);$(id).setAttribute('cy',id==='cp'?yP(p.power):yT(p.torque))}
  }
- const air=Model.clamp(config.boost/46,0,1.3);
- Object.assign(engineFX,{spin:air*1.93,glow:Model.clamp(.89+(p.torque/350-1)*1.3+air*.22,.48,1.95),jet:Model.clamp(1+config.mix*.073+air*.42-p.loss*.65,.35,2.1),ignition:config.advance*2.35-p.knock*2.2,heat:Model.clamp((p.heat-42)/35+p.loss+.04*Math.max(0,-config.advance)),knock:Model.clamp(p.knock/4),stress:Model.clamp((p.torque-460)/85)});
+ Object.assign(engineFX,fxFor(CAR,config,p));
+ updateProcess(p);
  $('tele').className=p.heat>60?'hot':'';dirty=true;
 }
 function setRPM(v){rpm=Model.clamp(Math.round(v/20)*20,1000,7000);$('rpm').value=rpm;$('rpmText').textContent=fmt(rpm);range('rpm');live()}
@@ -190,7 +193,6 @@ for(let [i,title] of ['Сток','Stage 1','Stage 2','Ваш вариант'].en
  lane.innerHTML='<div class="carname"><b>'+title+'</b><small id="ref'+i+'"></small></div><div class="road" id="road'+i+'"><div id="car'+i+'" class="runner"><div class="vehicle"><i class="wheel rear"></i><i class="wheel front"></i></div></div></div><div class="finish"><b id="end'+i+'"></b><small id="speed'+i+'"></small></div>';
  $('lanes').append(lane)
 }
-const autoskin=document.createElement('style');autoskin.textContent='.vehicle,.wheel{background-image:url("'+$('golf').src+'")}';document.head.append(autoskin);
 function raceFrame(t){
  raceTime=t;$('clock').textContent=fmt(t,2)+' с';$('timer').value=Math.round(t*100);range('timer');
  for(let [i,r] of profiles.entries()){
