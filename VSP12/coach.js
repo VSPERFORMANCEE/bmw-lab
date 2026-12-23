@@ -65,9 +65,9 @@ function styling(c,p){
 
 // Two-layer lacquer and tinted glass. The strip reflections move in track
 // coordinates so they slide along the body rather than sticking to the camera.
-function enamel(T,color,glass=false,lighting={value:6.32}){
+function enamel(T,color,glass=false,lighting={value:6.32},windowOpacity=.86){
  return new T.ShaderMaterial({side:T.DoubleSide,transparent:glass,depthWrite:!glass,
-  uniforms:{coat:{value:new T.Color(color)},glazing:{value:glass?1:0},edge:lighting},
+  uniforms:{coat:{value:new T.Color(color)},glazing:{value:glass?1:0},opacityAtNormal:{value:windowOpacity},edge:lighting},
   vertexShader:`
    varying vec3 vN,vP,localP;
    void main(){
@@ -78,7 +78,7 @@ function enamel(T,color,glass=false,lighting={value:6.32}){
    }`,
   fragmentShader:`
    varying vec3 vN,vP,localP;
-   uniform vec3 coat;uniform float glazing,edge;
+   uniform vec3 coat;uniform float glazing,edge,opacityAtNormal;
    float strip(float x,float w){return exp(-x*x/(w*w));}
    float repeatDist(float x,float period){return abs(mod(x+.5*period,period)-.5*period);}
    void main(){
@@ -129,7 +129,7 @@ function enamel(T,color,glass=false,lighting={value:6.32}){
     vec3 result=base*(1.-.57*fres)+env*(.113+.66*fres+.057*nv)+vec3(.68,.81,1.)*(.44*broad+.074*sparkle*key);
     if(glazing>.5)result=vec3(.005,.012,.021)+env*(.098+.56*fres)+vec3(.008,.018,.036)*sky+vec3(.065,.088,.146)*strip(r.y-.38,.16);
     result=result/(1.+.21*result);
-    gl_FragColor=vec4(result,glazing>.5?.86+.14*fres:1.);
+    gl_FragColor=vec4(result,glazing>.5?mix(opacityAtNormal,1.,fres):1.);
     #include <colorspace_fragment>
    }`
  })
