@@ -120,6 +120,7 @@ function setup(){
  });
  $('seat').value=seat;$('seat').hidden=!manual;$('instructions').hidden=!manual;
  $('hint').hidden=manual;$('timing').hidden=!manual;
+ $('credits').hidden=!engine||!slots.some(s=>modelFile(s.c));
  $('legend').textContent=engine?'Нажмите на скорость, чтобы рассмотреть машину.':'';
  for(const b of $('distance').children)b.setAttribute('aria-pressed',(b.dataset.mode==='quarter')===quarter);
  for(const b of $('pilot').children)b.setAttribute('aria-pressed',(b.dataset.auto==='no')===manual);
@@ -127,7 +128,7 @@ function setup(){
  [...$('telemetry').children].forEach((el,i)=>el.onclick=()=>{if(engine)focusCar(i===follow?-1:i)});
  const signature=slots.map(s=>s.c.id).join('-')+quarter;
  if(signature!==painted){
-  if(engine)try{engine.lineup(slots,quarter)}catch(e){console.warn(e);useFlat()}
+  if(engine)try{engine.lineup(slots,quarter,draw)}catch(e){console.warn(e);useFlat()}
   else useFlat();
   painted=signature
  }

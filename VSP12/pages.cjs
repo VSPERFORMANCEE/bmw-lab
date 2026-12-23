@@ -13,12 +13,14 @@ for (const args of [
 ]) execFileSync(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
 
 fs.mkdirSync(path.join(dest, '3D'), {recursive: true});
-for (const page of ['VSP12/index.html','VSP12/Audi.html','VSP12/Battle.html', ...require('./cars.json').map(c=>'VSP12/'+c.slug+'.html'), 'VSP12/Motors.html', 'EA888/EA888.html']) {
+for (const page of ['VSP12/index.html','VSP12/Audi.html','VSP12/Battle.html',...require('./cars.json').map(c=>'VSP12/'+c.slug+'.html'), 'VSP12/Motors.html', 'EA888/EA888.html']) {
   const src = path.join(out, page);
   assert(!/@@[A-Z]+@@/.test(fs.readFileSync(src, 'utf8')), page);
   fs.copyFileSync(src, path.join(dest, path.basename(page)));
 }
-fs.copyFileSync(path.join(out,'VSP12/ea888.js'),path.join(dest,'ea888.js'));
+for(const file of ['ea888.js','rs7-4g.bin','m5-f10.bin']){
+  fs.copyFileSync(path.join(out,'VSP12',file),path.join(dest,file));
+}
 fs.cpSync(path.join(out,'VSP12/cars'),path.join(dest,'cars'),{recursive:true});
 for(const car of require('./cars.json')){
  const doc=fs.readFileSync(path.join(dest,car.slug+'.html'),'utf8');

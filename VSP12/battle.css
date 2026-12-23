@@ -144,3 +144,6 @@ dialog .row button{font-size:22px}
  #screen:not(.detail) #telemetry:has(:nth-child(4)) .read span{font-size:10px}
  #screen.detail #telemetry .read[aria-pressed=true]{gap:7px}
 }
+
+#credits summary{cursor:pointer;width:fit-content;padding:6px 0}
+#credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}

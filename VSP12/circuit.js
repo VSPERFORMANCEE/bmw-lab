@@ -1,4 +1,4 @@
-// Original parametric bodywork, in metres. Car photos stay in the selector.
+// Car origins are at ground level midway between the bumpers.
 function circuit(canvas){
  const T=THREE,V=(...a)=>new T.Vector3(...a),pi=Math.PI;
  const r=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -187,8 +187,22 @@ function circuit(canvas){
    const overhead=mesh(rail,new T.PlaneGeometry(2*edge,1.16),adMat,MILE4,6,0);overhead.rotation.y=-pi/2;
   }
  }
- function lineup(slots,quarter){
-  cars.forEach(a=>clear(a.car));cars=slots.map((s,i)=>coachwork(ctx,s.c,s.color));buildRoad(slots.length,quarter)
+ function lineup(slots,quarter,refresh){
+  cars.forEach(a=>clear(a.car));cars=slots.map((s,i)=>coachwork(ctx,s.c,s.color));buildRoad(slots.length,quarter);
+  const grid=cars;
+  slots.forEach(({c,color},i)=>{
+   const file=modelFile(c);
+   if(!file)return;
+   raceMesh(file).then(data=>{
+    if(grid!==cars||r.getContext().isContextLost())return;
+    const next=raceBody(ctx,data,color);
+    clear(grid[i].car);grid[i]=next;
+    next.imported=true;
+    canvas.dataset.models=grid.filter(a=>a.imported).length;
+    refresh()
+   }).catch(e=>console.warn('3D',file,e))
+  });
+  canvas.dataset.models=0
  }
  const mirrorPos=V(),target=V(),forward=V(0,1,0);
  function paint(samples,mode,clock,quarter,follow=-1,orbit=null,pitch=null,zoom=1){

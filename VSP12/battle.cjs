@@ -37,8 +37,14 @@ for(const [id,entry] of Object.entries(data)){
 const inline=s=>s.replace(/<\/script/gi,'<\\/script');
 const html=read('battle.html').replace('@@PICKER@@',()=>battlePicker(true))
  .replace('@@CSS@@',()=>read('finder.css')+'\n'+read('battle.css'))
- .replace('@@CODE@@',()=>inline([read('three.min.js'),';(()=>{\n"use strict";','const CARS='+JSON.stringify(cars)+';',read('finder.js'),model,read('battle-model.js'),read('bodywork.js'),read('coach.js'),read('circuit.js'),read('battle.js'),'})();'].join('\n')))
+ .replace('@@CODE@@',()=>inline([read('three.min.js'),';(()=>{\n"use strict";','const CARS='+JSON.stringify(cars)+';',read('finder.js'),model,read('battle-model.js'),read('bodywork.js'),read('coach.js'),read('race-mesh.js'),read('circuit.js'),read('battle.js'),'})();'].join('\n')))
  +'<!--'+['THREE-LICENSE.txt','GolosText-OFL.txt'].map(read).join('\n').replaceAll('--','—')+'-->';
 const dest=path.resolve(__dirname,'../output/VSP12/Battle.html');
+for(const file of ['rs7-4g.bin','m5-f10.bin']){
+ const bytes=fs.readFileSync(path.join(__dirname,file));
+ const meta=JSON.parse(bytes.toString('utf8',4,4+bytes.readUInt32LE(0)));
+ if(!html.includes(meta.source)||!html.includes(meta.author.split(' (')[0])||!meta.license.startsWith('CC-BY-4.0'))throw Error('Missing credits '+file);
+ fs.writeFileSync(path.join(path.dirname(dest),file),bytes)
+}
 fs.writeFileSync(dest,html);
 console.log('VSP Battle',cars.length,html.length);
