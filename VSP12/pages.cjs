@@ -18,7 +18,7 @@ for (const page of ['VSP12/index.html','VSP12/Audi.html','VSP12/Battle.html',...
   assert(!/@@[A-Z]+@@/.test(fs.readFileSync(src, 'utf8')), page);
   fs.copyFileSync(src, path.join(dest, path.basename(page)));
 }
-for(const file of ['ea888.js','rs7-4g.bin','m5-f10.bin']){
+for(const file of ['ea888.js',...Object.keys(require('./race-catalog.json'))]){
   fs.copyFileSync(path.join(out,'VSP12',file),path.join(dest,file));
 }
 fs.cpSync(path.join(out,'VSP12/cars'),path.join(dest,'cars'),{recursive:true});

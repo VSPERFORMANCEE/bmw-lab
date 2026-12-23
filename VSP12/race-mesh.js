@@ -1,7 +1,17 @@
 // CC BY 4.0 exterior meshes. Original credits and changes are embedded in
 // each binary and shown in Battle's footer. Coordinates in metres, +X forward.
-const raceFiles={'Audi RS7 4G':'rs7-4g.bin','BMW M5 F10':'m5-f10.bin'};
-const modelFile=c=>raceFiles[[c.brand,c.name,c.gen].join(' ')];
+const modelFile=c=>raceFiles[c.id];
+function raceCredits(slots){
+ const box=document.getElementById('meshAuthors');
+ box.replaceChildren();
+ for(const file of new Set(slots.map(s=>modelFile(s.c)).filter(Boolean))){
+  const [title,author,url]=raceAuthors[file],link=document.createElement('a');
+  link.href=url;link.target='_blank';link.rel='noopener';
+  link.textContent=title+' · '+author.split(' (')[0];
+  box.append(link,document.createElement('br'))
+ }
+ document.getElementById('credits').hidden=!box.childElementCount
+}
 const meshRequests=new Map();
 function raceMesh(file){
  if(!meshRequests.has(file)){
@@ -44,7 +54,21 @@ function raceBody(ctx,data,color){
   if(key.endsWith('*'))for(const axle of wheels)mesh(axle,g,mats[key.slice(0,-1)]);
   else mesh(body,g,mats[key])
  }
-  const trim=group(body),{pipe,batch}=ctx;
+ if(data.generic){
+  // Separate axles share geometry. Brake calipers stay fixed in the wheel arches.
+  for(const s of [-1,1]){
+   const z=s*width*.376;
+   for(const x of axles){
+    mesh(body,new T.CylinderGeometry(R*.56,R*.56,.028,28),mats.disc,x,R,z).rotation.x=Math.PI/2;
+    box(body,red,x-R*.34,R+.018,z+s*.018,R*.18,R*.39,.024)
+   }
+   halo(body,L-.215,h*.46,s*width*.3,.67,.29,0xbadfff,.39);
+   halo(body,-L+.17,h*.56,s*width*.31,.81,.31,0xff0529,.46)
+  }
+  raceShadows(ctx,car,length,width-.14,axles,w-.09);
+  return {car,body,wheels,R,L,h,w}
+ }
+ const trim=group(body),{pipe,batch}=ctx;
  const plate=tex(512,104,(g,W,H)=>{
   g.fillStyle='#111627';g.fillRect(0,0,W,H);
   g.fillStyle='#ec072a';g.fillRect(10,9,142,86);

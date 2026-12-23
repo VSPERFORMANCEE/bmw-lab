@@ -60,7 +60,7 @@ $('world').addEventListener('wheel',e=>{
 },{passive:false});
 const cameras=['Авто','Сбоку','Сзади','Сверху','Спереди'];
 function useFlat(){
- engine=null;follow=-1;$('screen').classList.remove('detail');$('unzoom').hidden=true;$('world').hidden=true;$('flat').hidden=false;$('cam').hidden=true;
+ engine=null;raceCredits([]);follow=-1;$('screen').classList.remove('detail');$('unzoom').hidden=true;$('world').hidden=true;$('flat').hidden=false;$('cam').hidden=true;
  $('flat').innerHTML=slots.map(({c,color})=>'<div style="border-color:'+color+'"><img alt="" src="cars/'+c.photo+'.webp"></div>').join('')
 }
 try{engine=circuit($('world'))}catch(e){console.warn('2D mode',e)}
@@ -120,7 +120,7 @@ function setup(){
  });
  $('seat').value=seat;$('seat').hidden=!manual;$('instructions').hidden=!manual;
  $('hint').hidden=manual;$('timing').hidden=!manual;
- $('credits').hidden=!engine||!slots.some(s=>modelFile(s.c));
+ raceCredits(engine?slots:[]);
  $('legend').textContent=engine?'Нажмите на скорость, чтобы рассмотреть машину.':'';
  for(const b of $('distance').children)b.setAttribute('aria-pressed',(b.dataset.mode==='quarter')===quarter);
  for(const b of $('pilot').children)b.setAttribute('aria-pressed',(b.dataset.auto==='no')===manual);
