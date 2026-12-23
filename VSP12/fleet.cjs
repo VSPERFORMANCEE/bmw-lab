@@ -95,11 +95,11 @@ function buildCar(template,c){
 }
 function gallery(page,audi=false){
  if(audi)page=page.replace('VSP · Атлас двигателей','VSP · Симуляторы Audi').replace('Атлас двигателей','Audi').replace('href="Motors.html">Открыть 3D','href="index.html">Все марки').replace(/<h2>12 компоновок[^]*?<\/footer>/,'<footer><a href="https://vsperformance.ru/audi/">Каталог Audi на сайте VSP ↗</a></footer>');
- const content='<div class="garageHero"><em>Симулятор чип-тюнинга</em><h1>'+(audi?'Audi <strong>Lab</strong>':'Выберите автомобиль')+'</h1><p class="note">Выберите автомобиль и мощность в стоке. Сравните заводские настройки и доступные программы в 3D и в разгоне до 100 км/ч.</p></div>'+picker(false,audi)+'<p class="note">Годы указаны по каталогу VSP. На переходных версиях сверьте код двигателя.</p>';
+ const content='<div class="garageHero"><em>Симулятор чип-тюнинга</em><h1>'+(audi?'Audi <strong>Lab</strong>':'Выберите автомобиль')+'</h1><p class="note">Выберите автомобиль и мощность в стоке. Сравните заводские настройки и доступные программы в 3D и в разгоне до 100 км/ч.</p><a style="display:inline-flex;margin:0 0 22px;background:#d80017;color:white;font-weight:650;font-size:16px;border-radius:10px;padding:13px 20px;text-decoration:none" href="Battle.html">Сравнить машины в заезде ↗</a></div>'+picker(false,audi)+'<p class="note">Годы указаны по каталогу VSP. На переходных версиях сверьте код двигателя.</p>';
  const css=read('finder.css')+'.garageHero{margin-top:24px}.garageHero h1{font-size:clamp(35px,4vw,54px);margin:2px 0;letter-spacing:-.05em}.finder{margin-bottom:20px}';
  const init=read('finder.js')+'\nmountFinder(document.querySelector(".finder"),'+JSON.stringify((audi?cars.filter(c=>c.brand==='Audi'):cars).map(({id,slug,brand,name,gen,years,engine,rig,diesel,photo,turbo,listed,estimated,values,cycle,hybrid,only1,stages})=>({id,slug,brand,name,gen,years,engine,rig,diesel,photo,turbo,listed,estimated,values:values.map(([p])=>[p]),cycle,hybrid,only1,stages})))+');';
  return page.replace(/<a class="hero"[^]*?<\/a>/,()=>content)
  .replace('Полный симулятор тюнинга доступен для Golf GTI VII.','')
  .replace('</style>',()=>css+'</style>').replace('</body>',()=>'<script>'+init+'</script></body>')
 }
-module.exports={cars,prepare,buildCar,gallery};
+module.exports={battlePicker:picker,cars,prepare,buildCar,gallery};

@@ -9,11 +9,11 @@ const assets = path.join(__dirname, '3D');
 for (const args of [
   ['build.cjs', '--audit'], ['build.cjs'], ['library.cjs', 'test'],
   ['verify.cjs'], ['scaffold.cjs'], ['library.cjs', 'web'],
-  ['gtibuild.cjs'], ['gallery.cjs']
+  ['gtibuild.cjs'], ['gallery.cjs'], ['battle.cjs']
 ]) execFileSync(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
 
 fs.mkdirSync(path.join(dest, '3D'), {recursive: true});
-for (const page of ['VSP12/index.html','VSP12/Audi.html', ...require('./cars.json').map(c=>'VSP12/'+c.slug+'.html'), 'VSP12/Motors.html', 'EA888/EA888.html']) {
+for (const page of ['VSP12/index.html','VSP12/Audi.html','VSP12/Battle.html', ...require('./cars.json').map(c=>'VSP12/'+c.slug+'.html'), 'VSP12/Motors.html', 'EA888/EA888.html']) {
   const src = path.join(out, page);
   assert(!/@@[A-Z]+@@/.test(fs.readFileSync(src, 'utf8')), page);
   fs.copyFileSync(src, path.join(dest, path.basename(page)));
