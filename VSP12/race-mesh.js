@@ -147,7 +147,7 @@ function raceMesh(file){
  // Keep a few recent starting grids when browsing on a phone.
  if(meshRequests.size>=12)meshRequests.delete(meshRequests.keys().next().value);
  {
-  const request=fetch(file+'?body=2').then(res=>{
+  const request=fetch(file+'?body=3').then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{

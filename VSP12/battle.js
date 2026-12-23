@@ -282,13 +282,13 @@ function draw(){
   p.run=s.run;p.elapsed=waiting&&i===seat?0:t;p.driver=u;
   return p
  });
- raceAudio.update(frames,time,locked()&&!paused,finish,follow,manual?seat:-1,cam,slow,phase==='done');
  const lead=Math.max(...frames.map(f=>f.x));
  if(engine)engine.paint(frames,cam,t,quarter,follow,orbit,pitch,zoom,Math.min(1,t/Math.min(...finish)),locked()&&!paused?(slow?1/156:1/78):0);
  else{
   const min=Math.min(...frames.map(f=>f.x));
   frames.forEach((f,i)=>$('flat').children[i].firstChild.style.left=80*(f.x-min)/Math.max(14,lead-min)+'%')
  }
+ raceAudio.update(frames,time,locked()&&!paused,finish,follow,manual?seat:-1,cam,slow,phase==='done');
  $('watch').textContent=fmt(t,2)+' с';
  $('limit').textContent=quarter?'¼ мили':'100 км/ч';
  $('seek').value=Math.round(t/duration*1000);

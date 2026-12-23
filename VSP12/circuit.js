@@ -355,6 +355,13 @@ function circuit(canvas){
    d=Math.max(d,p.dot(back)+Math.max(Math.abs(p.dot(right))/(aspect*.9),Math.abs(p.dot(up))/.62)/Math.tan(camera.fov*pi/360))
   }
   camera.aspect=aspect;camera.far=1800;camera.updateProjectionMatrix();camera.position.copy(target).addScaledVector(back,close?Math.max(1.22,Math.max(1.64,2.35/aspect)/zoom):hero?Math.max(3.21,d*.931/zoom):Math.max(d*.958,6.1));camera.lookAt(target);
+  // Project audio into the same view as the car, including a hand-rotated camera.
+  for(let i=0;i<samples.length;i++){
+   const p=cars[i].car.position,dx=p.x-camera.position.x,dz=p.z-camera.position.z;
+   const distance=Math.max(1,Math.hypot(dx,camera.position.y-.62,dz));
+   const stereo=(dx*right.x+dz*right.z)/distance;
+   samples[i].ear={pan:.78*Math.tanh(3.2*stereo),rear:dx/distance}
+  }
   sky.position.set(target.x,66,0);
   mirrorCam.copy(camera);mirrorCam.position.y*=-1;mirrorCam.up.set(0,1,0);
   mirrorPos.copy(target);mirrorPos.y*=-1;mirrorCam.lookAt(mirrorPos);
