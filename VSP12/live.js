@@ -80,19 +80,13 @@ function scenario(test){
   return
  }
  heatSnapshot={...(saved||{custom:{...custom},config:{...config},tune,rpm,lens,angle,rot,playing,slow}),test};
- slow=max(test==='shock'?120:60,heatSnapshot.slow);$('slow').value=slow;
+ slow=max(test==='shock'?240:60,heatSnapshot.slow);$('slow').value=slow;
  const base=heatSnapshot.config;
  custom=test==='hot'?{...base,air:35,pull:5,cool:0}:{...base,advance:7,fuel:95};
  tune=personal;refresh();
- document.querySelector('[data-lens="temp"]').click();
+ document.querySelector('[data-lens="'+(test==='shock'?'shock':'temp')+'"]').click();
  setRPM(Math.max(heatSnapshot.rpm,Math.round(Model.redline*.78)));
- if(test==='shock'){
-  inspectBurn=true;layout();stage.classList.add('burnView');
-  $('hint').textContent='↺ Общий вид';
-  if(CAR.variant)goal.center.copy(motor.focus);else goal.center.set(-132,188,0);
-  goal.center.x+=55;goal.zoom=phoneView.matches?2.75:3.1;goal.yaw=-6;
-  goal.pitch=motor.spec?.flat?78:motor.spec?.dual?38:4
- }
+
  angle=test==='shock'?62:86;toggle(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 }
 $('hotRun').onclick=()=>scenario('hot');

@@ -156,36 +156,29 @@ for(const {p} of units){
  // gasF samples local positions in a unit cylinder, regardless of bore.
  fire.scale.setScalar(2*(radius-.7));fire.renderOrder=3;g.add(fire);fires.push(fire);jets.push(dots(g,0xffdb79,85,false));
  for(let d of [1,-1]){
-  const path=new T.CatmullRomCurve3([[0,189,4],[0,208,d*16],[0,210,d*67],[0,184,d*108],[0,d>0?180:148,d*111],[span*.5-p.x,d>0?180:148,d*111]].map(a=>V(...a)));
-  paths.push({list:path.getSpacedPoints(90),obj:dots(g,d>0?0x33dfff:0xff713b,28,true),i:p.id-1,d})
+  const coords=[[0,189,4],[0,208,d*16],[0,210,d*67],[0,184,d*108],[0,d>0?180:148,d*111],[span*.5-p.x,d>0?180:148,d*111]];
+  if(d>0)coords.reverse();
+  paths.push({draw:airRoute(g,coords,d>0?'air':'gas'),i:p.id-1,d})
  }
 }
 // Follow each charge duct and the return to the exhaust wheel.
 const feeds=[];
-function route(coords,color,n){
- const curve=new T.CatmullRomCurve3(coords.map(a=>V(...a)));
- const obj=dots(sceneRoot,color,n,true);
- feeds.push({obj,list:curve.getSpacedPoints(144)})
+function route(coords,channel){
+ feeds.push(airRoute(sceneRoot,coords,channel,true))
 }
 for(let [i,B] of banks.entries()){
  const at=(x,y,z)=>V(x,y,z).applyAxisAngle(V(1,0,0),centres[i]*rad).toArray();
- const Y=cy+(two?(i?64:-64):0);
- route([[cx-16,Y,cz+95],[cx,Y,cz+30],[cx-15,Y+39,cz],[cx-35,cy+70,cz],[end,cy+65,cz],at(end-6,181,103),at(end*.4,180,118),at(-end*.9,180,118)],0x008fe8,42);
- if(!na&&!['super'].includes(car.kind))route([at(0,148,-111),at(end-10,148,-111),[end+27,Y,cz-158],[cx,Y,cz-139],[cx,Y,cz-53]],0xf35415,22)
+ const Y=cy+(two?(i?64:-64):belt&&car.kind==="compound"?-58:0);
+ route([[cx-16,Y,cz+95],[cx,Y,cz+30],[cx-15,Y+39,cz],[cx-35,cy+70,cz],[end,cy+65,cz],at(end-6,181,103),at(end*.4,180,118),at(-end*.9,180,118)],'air');
+ if(two&&!dual)route([[cx-16,cy+64,cz+95],[cx,cy+64,cz+30],[cx-15,cy+94,cz],[cx-35,cy+70,cz]],'air');
+ if(two&&!dual)route([at(end-10,148,-111),[end+27,cy+64,cz-158],[cx,cy+64,cz-139],[cx,cy+64,cz-53]],'gas');
+ if(!na&&!['super'].includes(car.kind))route([at(0,148,-111),at(end-10,148,-111),[end+27,Y,cz-158],[cx,Y,cz-139],[cx,Y,cz-53]],'gas')
 }
 function renderStep(angle,rotation,speed,fx){
  if(gear.visible)for(const step of gear.userData.drives)step(angle);
  const states=tick(angle),flow=lens==='flow'&&!comparing&&mode==='cut'&&!isolated;
- for(const {obj,list} of feeds){
-  obj.visible=flow&&turbo.visible;
-  if(!obj.visible)continue;
-  const pos=obj.geometry.attributes.position;
-  for(let j=0;j<pos.count;j++){
-   const t=(angle/180+(j-j%4*.53)/pos.count)%1;
-   const v=list[Math.floor(t*144)];pos.setXYZ(j,v.x,v.y,v.z)
-  }
-  obj.material.size=2+fx.boost*1.35;pos.needsUpdate=true
- }
+ thermalFrame(fx);traceCycle(states[0].t);
+ for(const draw of feeds)draw(flow&&turbo.visible,1,angle,fx);
  for(let [rotor,d,kind] of spins){
   if(kind===2)rotor.rotation.x=.72+.72*fx.boost;
   else if(kind===1)rotor.rotation.z=d*angle*rad*2+(d<0?.785:0);
@@ -198,7 +191,7 @@ function renderStep(angle,rotation,speed,fx){
   u.heatLoad.value=fx.heat;u.shockLoad.value=fx.knock;u.spray.value=fx.jet;
   u.phase.value=st.t;u.intensity.value=fx.glow*(.86+.25*fx.work);u.ignition.value=fx.ignition;u.rpm.value=speed/7000;
   let jet=jets[i],time=car.diesel?(st.t+40+fx.ignition)%720:st.t-406;
-  jet.visible=fire.visible&&time>0&&time<(car.diesel?42+fx.jet*9:99+fx.jet*26);
+  jet.visible=(!flow||flowFilter==="all"||flowFilter==="fuel")&&fire.visible&&time>0&&time<(car.diesel?42+fx.jet*9:99+fx.jet*26);
   if(!jet.visible)continue;
   const pos=jet.geometry.attributes.position;
   for(let k=0;k<pos.count;k++){
@@ -208,15 +201,9 @@ function renderStep(angle,rotation,speed,fx){
   }
   pos.needsUpdate=true;jet.material.opacity=min(1,.66*fx.jet);jet.material.depthTest=!flow;jet.material.size=flow?2.7:1.35+.55*fx.jet
  }
- for(const {obj,list,i,d} of paths){
-  const st=states[i];obj.visible=flow&&fires[i].visible&&abs(st.t-(d>0?451:266))<104;
-  if(!obj.visible)continue;
-  const pos=obj.geometry.attributes.position;
-  for(let j=0;j<pos.count;j++){
-   const u=((j-j%4*.55)/pos.count+angle/180)%1;
-   let v=list[Math.floor(90*(d>0?1-u:u))];pos.setXYZ(j,v.x,v.y,v.z)
-  }
-  pos.needsUpdate=true;obj.material.size=2+fx.boost*1.35
+ for(const {draw,i,d} of paths){
+  const shift=abs(states[i].t-(d>0?451:266));
+  draw(flow&&fires[i].visible,shift<110?cos(shift*PI/220)**2:0,angle,fx)
  }
  iron.emissive.setRGB(fx.heat**2*.18,.006*fx.heat,0);
  const thermalView=lens==='temp'&&!comparing;

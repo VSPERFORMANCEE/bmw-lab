@@ -204,3 +204,58 @@ dialog .x{float:right;line-height:1;font-size:25px;border:1px solid #d8e0dd;widt
  #sprint .raceTools button{padding-inline:6px;font-size:11px}
  .lane .split{font-size:11px}
 }
+
+/* Live engine views */
+#tools #processModes{flex:1}
+#tools #processModes button{flex:1;white-space:nowrap;min-height:39px;padding:0 6px}
+#tools [data-lens=flow][aria-pressed=true]{background:#006892;color:white}
+#tools [data-lens=temp][aria-pressed=true]{background:linear-gradient(115deg,#492177,#b62241 82%);color:white}
+#tools [data-lens=shock][aria-pressed=true]{background:#c60013;color:white}
+#lab[data-optic=temp] #stage,#lab[data-optic=flow] #stage{background:radial-gradient(ellipse at 48% 46%,#24334a,#0c1323 78%);border-radius:0 0 12px 12px;margin-bottom:8px}
+#lab[data-optic=flow] #stage{background:radial-gradient(ellipse at 48% 46%,#314b50,#101e21 78%)}
+#lab:is([data-optic=temp],[data-optic=flow]) #stage #hint{background:#10182be6;color:#e3efff;border-radius:6px}
+#lab[data-optic=flow] #stage canvas{filter:contrast(1.11) saturate(1.28)}
+#lensInfo.flow{grid-template-columns:repeat(5,1fr);gap:4px}
+#lensInfo.flow button{height:34px;border:1px solid #d5dfdc;background:white;font-size:12px;padding:0 4px;gap:4px}
+#lensInfo.flow button[aria-pressed=true]{background:#152825;color:white}
+#lensInfo.flow button:not(.all):before{content:"";width:8px;height:8px;border-radius:50%;background:#03baff}
+#lensInfo.flow .gas:before{background:#ff632d!important}
+#lensInfo.flow .fuel:before{background:#ffd433!important}
+#lensInfo.flow .oil:before{background:#dc8407!important}
+.explainFlow,.irScale{grid-column:1/-1;font-size:12px;font-weight:450;line-height:1.35;color:#3a514c}
+#lensInfo.temp i{height:7px;position:relative;background:linear-gradient(90deg,#121739,#293dda 24%,#a620bf 45%,#fb2022 62%,#ff9220 80%,#fff5b0);margin:7px auto 4px}
+#lensInfo.temp i:after{content:"";position:absolute;top:-3px;left:var(--pct);width:3px;height:13px;border-radius:2px;box-shadow:0 0 0 1px #192825;background:white;transform:translateX(-1px)}
+.irScale{display:flex;justify-content:space-between;font-size:11px}
+.irScale b{font-weight:500}
+#lensInfo.shock{grid-template-columns:1fr 1.15fr;text-align:left;align-items:center}
+.pulseBox{background:#112421;border-radius:8px;padding:6px 9px;color:#d4ede6;font-size:10px;font-weight:450}
+.pulseBox svg{width:100%;height:43px;display:block}
+.shockCopy{font-weight:430;line-height:1.36;font-size:12px}
+.shockCopy b{display:block;color:#07695e;font-weight:650}
+#lab:has(#engineStatus.shocking) .shockCopy b{color:#bd0010}
+#tuneMonitor{position:relative}
+#miniOptic{position:absolute;left:4px;top:4px;z-index:1;font-size:11px;padding:0 7px;height:29px;background:#102725ee;color:#fff}
+#tuneMonitor:has([data-lens-name=temp]) #detailView,#tuneMonitor:has([data-lens-name=flow]) #detailView{background:#102030}
+@media(max-width:620px),(min-width:951px) and (max-width:1090px){
+ #tools #compareBtn{padding:0;width:38px;flex-shrink:0}
+ #tools #compareBtn span{display:none}
+ #tools #compareBtn svg{display:block}
+ #lab #processModes button{font-size:clamp(10px,2.95vw,12px);padding:0 3px}
+ #lensInfo.flow button{font-size:11px;padding:0 2px}
+ #lensInfo.shock{gap:8px;grid-template-columns:.94fr 1.06fr}
+ .pulseBox{padding:6px}
+ .pulseBox span{font-size:9px}
+ .shockCopy,.explainFlow{font-size:11px}
+}
+@media(max-width:360px){
+ #tools #compareBtn{width:32px}
+ #lab #processModes button{font-size:10px;letter-spacing:-.03em}
+ #lensInfo.flow button{font-size:10px}
+ .irScale{font-size:10px}
+}
+@media(min-width:951px){
+ #lab:has(#lensInfo.shock:not([hidden])){min-height:860px}
+}
+
+#lab:is([data-optic=temp],[data-optic=flow]) #stage #hint{text-shadow:none}
+#lab #tools [aria-pressed],#lab #conditions button{transition:none}

@@ -139,9 +139,17 @@ function makeMonitor(){
  $('tune').after(panel);stick.classList.add('withMonitor');
  const canvas=panel.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true});
  const mini=$('detailView'),play=$('miniPlay'),pull=$('miniPull');
+ const cycleView=document.createElement('button');
+ cycleView.id='miniOptic';panel.append(cycleView);
+ const choices=[...document.querySelectorAll('[data-lens]')];
+ cycleView.onclick=()=>{
+  const i=choices.findIndex(b=>b.dataset.lens===lens);
+  choices[(i+1)%choices.length].click();
+  zoomed=lens==='shock';viewLabel();dirty=true
+ };
  const speed=$('tuneRpm');
  speed.oninput=()=>{stopMeasure();setRPM(+speed.value)};
- let zoomed=false,independent=false,lastPlaying,visible=false;
+ let zoomed=lens==='shock',independent=false,lastPlaying,visible=false;
  function viewLabel(){
   mini.setAttribute('aria-pressed',zoomed);
   mini.setAttribute('aria-label',zoomed?'Показать весь мотор':'Увеличить цилиндры');
@@ -164,6 +172,12 @@ function makeMonitor(){
  function update(p){
   if(!phoneView.matches)return;
   syncButtons();
+  const i=choices.findIndex(b=>b.dataset.lens===lens);
+  if(cycleView.dataset.lensName!==lens){
+   if(lens==='shock'||cycleView.dataset.lensName==='shock'){zoomed=lens==='shock';viewLabel()}
+   cycleView.dataset.lensName=lens;cycleView.textContent=choices[i].textContent+' ↻';
+   cycleView.setAttribute('aria-label','Переключить вид на «'+choices[(i+1)%choices.length].textContent+'»')
+  }
   $('miniRpm').textContent=fmt(rpm);
   speed.value=rpm;range('tuneRpm');
   $('miniTemp').textContent=fmt(p.heat)+' °C';
