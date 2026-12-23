@@ -51,14 +51,23 @@ function circuit(canvas){
   const o=new T.Sprite(new T.SpriteMaterial({map:glow,color,transparent:true,opacity:alpha,blending:T.AdditiveBlending,depthWrite:false}));
   o.scale.set(w,h,1);o.position.set(x,y,z);g.add(o)
  }
- const ad=tex(1024,128,(c,w,h)=>{
-  c.fillStyle='#13233a';c.fillRect(0,0,w,h);
-  c.fillStyle='#e5112d';c.fillRect(0,0,234,h);
-  c.fillStyle='white';c.font='italic 1000 91px Arial';c.fillText('VSP',23,97);
-  c.font='italic 800 76px Arial';c.fillText('PERFORMANCE',265,92);
-  for(let j=0;j<3;j++){c.beginPath();c.moveTo(939+j*28,0);c.lineTo(896+j*28,128);c.lineWidth=15;c.stroke()}
- });
+ // The same wordmark is printed on the boards and stencilled on both shoulders.
+ function wordmark(c,w,h,board){
+  if(board){c.fillStyle='#0a162a';c.fillRect(0,0,w,h)}
+  c.save();
+  c.transform(1,0,-.27,1,37,0);
+  c.fillStyle='#ed0928';c.fillRect(0,0,172,h);
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+  c.font='900 100px Arial';c.fillText('VS',86,69,150);
+  c.font='900 88px Arial';c.fillText('PERFORMANCE',544,69,682);
+  for(let j=0;j<3;j++){
+   c.fillStyle=['#ed0928','#fb4256','#ff98aa'][j];c.fillRect(909+j*30,0,17,h)
+  }
+  c.restore()
+ }
+ const ad=tex(1024,128,(c,w,h)=>wordmark(c,w,h,true));
  const adMat=new T.MeshBasicMaterial({map:ad});
+ const stencil=new T.MeshBasicMaterial({map:tex(1024,128,(c,w,h)=>wordmark(c,w,h,false)),transparent:true,opacity:.85,depthWrite:false});
  const iron=phong(0x222c42),metal=phong(0xa6b8cf,62,.32),carbon=phong(0x0c111c,33,.12),rubber=phong(0x090c13,8),windowMat=phong(0x101f31,86,.49);
  const white=solid(0xe3fcff),red=solid(0xff172d),blue=solid(0x41c7ff);
  function pipe(g,m,coords,radius){
@@ -134,6 +143,7 @@ function circuit(canvas){
   for(const mat of mats){if(mat.userData.ownMap)mat.map.dispose();mat.dispose()}
   node.removeFromParent()
  }
+ let wall;
  let cars=[],lanes=0,road=group(scene),cameraMode=0;
  const buildings=tex(384,512,(c,w,h)=>{
   c.fillStyle='#192747';c.fillRect(0,0,w,h);
@@ -159,30 +169,33 @@ function circuit(canvas){
    else for(let x=-100;x<100;x+=4)box(road,lanePaint,x,.005,z,2.1,.008,.09)
   }
   for(const s of [-1,1]){
-   const z=s*edge;
-   if(s>0){box(road,red,0,.026,z,200,.035,.086);continue}
-   box(road,concrete,0,.37,z,200,.74,.5);
-   box(road,carbon,0,.789,z,200,.096,.61);
-   box(road,s<0?blue:red,0,.584,z-s*.26,200,.045,.026);
-   for(let x=-100;x<100;x+=4){
-    box(road,metal,x,.34,z-s*.257,.04,.64,.018);
-    box(road,white,x,.877,z,.15,.1,.18);
-    if(!(x%8)){
-     const board=mesh(road,new T.PlaneGeometry(6.7,.84),adMat,x+2,1.26,z);
-     board.rotation.y=s>0?pi:0
-    }
-    if(x%20===0){
-     box(road,iron,x,3.8,z+s*.4,.147,7.6,.147);
-     box(road,white,x,7.57,z-s*1.17,.23,.118,3.24);
-     box(road,s<0?blue:red,x,3,z-s*.016,.05,4,.08)
-    }
+   for(let x=-96;x<100;x+=8){
+    const paint=mesh(road,new T.PlaneGeometry(4.72,.69),stencil,x-2.5,.018,s*(edge-.62));
+    paint.rotation.x=-pi/2
    }
   }
+  wall=group(road);
+  box(wall,red,0,.026,edge,200,.035,.086);
+  const z=-edge;
+  box(wall,concrete,0,.37,z,200,.74,.5);
+  box(wall,carbon,0,.789,z,200,.096,.61);
+  box(wall,blue,0,.584,z+.26,200,.045,.026);
+  for(let x=-100;x<100;x+=4){
+   box(wall,metal,x,.34,z+.257,.04,.64,.018);
+   box(wall,white,x,.877,z,.15,.1,.18);
+   if(!(x%8))mesh(wall,new T.PlaneGeometry(6.7,.84),adMat,x+2,1.26,z);
+   if(x%20===0){
+    box(wall,iron,x,3.8,z-.4,.147,7.6,.147);
+    box(wall,white,x,7.57,z+1.17,.23,.118,3.24);
+    box(wall,blue,x,3,z+.016,.05,4,.08)
+   }
+  }
+  batch(wall);
   batch(road);for(const node of [...rail.children])clear(node);
-  box(rail,white,0,.012,0,.14,.012,2*edge);
+  box(rail,white,0,.012,0,.14,.012,n*3.44);
   for(let i=0;i<n;i++)box(rail,white,-4.95,.013,(i-(n-1)/2)*3.44,.075,.008,2.1);
   if(quarter){
-   const f=mesh(rail,new T.PlaneGeometry(2*edge,1.5),chequer,MILE4,.017,0);f.rotation.order='YXZ';f.rotation.y=pi/2;f.rotation.x=-pi/2;
+   const f=mesh(rail,new T.PlaneGeometry(n*3.44,1.5),chequer,MILE4,.017,0);f.rotation.order='YXZ';f.rotation.y=pi/2;f.rotation.x=-pi/2;
    box(rail,white,MILE4,3,-edge,.28,6,.28);
    const overhead=mesh(rail,new T.PlaneGeometry(2*edge,1.16),adMat,MILE4,6,0);overhead.rotation.y=-pi/2;
   }
@@ -232,7 +245,9 @@ function circuit(canvas){
   const mid=(front+last)*.5-2.25;
   target.set(mid,.83,0);
   if(hero)target.copy(hero.car.position).setY(hero.h*.52);
-  for(const barrier of road.children)barrier.visible=!hero||Math.cos(yaw)>0||barrier.material===lanePaint||barrier.material===red;
+  // Keep the fence behind the cars even when the viewer orbits across the track.
+  wall.rotation.y=Math.cos(yaw)>=0?0:pi;
+  for(const o of road.children)if(o.material===stencil)o.rotation.y=wall.rotation.y;
   const back=V(Math.sin(yaw)*Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt));
   const right=V().crossVectors(forward,back).normalize(),up=V().crossVectors(back,right);
   let d=0;

@@ -29,6 +29,7 @@ h2{font-size:23px;letter-spacing:-.04em}
 #screen{position:relative;height:clamp(350px,34vw,550px);background:#10182e;overflow:hidden;isolation:isolate;color:white}
 #world,#flat{position:absolute;inset:0;width:100%;height:100%;display:block}
 #flat{background:linear-gradient(#1a2c41,#0f1824);padding:56px 10px 68px;display:grid}
+#flat::before{content:"VS PERFORMANCE";position:absolute;top:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font:italic 900 12px Arial;letter-spacing:1px;color:#fff;padding:1px 9px;background:linear-gradient(105deg,#e5112d 20%,#091326 21%)}
 #flat>div{border-bottom:1px dashed #8290a2;position:relative}
 #flat img{width:20%;height:96%;position:absolute;object-fit:contain;filter:drop-shadow(0 4px 5px #0007);transform:scaleX(-1)}
 .hud{position:absolute;inset:0 0 auto;justify-content:space-between;padding:15px 18px 34px;background:linear-gradient(#060d20d9,transparent);pointer-events:none}
