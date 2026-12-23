@@ -259,3 +259,7 @@ dialog .x{float:right;line-height:1;font-size:25px;border:1px solid #d8e0dd;widt
 
 #lab:is([data-optic=temp],[data-optic=flow]) #stage #hint{text-shadow:none}
 #lab #tools [aria-pressed],#lab #conditions button{transition:none}
+
+#options .octane button,#settings #fuel button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:auto;min-height:74px;padding:5px 2px;font-size:14px;font-weight:650;line-height:1.2;flex:1}
+#options .octane small,#settings #fuel small{font-size:12px;font-weight:480;line-height:1.4;white-space:pre;color:inherit;font-variant-numeric:tabular-nums}
+.fuelLegend{font-size:11px;line-height:1.4;font-weight:430;color:#495f59;margin-top:5px;text-align:center;width:100%}

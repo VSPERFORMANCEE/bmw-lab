@@ -7,10 +7,10 @@ function fxFor(car,s,p){
   spin:(car.turbo==='IS38'?.22:0)+air*1.93+work*.6,
   glow:limit(.8+(p.torque/car.values[0][1]-1)*1.32+air*.32,.4,2.1),
   jet:limit(.9+s.mix*.073+air*.42-p.loss*.65+work*.18,.35,2.1),
-  ignition:s.advance*2.35-p.knock*2.2,heat,knock:p.knock>.15?limit(.28+p.knock/5):0,
+  ignition:(s.advance+p.sparkTrim)*2.35-p.knock*2.2,heat,knock:p.knock>.15?limit(.28+p.knock/5):0,
   stress:limit(p.torque/car.values[1][1]-.92),work,boost,
   turbine:limit(.1+work*.42+boost*.18+heat*.53),
-  exhaust:limit(.1+work*.46+boost*.13+heat*.53+max(0,-s.advance)*.035),
+  exhaust:limit(.1+work*.46+boost*.13+heat*.53+max(0,-s.advance)*.035-p.sparkTrim*.022),
   piston:limit(.08+work*.37+boost*.12+heat*.46+p.knock*.018)
  }
 }

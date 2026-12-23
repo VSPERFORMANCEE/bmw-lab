@@ -46,12 +46,31 @@ for(let [k,label,choices,values,body,part] of opts){
  for(let [i,title] of choices.entries()){
   let b=document.createElement('button');b.textContent=title;b.id='set-'+k+i;b.onclick=()=>change(k,values[i]);holder.append(b)
  }row.append(holder)
+ if(k==="fuel"&&!CAR.diesel){holder.classList.add("octane");row.insertAdjacentHTML("beforeend",'<div class="fuelLegend">Расчёт для тех же настроек · мощность и 0–100 км/ч</div>')}
 }
 $('answers').innerHTML=faqs.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
+function compareFuel(holder,settings,selected){
+ const fuels=[95,98,100];
+ for(const [i,button] of [...holder.querySelectorAll('button')].entries()){
+  const fuel=fuels[i],cfg={...settings,fuel};
+  const curve=fuel===settings.fuel?selected:Model.curve(cfg);
+  const time=Acceleration.estimate(curve,cfg).seconds;
+  const hp=Math.round(curve.hp.power).toLocaleString('ru-RU');
+  const t=time.toFixed(2).replace('.',',');
+  let stats=button.querySelector('small');
+  if(!stats){
+   stats=document.createElement('small');button.append(stats);
+   button.setAttribute('aria-label','АИ-'+fuel)
+  }
+  stats.textContent=hp+' л. с.\n'+t+' с';
+  button.setAttribute('aria-description',hp+' л. с., разгон до 100 км/ч за '+t+' с')
+ }
+}
 let deferredUpdate=0;
 function flushControls(){
  if(!deferredUpdate)return;
  clearTimeout(deferredUpdate);deferredUpdate=0;
+ if(!CAR.diesel)compareFuel($('set-fuel0').parentElement,config,currentCurve);
  zones();drawChart();live()
 }
 function restoreSpeed(){
@@ -142,6 +161,7 @@ function refresh(persist=false,drag=false){
  for(let [k,,labels,values] of opts)for(let [i,v] of values.entries()){
   let b=$('set-'+k+i),on=v===config[k];b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)
  }
+ if(!drag&&!CAR.diesel)compareFuel($('set-fuel0').parentElement,config,currentCurve);
  let c=currentCurve,issue=c.risks[0],lev=c.level;
  $('state').className='level'+lev;$('stateTxt').textContent=lev?gaugeNames[lev]+' · '+issue[0].toLowerCase():gaugeNames[0];
  $('riskIntro').textContent=lev?issue[2]:'При выбранных условиях модель не обнаружила выраженных ограничений. Реальное состояние мотора проверяют по диагностическим данным.';

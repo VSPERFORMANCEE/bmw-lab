@@ -65,6 +65,14 @@ function compute(s,r){
  const temp=pos(heat-50);
  const thin=pos(enrichment-m-1.6),flow=pos(b-(kit?maxBoost+2:32));
  const knock=pos(a+(b-46)*.040+(98-f)*.83+temp*.12+thin*.51-3.5);
+ // Illustrative ignition adaptation relative to the programme's reference fuel.
+ // Keep it separate from knock intervention. Blend through manual boost settings.
+ const load=smooth((r-1000)/1400);
+ const map100=smooth((b-39)/7);
+ const sensitivity=.005+.011*b1+.005*clamp((b-32)/7)+.009*map100+.01*clamp((b-46)/11);
+ const octane=clamp((f-98)/2)-map100;
+ const trim=diesel?0:octane*sensitivity*load*(1+.18*clamp(temp/22))*(octane>0?1-clamp(knock):1);
+ const sparkTrim=trim*60;
  // Warn when the selected torque cap allows more than the reference
  // curve for this boost. This isn't a mechanical gearbox rating.
  const left=segment(b),right=left+1;
@@ -90,7 +98,9 @@ function compute(s,r){
  ].sort((a,b)=>b[1]-a[1]);
  const loss=clamp((knock*.024+thin*.024+temp*.003+flow*(.002+.005*hi)+extra*.003+pos(need-a)*.011+pos(m-enrichment)*.009)*effort,0,.49);
  const airDensity=1-clamp((air-20)*.0015+soak*.001,0,.1);
- const torque=target*(1-loss)*airDensity/Math.max(1,utilization);
+ // Respect the selected torque cap and the available fuel supply.
+ const delivered=Math.min(cap*(1-lowCut),target*(1+trim));
+ const torque=delivered*(1-loss)*airDensity/Math.max(1,utilization);
  if(diesel)for(const risk of risks){
   const copy={'Детонация':['Жёсткое сгорание','Ранний впрыск и задержка воспламенения могут вызвать резкий рост давления. В модели снижаем нагрузку.'],'Нехватка топлива':['Несогласованная подача','Не хватает подачи топлива для выбранной нагрузки.'],'Избыток топлива':['Риск дымности','При избытке топлива относительно массы воздуха растёт образование сажи.'],'Поздняя искра':['Поздний впрыск','Позднее сгорание повышает температуру выпуска.']}[risk[0]];
   if(copy){risk[0]=copy[0];risk[2]=copy[1]}
@@ -99,7 +109,7 @@ function compute(s,r){
   if(risk[0]==='Пропускная способность')risk[2]='Возможности впуска и выпуска ограничивают наполнение цилиндров.';
   if(risk[0]==='Нагрузка на трансмиссию')risk[2]='При данном наполнении повышенный лимит момента увеличивает нагрузку на трансмиссию.'
  }
- return {r,torque,lowCut,target,utilization,wheelPower:torque*r/K*(1-drive/100),power:torque*r/K,heat,risks,loss,knock:knock*effort,limited:request>cap+.1,flow:torque*r/(K*catalog.at(-1).hp)}
+ return {r,torque,lowCut,target,sparkTrim,utilization,wheelPower:torque*r/K*(1-drive/100),power:torque*r/K,heat,risks,loss,knock:knock*effort,limited:request>cap+.1,flow:torque*r/(K*catalog.at(-1).hp)}
 }
 function curve(s){
  const points=Array.from({length:1+(redline-1000)/20},(_,i)=>compute(s,1000+i*20));
