@@ -124,3 +124,12 @@ dialog .row button{font-size:22px}
 }
 @media(max-width:355px){header img{width:90px} .toggle button{padding:0 6px;font-size:11px}#hint{font-size:10px}#cam span{display:none}.data b{font-size:12px}.pick img{width:26%}}
 @media(max-height:500px) and (orientation:landscape){#screen{height:52svh;min-height:158px}#modeBar{margin-top:2px}#progress{margin-top:2px}#controls{margin-top:4px}#controls button{height:38px}#timing{margin-top:4px}#telemetry{padding-bottom:6px}.hud{padding-top:6px}}
+.qmark{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;border-top:1px solid var(--edge);margin-top:8px;padding-top:8px;font-size:12px;color:var(--gray);font-variant-numeric:tabular-nums}
+.qmark b{font-size:14px;color:var(--ink)}.qmark a{color:var(--sea);font-weight:620}.qmark small{display:block;width:100%;font-size:11px}
+#telemetry button.read{appearance:none;align-items:stretch;text-align:left;background:transparent;color:#fff;padding:1px 2px 1px 8px;gap:1px;border-width:0 0 0 3px;border-radius:0;border-color:var(--color)}
+#telemetry button.read:hover,#telemetry button.read[aria-pressed=true]{background:#ffffff19}
+#telemetry .read span:after{content:" ⌕";opacity:.8}
+#unzoom{position:absolute;right:13px;top:58px;background:#0b1528cc;border:1px solid #ffffff50;color:white;font-size:12px;min-height:32px}
+#world{touch-action:pan-y;cursor:grab}#world:active{cursor:grabbing}
+@media(max-width:600px){#telemetry button.read{padding-left:4px}#unzoom{top:50px;right:11px}.qmark{font-size:11px}.qmark b{font-size:13px}}
+

@@ -16,10 +16,28 @@ const first=getCar(params.get('car'))||getCar(718);
 let slots=list.length>=2?list:[choice(first,+params.get('stage'),+params.get('fuel')),choice(getCar(first.id===353?718:353))];
 let quarter=params.get('race')!=='100',seat=Number(params.get('seat')),manual=params.has('seat')&&Number.isInteger(seat)&&seat>=0&&seat<slots.length;
 if(!manual)seat=0;
-let engine=null,cam=0,painted=0;
-const cameras=['Авто','Сбоку','Сзади','Сверху'];
+let engine=null,cam=0,painted=0,follow=-1,orbit=null;
+function focusCar(i){
+ follow=i;orbit=null;$('unzoom').hidden=i<0;
+ for(const [j,item] of [...$('telemetry').children].entries())item.setAttribute('aria-pressed',j===i);
+ if(i>=0&&phase==='idle')toast('Проведите по машине, чтобы повернуть камеру');
+ draw()
+}
+$('unzoom').onclick=()=>focusCar(-1);
+let drag=null;
+$('world').onpointerdown=e=>{
+ if(follow<0)return;
+ drag=[e.clientX,orbit??[-.88,.03,-1.27,-.04,.84][cam]];
+ $('world').setPointerCapture(e.pointerId)
+};
+$('world').onpointermove=e=>{
+ if(!drag||follow<0)return;
+ orbit=drag[1]+(e.clientX-drag[0])*5.6/$('world').clientWidth;draw()
+};
+$('world').onlostpointercapture=()=>drag=null;
+const cameras=['Авто','Сбоку','Сзади','Сверху','Спереди'];
 function useFlat(){
- engine=null;$('world').hidden=true;$('flat').hidden=false;$('cam').hidden=true;
+ engine=null;follow=-1;$('unzoom').hidden=true;$('world').hidden=true;$('flat').hidden=false;$('cam').hidden=true;
  $('flat').innerHTML=slots.map(({c,color})=>'<div style="border-color:'+color+'"><img alt="" src="cars/'+c.photo+'.webp"></div>').join('')
 }
 try{engine=circuit($('world'))}catch(e){console.warn('2D mode',e)}
@@ -55,7 +73,15 @@ $('garage').addEventListener('click',e=>{
 });
 $('close').onclick=()=>$('garage').close();
 $('add').onclick=()=>openPicker(slots.length);
+function timingMarkup(run){
+ if(!quarter)return '';
+ const b=run.benchmark,stock=b?.exact&&b.referenceFuel===run.fuel;
+ const note=b?'<a target="_blank" rel="noopener noreferrer" href="'+b.url+'">DMT · '+fmt(b.seconds,2)+' с ↗</a>':'Расчёт VSP';
+ const extra=b&&!stock?'<small>'+(!b.exact?'У DMT '+b.hp+' л. с. и '+b.nm+' Н·м. ':'')+(b.referenceFuel!==run.fuel?'Учтена смена топлива.':'')+'</small>':'';
+ return '<div class="qmark"><span>¼ мили <b>'+(stock?'':'≈ ')+fmt(run.end.at,2)+' с</b></span><span>'+note+'</span>'+extra+'</div>'
+}
 function setup(){
+ follow=-1;orbit=null;$('unzoom').hidden=true;
  $('slots').replaceChildren();$('seat').replaceChildren();
  $('add').hidden=slots.length>=4;
  slots.forEach((s,i)=>{
@@ -65,7 +91,7 @@ function setup(){
   el.innerHTML='<button class="pick" aria-label="Выбрать автомобиль '+(i+1)+'" aria-haspopup="dialog"><b class="badge">'+(i+1)+'</b><img src="cars/'+c.photo+'.webp" alt=""><span><strong>'+textName(c)+'</strong><small>'+describe(c)+'</small><em>Сменить авто ↗</em></span></button>'+
    (slots.length>2?'<button class="del" aria-label="Убрать автомобиль '+(i+1)+'">×</button>':'')+
    '<div class="choice"><select aria-label="Программа '+(i+1)+'">'+stageNames(c).map((v,n)=>option(v,n,index===n)).join('')+'</select><select aria-label="Топливо '+(i+1)+'">'+[95,98,100].map(f=>option(fuelTitle(c,f),f,f===fuel)).join('')+'</select></div>'+
-   '<div class="data"><b>'+fmt(s.run.hp)+' л. с.</b><span>'+fmt(s.run.nm)+' Н·м</span><span>0–100 ≈ '+fmt(s.run.start100,2)+' с</span><a href="'+c.slug+'.html">Мотор ↗</a></div>';
+   '<div class="data"><b>'+fmt(s.run.hp)+' л. с.</b><span>'+fmt(s.run.nm)+' Н·м</span><span>0–100 ≈ '+fmt(s.run.start100,2)+' с</span><a href="'+c.slug+'.html">Мотор ↗</a></div>'+timingMarkup(s.run);
   $('slots').append(el);
   $('seat').add(new Option((i+1)+' · '+textName(c),i));
   el.querySelector('.pick').onclick=()=>openPicker(i);
@@ -78,10 +104,11 @@ function setup(){
  });
  $('seat').value=seat;$('seat').hidden=!manual;$('instructions').hidden=!manual;
  $('hint').hidden=manual;$('timing').hidden=!manual;
- $('legend').textContent='От 2 до 4 машин. Можно сравнить одну модель на разных программах.'+(slots.some(s=>s.c.diesel)?' У дизелей выбирается воспламеняемость ДТ.':'');
+ $('legend').textContent='От 2 до 4 машин. Можно сравнить одну модель на разных программах.'+(engine?' Нажмите на скорость машины, чтобы приблизить её.':'')+(slots.some(s=>s.c.diesel)?' У дизелей выбирается воспламеняемость ДТ.':'');
  for(const b of $('distance').children)b.setAttribute('aria-pressed',(b.dataset.mode==='quarter')===quarter);
  for(const b of $('pilot').children)b.setAttribute('aria-pressed',(b.dataset.auto==='no')===manual);
- $('telemetry').innerHTML=slots.map((s,i)=>'<div class="read" style="--color:'+colors[i]+'"><span>'+(i+1)+' · '+textName(s.c)+'</span><b></b><small></small></div>').join('');
+ $('telemetry').innerHTML=slots.map((s,i)=>'<button title="Приблизить или вернуться к заезду" aria-label="Приблизить '+textName(s.c)+' № '+(i+1)+'" class="read" style="--color:'+colors[i]+'"><span>'+(i+1)+' · '+textName(s.c)+'</span><b></b><small></small></button>').join('');
+ [...$('telemetry').children].forEach((el,i)=>el.onclick=()=>{if(engine)focusCar(i===follow?-1:i)});
  const signature=slots.map(s=>s.c.id).join('-')+quarter;
  if(signature!==painted){
   if(engine)try{engine.lineup(slots,quarter)}catch(e){console.warn(e);useFlat()}
@@ -93,7 +120,7 @@ function setup(){
 for(const b of $('distance').children)b.onclick=()=>{quarter=b.dataset.mode==='quarter';setup()};
 for(const b of $('pilot').children)b.onclick=()=>{manual=b.dataset.auto==='no';setup()};
 $('seat').onchange=()=>{seat=+$('seat').value;setup()};
-$('cam').onclick=()=>{cam=(cam+1)%cameras.length;$('cam').querySelector('span').textContent=cameras[cam];draw()};
+$('cam').onclick=()=>{orbit=null;cam=(cam+1)%cameras.length;$('cam').querySelector('span').textContent=cameras[cam];draw()};
 $('share').onclick=async()=>{
  const url=gridLink().href;
  if(location.protocol==='file:'){toast('Ссылка доступна в онлайн-версии');return}
@@ -201,18 +228,18 @@ function draw(){
   const p=drivePoint(s.run,waiting&&i===seat?0:t,u);
   if(t>finish[i]&&quarter){
    const end=drivePoint(s.run,finish[i],u);
-   p.x=402+end.v*(t-finish[i])/3.6;p.v=end.v
+   p.x=MILE4+end.v*(t-finish[i])/3.6;p.v=end.v
   }
   return p
  });
  const lead=Math.max(...frames.map(f=>f.x));
- if(engine)engine.paint(frames,cam,t,quarter);
+ if(engine)engine.paint(frames,cam,t,quarter,follow,orbit);
  else{
   const min=Math.min(...frames.map(f=>f.x));
   frames.forEach((f,i)=>$('flat').children[i].firstChild.style.left=80*(f.x-min)/Math.max(14,lead-min)+'%')
  }
  $('watch').textContent=fmt(t,2)+' с';
- $('limit').textContent=quarter?'402 м':'100 км/ч';
+ $('limit').textContent=quarter?'¼ мили':'100 км/ч';
  $('seek').value=Math.round(t/duration*1000);
  const count=phase==='start'?Math.min(3,1+Math.floor((green+time)/.51)):0;
  [...$('lights').children].forEach((el,i)=>el.className=count>i?'on':phase!=='false'&&phase!=='idle'&&time>=0&&(t<.95||waiting)?'green':'');
@@ -243,8 +270,7 @@ function results(){
   return '<div><span class="badge" style="--color:'+s.color+'">'+(i+1)+'</span><span>'+textName(s.c)+(s.c.gen?' '+s.c.gen:'')+(manual&&i===seat?' · Вы':'')+'<small>'+program(s.c,s.index)+' · '+fuelTitle(s.c,s.fuel)+' · '+(quarter?fmt(v.v)+' км/ч':fmt(v.x,1)+' м')+'</small></span><b>'+fmt(at,2)+' с<small>'+(tie?(order.filter(x=>x.at.toFixed(2)===top.at.toFixed(2)).length>1?'Ничья':'Победа'):'+'+fmt(at-top.at,2)+' с')+'</small></b></div>'
  }).join('');
  
- $('feedback').textContent=driver?'Реакция '+fmt(driver.reaction,2)+' с. Точных переключений '+driver.shifts.filter(x=>x.good).length+' из '+driver.shifts.length+'. Чистое время '+fmt(finish[seat]-driver.reaction,2)+' с.':quarter?'Отрыв на финише от второго места — '+fmt(Math.max(0,402-drivePoint(slots[order[1].i].run,top.at,null).x),1)+' м.':'Результат по времени достижения 100 км/ч. После замера скорость остаётся постоянной.';
+ $('feedback').textContent=driver?'Реакция '+fmt(driver.reaction,2)+' с. Точных переключений '+driver.shifts.filter(x=>x.good).length+' из '+driver.shifts.length+'. Чистое время '+fmt(finish[seat]-driver.reaction,2)+' с.':quarter?'Отрыв на финише от второго места — '+fmt(Math.max(0,MILE4-drivePoint(slots[order[1].i].run,top.at,null).x),1)+' м.':'Результат по времени достижения 100 км/ч. После замера скорость остаётся постоянной.';
 }
 let resizeId;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(draw)});
 setup();document.fonts.ready.then(draw);
-

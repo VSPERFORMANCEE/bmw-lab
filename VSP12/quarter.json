@@ -1,0 +1,942 @@
+{
+  "112": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-a4-2011-2015-b8-mk2-2-0-tfsi-225hp/",
+    "stages": {
+      "Сток": {
+        "hp": 225,
+        "nm": 350,
+        "seconds": 14.4
+      },
+      "Stage 1": {
+        "hp": 320,
+        "nm": 450,
+        "seconds": 13.6
+      },
+      "Stage 2": {
+        "hp": 330,
+        "nm": 480,
+        "seconds": 12.5
+      },
+      "Stage 3": {
+        "hp": 420,
+        "nm": 560,
+        "seconds": 11.8
+      }
+    }
+  },
+  "132": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-a4-2015-2019-b9-mk1-2-0-tfsi-249hp/",
+    "stages": {
+      "Сток": {
+        "hp": 249,
+        "nm": 370,
+        "seconds": 13.9
+      },
+      "Stage 1": {
+        "hp": 320,
+        "nm": 480,
+        "seconds": 13
+      },
+      "Stage 2": {
+        "hp": 335,
+        "nm": 510,
+        "seconds": 12.4
+      },
+      "Stage 3": {
+        "hp": 420,
+        "nm": 560,
+        "seconds": 11.8
+      }
+    }
+  },
+  "171": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-a5-2016-2019-2-0-tfsi-249hp/",
+    "stages": {
+      "Сток": {
+        "hp": 249,
+        "nm": 370,
+        "seconds": 13.9
+      },
+      "Stage 1": {
+        "hp": 320,
+        "nm": 480,
+        "seconds": 13
+      },
+      "Stage 2": {
+        "hp": 335,
+        "nm": 510,
+        "seconds": 12.4
+      },
+      "Stage 3": {
+        "hp": 420,
+        "nm": 560,
+        "seconds": 11.8
+      }
+    }
+  },
+  "195": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-a6-2014-2018-c7-mk2-2-0-tfsi-249hp/",
+    "stages": {
+      "Сток": {
+        "hp": 249,
+        "nm": 370,
+        "seconds": 14.4
+      },
+      "Stage 1": {
+        "hp": 320,
+        "nm": 480,
+        "seconds": 13.3
+      },
+      "Stage 2": {
+        "hp": 335,
+        "nm": 510,
+        "seconds": 12.8
+      },
+      "Stage 3": {
+        "hp": 420,
+        "nm": 560,
+        "seconds": 12
+      }
+    }
+  },
+  "238": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-2014-2018-a7-4g-mk2-2-0-tfsi-249hp/",
+    "stages": {
+      "Сток": {
+        "hp": 249,
+        "nm": 370,
+        "seconds": 14.4
+      },
+      "Stage 1": {
+        "hp": 320,
+        "nm": 480,
+        "seconds": 13.3
+      },
+      "Stage 2": {
+        "hp": 335,
+        "nm": 510,
+        "seconds": 12.8
+      },
+      "Stage 3": {
+        "hp": 420,
+        "nm": 560,
+        "seconds": 12
+      }
+    }
+  },
+  "252": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-2010-2014-a8-d4-4-0-tfsi-420hp/",
+    "stages": {
+      "Сток": {
+        "hp": 420,
+        "nm": 600,
+        "seconds": 12.4
+      },
+      "Stage 1": {
+        "hp": 530,
+        "nm": 770,
+        "seconds": 12
+      },
+      "Stage 2": {
+        "hp": 570,
+        "nm": 820,
+        "seconds": 11.6
+      },
+      "Stage 3": {
+        "hp": 850,
+        "nm": 1150,
+        "seconds": 10.3
+      }
+    }
+  },
+  "262": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-2014-2017-a8-d4-4-0-tfsi-435hp/",
+    "stages": {
+      "Сток": {
+        "hp": 435,
+        "nm": 600,
+        "seconds": 12.4
+      },
+      "Stage 1": {
+        "hp": 530,
+        "nm": 770,
+        "seconds": 12
+      },
+      "Stage 2": {
+        "hp": 570,
+        "nm": 820,
+        "seconds": 11.6
+      },
+      "Stage 3": {
+        "hp": 850,
+        "nm": 1150,
+        "seconds": 10.3
+      }
+    }
+  },
+  "289": {
+    "url": "https://dmt-racing.net/tuning-engine/q3-2-0-tfsi-gen3-2014-220hp/",
+    "stages": {
+      "Сток": {
+        "hp": 220,
+        "nm": 350,
+        "seconds": 15
+      },
+      "Stage 1": {
+        "hp": 270,
+        "nm": 440,
+        "seconds": 13.8
+      },
+      "Stage 2": {
+        "hp": 290,
+        "nm": 460,
+        "seconds": 13.3
+      }
+    }
+  },
+  "313": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-q5-2017-2019-fy-mk2-tfsi-2-0-249hp/",
+    "stages": {
+      "Сток": {
+        "hp": 249,
+        "nm": 370,
+        "seconds": 14.4
+      },
+      "Stage 2": {
+        "hp": 335,
+        "nm": 510,
+        "seconds": 12.8
+      }
+    }
+  },
+  "357": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs-q3-2014-8u-mk2-2-5-tfsi-340hp/",
+    "stages": {
+      "Сток": {
+        "hp": 340,
+        "nm": 450,
+        "seconds": 13.4
+      },
+      "Stage 1": {
+        "hp": 420,
+        "nm": 610,
+        "seconds": 12.3
+      },
+      "Stage 2": {
+        "hp": 440,
+        "nm": 640,
+        "seconds": 11.9
+      }
+    }
+  },
+  "358": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs-q3-2014-8u-mk2-2-5-tfsi-367hp/",
+    "stages": {
+      "Сток": {
+        "hp": 367,
+        "nm": 465,
+        "seconds": 12.9
+      },
+      "Stage 1": {
+        "hp": 420,
+        "nm": 610,
+        "seconds": 12.3
+      },
+      "Stage 2": {
+        "hp": 440,
+        "nm": 640,
+        "seconds": 11.9
+      }
+    }
+  },
+  "370": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs6-2007-2012-c6-5-0-tfsi-560hp/",
+    "stages": {
+      "Сток": {
+        "hp": 580,
+        "nm": 650,
+        "seconds": 12.5
+      },
+      "Stage 1": {
+        "hp": 680,
+        "nm": 800,
+        "seconds": 11.5
+      },
+      "Stage 2": {
+        "hp": 730,
+        "nm": 900,
+        "seconds": 11
+      },
+      "Stage 3": {
+        "hp": 1100,
+        "nm": 1400,
+        "seconds": 10.3
+      }
+    }
+  },
+  "371": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs6-2012-2014-c7-mk1-4-0-tfsi-560hp/",
+    "stages": {
+      "Сток": {
+        "hp": 560,
+        "nm": 700,
+        "seconds": 11.8
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 1000,
+        "seconds": 10.7
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 10.2
+      },
+      "Stage 3": {
+        "hp": 1100,
+        "nm": 1300,
+        "seconds": 9.7
+      }
+    }
+  },
+  "372": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs6-2014-c7-mk2-4-0-tfsi-560hp/",
+    "stages": {
+      "Сток": {
+        "hp": 560,
+        "nm": 700,
+        "seconds": 11.8
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 1000,
+        "seconds": 10.7
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 10.2
+      },
+      "Stage 3": {
+        "hp": 1100,
+        "nm": 1300,
+        "seconds": 9.7
+      }
+    }
+  },
+  "373": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs6-2014-c7-mk2-4-0-tfsi-605hp/",
+    "stages": {
+      "Сток": {
+        "hp": 605,
+        "nm": 700,
+        "seconds": 11.5
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 1000,
+        "seconds": 10.7
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 10.2
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1300,
+        "seconds": 9.7
+      }
+    }
+  },
+  "375": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs7-2013-2014-4g-mk1-4-0-tfsi-560hp/",
+    "stages": {
+      "Сток": {
+        "hp": 560,
+        "nm": 700,
+        "seconds": 11.8
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 1000,
+        "seconds": 10.7
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 9.9
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1300,
+        "seconds": 9.6
+      }
+    }
+  },
+  "376": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs7-2014-4g-mk2-4-0-tfsi-560hp/",
+    "stages": {
+      "Сток": {
+        "hp": 560,
+        "nm": 700,
+        "seconds": 11.8
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 1000,
+        "seconds": 10.7
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 9.9
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1300,
+        "seconds": 9.6
+      }
+    }
+  },
+  "377": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-rs7-2014-4g-mk2-4-0-tfsi-605hp/",
+    "stages": {
+      "Сток": {
+        "hp": 605,
+        "nm": 700,
+        "seconds": 11.5
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 1000,
+        "seconds": 10.7
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 9.9
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1300,
+        "seconds": 9.6
+      }
+    }
+  },
+  "381": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-s3-2013-2016-8v-mk1-2-0-tfsi-300hp/",
+    "stages": {
+      "Сток": {
+        "hp": 300,
+        "nm": 380,
+        "seconds": 14.3
+      },
+      "Stage 1": {
+        "hp": 350,
+        "nm": 480,
+        "seconds": 11.3
+      },
+      "Stage 2": {
+        "hp": 380,
+        "nm": 500,
+        "seconds": 10.8
+      },
+      "Stage 3": {
+        "hp": 500,
+        "nm": 600,
+        "seconds": 10.3
+      }
+    }
+  },
+  "382": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-s3-2016-8v-mk2-2-0-tfsi-310hp/",
+    "stages": {
+      "Сток": {
+        "hp": 310,
+        "nm": 400,
+        "seconds": 13.9
+      },
+      "Stage 1": {
+        "hp": 350,
+        "nm": 480,
+        "seconds": 11.3
+      },
+      "Stage 2": {
+        "hp": 380,
+        "nm": 520,
+        "seconds": 10.8
+      },
+      "Stage 3": {
+        "hp": 500,
+        "nm": 600,
+        "seconds": 10
+      }
+    }
+  },
+  "403": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-s8-2012-2014-d4-4-0-tfsi-520hp/",
+    "stages": {
+      "Сток": {
+        "hp": 520,
+        "nm": 650,
+        "seconds": 12.2
+      },
+      "Stage 1": {
+        "hp": 680,
+        "nm": 900,
+        "seconds": 11.6
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 1100,
+        "seconds": 10.7
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1300,
+        "seconds": 10
+      }
+    }
+  },
+  "404": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-s8-2013-d4-4-0-tfsi-520hp/",
+    "stages": {
+      "Сток": {
+        "hp": 520,
+        "nm": 650,
+        "seconds": 12.2
+      },
+      "Stage 1": {
+        "hp": 680,
+        "nm": 900,
+        "seconds": 11.6
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 1100,
+        "seconds": 10.7
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1300,
+        "seconds": 10
+      }
+    }
+  },
+  "405": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-s8-2013-d4-4-0-tfsi-605hp/",
+    "stages": {
+      "Сток": {
+        "hp": 605,
+        "nm": 700,
+        "seconds": 11.9
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 1000,
+        "seconds": 10.7
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 10.4
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1300,
+        "seconds": 10
+      }
+    }
+  },
+  "411": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-sq5-2013-2017-3-0-tfsi-354-hp/",
+    "stages": {
+      "Сток": {
+        "hp": 354,
+        "nm": 470,
+        "seconds": 12.5
+      },
+      "Stage 1": {
+        "hp": 410,
+        "nm": 520,
+        "seconds": 11.8
+      },
+      "Stage 2": {
+        "hp": 430,
+        "nm": 560,
+        "seconds": 11.1
+      },
+      "Stage 3": {
+        "hp": 650,
+        "nm": 850,
+        "seconds": 10.6
+      }
+    }
+  },
+  "451": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bentley-continental-2011-2015-gt-4-0-507hp/",
+    "stages": {
+      "Сток": {
+        "hp": 507,
+        "nm": 660,
+        "seconds": 12.5
+      },
+      "Stage 1": {
+        "hp": 690,
+        "nm": 900,
+        "seconds": 11.8
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 1100,
+        "seconds": 10.9
+      }
+    }
+  },
+  "452": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bentley-continental-2011-2015-gt-4-0-tfsi-528hp/",
+    "stages": {
+      "Сток": {
+        "hp": 528,
+        "nm": 680,
+        "seconds": 12.5
+      },
+      "Stage 1": {
+        "hp": 690,
+        "nm": 900,
+        "seconds": 11.8
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 1000,
+        "seconds": 10.9
+      }
+    }
+  },
+  "453": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bentley-continental-2011-2015-gt-4-0-tfsi-580hp/",
+    "stages": {
+      "Сток": {
+        "hp": 580,
+        "nm": 700,
+        "seconds": 12.5
+      },
+      "Stage 1": {
+        "hp": 690,
+        "nm": 900,
+        "seconds": 11.8
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 1000,
+        "seconds": 10.9
+      }
+    }
+  },
+  "456": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bentley-continental-2015-2017-gt-4-0-tfsi-507hp/",
+    "stages": {
+      "Сток": {
+        "hp": 507,
+        "nm": 660,
+        "seconds": 12.5
+      },
+      "Stage 1": {
+        "hp": 690,
+        "nm": 900,
+        "seconds": 11.8
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 1000,
+        "seconds": 10.9
+      }
+    }
+  },
+  "457": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bentley-continental-2015-2017-gt-4-0-tfsi-528hp/",
+    "stages": {
+      "Сток": {
+        "hp": 528,
+        "nm": 680,
+        "seconds": 12.5
+      },
+      "Stage 1": {
+        "hp": 690,
+        "nm": 900,
+        "seconds": 11.8
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 1000,
+        "seconds": 10.9
+      }
+    }
+  },
+  "720": {
+    "url": "https://dmt-racing.net/tuning-engine/chip-tjuning-bmw-m5-2010-2014-560hp/",
+    "stages": {
+      "Сток": {
+        "hp": 560,
+        "nm": 680,
+        "seconds": 12.1
+      },
+      "Stage 1": {
+        "hp": 700,
+        "nm": 860,
+        "seconds": 11.5
+      },
+      "Stage 2": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 11.2
+      }
+    }
+  },
+  "721": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m5-2011-2016-f10-competition-575hp/",
+    "stages": {
+      "Сток": {
+        "hp": 575,
+        "nm": 680,
+        "seconds": 11.9
+      },
+      "Stage 1": {
+        "hp": 700,
+        "nm": 860,
+        "seconds": 11.5
+      },
+      "Stage 2": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 11.2
+      }
+    }
+  },
+  "722": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m5-2011-2016-f10-600hp/",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 700,
+        "seconds": 11.8
+      },
+      "Stage 1": {
+        "hp": 700,
+        "nm": 860,
+        "seconds": 11.5
+      },
+      "Stage 2": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 11.2
+      }
+    }
+  },
+  "723": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m5-2018-f90-600hp/",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 750,
+        "seconds": 11.2
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 10.5
+      },
+      "Stage 2": {
+        "hp": 800,
+        "nm": 1100,
+        "seconds": 9.9
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1200,
+        "seconds": 9.53
+      }
+    }
+  },
+  "724": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m5-2018-f90-competition-625hp/",
+    "stages": {
+      "Сток": {
+        "hp": 625,
+        "nm": 750,
+        "seconds": 11
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 10.5
+      },
+      "Stage 2": {
+        "hp": 800,
+        "nm": 1100,
+        "seconds": 10.1
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1200,
+        "seconds": 9.5
+      }
+    }
+  },
+  "728": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m6-2012-f06-f12-f13-560hp/",
+    "stages": {
+      "Сток": {
+        "hp": 560,
+        "nm": 680,
+        "seconds": 12.1
+      },
+      "Stage 1": {
+        "hp": 700,
+        "nm": 860,
+        "seconds": 11.5
+      },
+      "Stage 2": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 11.2
+      }
+    }
+  },
+  "729": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m6-2012-f06-f12-f13-575hp/",
+    "stages": {
+      "Сток": {
+        "hp": 575,
+        "nm": 680,
+        "seconds": 11.9
+      },
+      "Stage 1": {
+        "hp": 700,
+        "nm": 860,
+        "seconds": 11.5
+      },
+      "Stage 2": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 11.2
+      }
+    }
+  },
+  "730": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m6-2012-f06-f12-f13-600hp/",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 700,
+        "seconds": 11.8
+      },
+      "Stage 1": {
+        "hp": 700,
+        "nm": 860,
+        "seconds": 11.5
+      },
+      "Stage 2": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 11.2
+      }
+    }
+  },
+  "731": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m8-f9x-2019-600hp/",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 750,
+        "seconds": 11.2
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 10.4
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 10.1
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1200,
+        "seconds": 9.7
+      }
+    }
+  },
+  "732": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-m8-f9x-2019-625hp-competition/",
+    "stages": {
+      "Сток": {
+        "hp": 625,
+        "nm": 750,
+        "seconds": 11
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 10.4
+      },
+      "Stage 2": {
+        "hp": 810,
+        "nm": 1100,
+        "seconds": 10.1
+      },
+      "Stage 3": {
+        "hp": 950,
+        "nm": 1200,
+        "seconds": 9.7
+      }
+    }
+  },
+  "843": {
+    "url": "https://dmt-racing.net/tuning-engine/chip-tjuning-bmw-x5m-f85-2014-575hp/",
+    "stages": {
+      "Сток": {
+        "hp": 575,
+        "nm": 750,
+        "seconds": 12
+      },
+      "Stage 1": {
+        "hp": 710,
+        "nm": 860,
+        "seconds": 11.6
+      },
+      "Stage 2": {
+        "hp": 750,
+        "nm": 1000,
+        "seconds": 11.3
+      },
+      "Stage 3": {
+        "hp": 850,
+        "nm": 1050,
+        "seconds": 11
+      }
+    }
+  },
+  "2306": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-porsche-2013-macan-2-0-tfsi-252hp/",
+    "stages": {
+      "Сток": {
+        "hp": 252,
+        "nm": 370,
+        "seconds": 14.4
+      },
+      "Stage 1": {
+        "hp": 320,
+        "nm": 480,
+        "seconds": 13.3
+      },
+      "Stage 2": {
+        "hp": 335,
+        "nm": 510,
+        "seconds": 12.8
+      }
+    }
+  }
+}

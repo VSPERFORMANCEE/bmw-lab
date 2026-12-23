@@ -6,14 +6,14 @@
 <body>
 <header><div class="wrap"><a href="index.html" aria-label="Каталог VSP"><img src="cars/VSP_on_light.svg" alt="VSP"></a><a href="index.html" class="back">← Каталог</a><button id="share"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Поделиться</button></div></header>
 <main class="wrap">
-<div class="intro"><h1>VSP <i>Battle</i></h1><div id="distance" class="toggle"><button data-mode="sprint">0–100 км/ч</button><button data-mode="quarter">402 м</button></div></div>
+<div class="intro"><h1>VSP <i>Battle</i></h1><div id="distance" class="toggle"><button data-mode="sprint">0–100 км/ч</button><button data-mode="quarter">¼ мили</button></div></div>
 <div class="layout">
 <section id="arena">
 <div id="screen">
 <canvas id="world" aria-label="Ночная трасса VSP"></canvas><div id="flat" hidden></div>
 <div class="hud"><b id="watch">0,00 с</b><div id="lights"><i></i><i></i><i></i></div><button id="cam" aria-label="Сменить ракурс"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>Авто</span></button></div>
 <div id="banner" role="status" hidden></div>
-<div id="telemetry"></div></div>
+<button id="unzoom" hidden>Все машины</button><div id="telemetry"></div></div>
 <div id="timing" hidden><div class="meter"><i></i><b></b></div><div><b id="rev"></b><span id="guide"></span></div></div>
 <div id="controls"><button id="reset" title="На старт" aria-label="На старт"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.8 6.3"/></svg></button><button id="go">Начать заезд</button><button id="pause" hidden aria-label="Пауза">Ⅱ</button><button id="slow" aria-pressed="false">×0,5</button></div>
 <div id="progress"><input type="range" min="0" max="1000" value="0" aria-label="Просмотр заезда" id="seek"><span id="limit"></span></div>
@@ -24,7 +24,7 @@
 <section id="lineup"><div class="row"><h2>На старте</h2><button id="add">＋ Машина</button></div>
 <div id="slots"></div><p id="legend">Выберите от двух до четырёх автомобилей. Для сравнения программ можно взять одну модель несколько раз.</p></section>
 </div>
-<footer>Учебная симуляция VSP. Кузова на трассе условные. Время на 402 м и результаты при смене топлива расчётные. Заезд проходит на виртуальной закрытой трассе.</footer>
+<footer>Учебная симуляция VSP. Кузова стилизованы. Четверть мили — 402,336 м. Если указан DMT, за основу взято время из его каталога. При отличиях в мощности и моменте применяется поправка. Топливо и действия водителя учитывает симулятор. Остальные результаты расчётные.</footer>
 </main>
 <dialog id="garage"><div class="row"><h2>Выберите автомобиль</h2><button id="close" aria-label="Закрыть">×</button></div>@@PICKER@@</dialog>
 <dialog id="copyBox"><div class="row"><h2>Ссылка на заезд</h2><button onclick="this.closest('dialog').close()" aria-label="Закрыть">×</button></div><input id="copyUrl" readonly aria-label="Ссылка"></dialog>
