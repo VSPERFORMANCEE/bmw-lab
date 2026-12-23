@@ -230,9 +230,9 @@ function mount(atlas){
    const c=flow;c.save();c.lineCap='round';
    const shade=hot?'255,96,12':'0,185,255';
    c.strokeStyle='rgba('+shade+','+(.06+.32*intensity)+')';
-   c.lineWidth=7+22*intensity;c.stroke(route);
+   c.lineWidth=(q.view===1?25:7)+22*intensity;c.stroke(route);
    c.setLineDash([6+35*intensity,64-35*intensity]);c.lineDashOffset=-turn*70/tau;
-   c.lineWidth=2+7*intensity;c.strokeStyle='rgba('+shade+','+(.41+intensity*.57)+')';c.stroke(route);
+   c.lineWidth=(q.view===1?10:2)+7*intensity;c.strokeStyle='rgba('+shade+','+(.41+intensity*.57)+')';c.stroke(route);
    c.lineWidth=1+intensity*2;c.strokeStyle=hot?'#ffeb99':'#bdfaff';c.stroke(route);
    c.restore()
   }
@@ -339,6 +339,49 @@ function mount(atlas){
  const mask=new Path2D();mask.addPath(bores);mask.addPath(blockMask);
  let cycle=450,turn=0;
  const pistonPin=atlas.querySelector('[data-part="piston"]'),rodPin=atlas.querySelector('[data-part="rod"]');
+ function drawLayers(c,poses,q){
+  c.save();
+  if(q.view===2){
+   const heat=clamp(.17+.37*q.work+.58*q.heat+.08*q.rev);
+   c.save();c.clip(mask);rect(c,300,370,960,465,'#0e19b266');c.restore();
+   for(const [i,h] of poses.entries()){
+    const x=centers[i],y=h.top;
+    const tint=heat>.82?'#fff5ab':heat>.48?'#ff8b17':'#d733bf';
+    glow(c,x,428,114,117,tint+'cd','#fe163c5c','#6a00d000');
+    glow(c,x,y,93,61,tint,'#da116b80','#492dff00');
+    rect(c,x-61,y,122,32,vert(c,y,32,tint,'#cb305976','#aa218800'))
+   }
+   glow(c,1474,499,162,210,heat>.8?'#fff38ee0':'#ff623ac9','#fe1b4e82','#6810bd00')
+  }else if(q.view===1){
+   for(const [i,h] of poses.entries()){
+    const air=h.phase<180;
+    if(!air&&h.phase<540)continue;
+    const x=centers[i],y=401+(h.top-400)*.7;
+    const line=air?'M1264 347 H'+(x+45)+' Q'+x+' 347 '+x+' 400 L'+(x-12)+' '+y:
+     'M'+(x+16)+' '+y+' L'+(x+12)+' 397 Q'+(x+12)+' 367 '+(x+65)+' 367 H1375 Q1470 367 1480 489';
+    c.lineCap='round';c.lineJoin='round';
+    path(c,line,null,air?'#00aaff90':'#ff550088',16+q.air*12);
+    c.save();c.setLineDash([25,38]);c.lineDashOffset=-cycle*63/45;
+    path(c,line,null,air?'#9ffaff':'#ffe6ad',8+q.air*5);c.restore()
+   }
+  }else if(q.view===3&&q.retard>.05){
+   for(const [i,h] of poses.entries()){
+    const age=h.phase-q.spark;
+    if(age<7||age>144)continue;
+    const x=centers[i],k=clamp(q.retard/3+.25);
+    c.save();c.beginPath();c.rect(x-63,400,126,h.top-397);c.clip();
+    rect(c,x-63,400,126,h.top-397,'#eb001490');
+    for(let n=0;n<4;n++){
+     const radius=((age*2.7+n*37)%148);
+     c.globalAlpha=k*(1-radius/210);
+     ellipse(c,x+49,412,radius,radius*.79,null,'#ff4017',13);
+     ellipse(c,x+49,412,radius,radius*.79,null,'#fff9a8',6)
+    }
+    c.restore()
+   }
+  }
+  c.restore()
+ }
  function render(dt,q,step=0){
   cycle=(cycle+360*q.rev*dt+step)%720;
   turn=(turn+tau*q.rotor*(dt+step/(360*q.rev)))%tau;
@@ -356,7 +399,7 @@ function mount(atlas){
   poses.forEach((h,i)=>{
    c.save();c.translate(centers[i],0);plug(c,h,q);c.restore()
   });
-  turbo(c,turn,q);pulley(cycle*rad);gasStreams(turn,q);
+  turbo(c,turn,q);pulley(cycle*rad);gasStreams(turn,q);if(q.view)drawLayers(c,poses,q);
   pistonPin.style.top=(poses[1].top+54)/9.62+'%';
   rodPin.style.top=(poses[0].wrist+poses[0].length*.52)/9.62+'%';
   rodPin.style.left=(centers[0]+poses[0].dx*.52)/16.35+'%';

@@ -53,9 +53,27 @@ function syncSix(){
 function activate(frozen=false){
  engaged=true;stationary=frozen;syncSix();schedule()
 }
+let b58View=0;
+function selectB58View(i){
+ b58View=i;pressed('b58Views',i);id('atlas').dataset.optic=i;
+ id('b58Note').hidden=i===0
+}
+selectB58View(0);
+tabs('b58Views',i=>{
+ selectB58View(i);
+ if(!engaged)activate(prefers.matches);
+ paint()
+});
 function drawSix(p,dt=0,step=0){
  if(!engaged)return;
  visual=InlineSix.charge(s,p,compute(presets[0],r));
+ visual.view=b58View;
+ if(b58View){
+  const copy=['','Голубой поток идёт на впуск, оранжевый — на выпуск.',
+   'Чем светлее поршни и турбина, тем выше тепловая нагрузка. Шкала условная.',
+   p.knock>.05?'Риск детонации. Кольца в камере показывают волны давления. ЭБУ сдвигает искру позже.':'Сгорание плавное. Сравните с ранней искрой и АИ-95 в настройках.'][b58View];
+  if(id('b58Note').textContent!==copy)write('b58Note',copy)
+ }
  six.render(stationary?0:dt*(slow?.25:1),visual,step);
 
  const late=p.knock>.05;
@@ -307,7 +325,7 @@ function zoom(){
 tabs('sixProfiles',stage);tabs('setupProfiles',stage);tabs('stages',stage);tabs('fuel',i=>{s.fuel=fuels[i];change()});
 for(const k of params)id(k).oninput=e=>{s[k]=+e.target.value;change()};
 for(const k of ['kit','cool'])id(k).onchange=e=>{s[k]=+e.target.checked;change()};
-id('reset').onclick=()=>{id('conditions').open=true;id('more').open=false;memory=null;id('compare').checked=true;stop();paused=false;r=3500;slow=false;stage(0);engaged=stationary=false;six.reset();syncSix();stop()};id('run').onclick=run;id('rpm').oninput=e=>setRpm(+e.target.value);
+id('reset').onclick=()=>{id('conditions').open=true;id('more').open=false;memory=null;id('compare').checked=true;stop();paused=false;r=3500;slow=false;stage(0);engaged=stationary=false;six.reset();selectB58View(0);syncSix();stop()};id('run').onclick=run;id('rpm').oninput=e=>setRpm(+e.target.value);
 id('compare').onchange=drawPlot;
 id('theme').onclick=()=>document.body.classList.toggle('light');
 id('expand').onclick=zoom;

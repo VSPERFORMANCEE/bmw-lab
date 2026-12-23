@@ -39,6 +39,16 @@ a.priceLink:focus-visible{outline:3px solid #192825;outline-offset:3px}
 a.priceLink svg{flex:none}
 @media(max-width:355px){a.priceLink{font-size:14px;gap:6px;padding-inline:7px}}
 #outcome .priceLink{margin-top:12px}
+#b58Views{display:flex;gap:4px;padding:4px clamp(8px,2vw,24px)}
+#b58Views button{flex:1;background:white;color:#192825;min-height:39px;border:1px solid #d5dfdc;border-radius:7px;padding:0 3px;font-weight:550;font-size:clamp(10px,2.95vw,13px)}
+#b58Views button[aria-pressed=true]{color:white;background:#192825}
+#b58Views button:nth-child(2)[aria-pressed=true]{background:#006892}
+#b58Views button:nth-child(3)[aria-pressed=true]{background:linear-gradient(115deg,#492177,#b62241 82%)}
+#b58Views button:nth-child(4)[aria-pressed=true]{background:#c60013}
+#b58Note{margin:4px 14px 8px;color:#425651;text-align:center;font-size:12px}
+#atlas[data-optic="2"]>img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(193deg) brightness(.6)}
+#atlas[data-optic="1"]>img{filter:brightness(.7)}
+#atlas:is([data-optic="1"],[data-optic="2"],[data-optic="3"]) .pin:not(:focus-visible){opacity:.14}
 </style></head>
 <body class="light">
 <header><div class="wrap"><div class="identity"><a aria-label="VSP · Тюнинг" href="https://vsperformance.ru/"><img class="VSPday" src="${asset('vsp/VSP_on_light.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"><img class="VSPnight" src="${asset('vsp/VSP_on_dark.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"></a>
@@ -52,6 +62,7 @@ a.priceLink svg{flex:none}
 <div class="visual"><div class="art"><div id="atlas"><img alt="Учебный продольный разрез рядного турбомотора B58" draggable="false" width="1635" height="962" src="${asset('b58.png','image/png')}">${pins}<div id="atlasTag" hidden></div></div></div>
 <button id="expand" aria-label="Развернуть иллюстрацию">${ic('expand')}</button>
 <div id="status"><i></i><span>Готова к старту</span></div></div>
+<div id="b58Views" role="group" aria-label="Что показать в разрезе"><button>Мотор</button><button>Потоки</button><button>Тепловизор</button><button>Детонация</button></div><div id="b58Note" hidden></div>
 <div id="engineScale" role="group" aria-label="Масштаб двигателя">
 <button id="scaleDown" aria-label="Уменьшить двигатель">−</button><button id="scaleHome" aria-label="Показать весь двигатель">1×</button><button id="scaleUp" aria-label="Увеличить двигатель">+</button>
 <span>Сведите или разведите пальцы</span></div>
