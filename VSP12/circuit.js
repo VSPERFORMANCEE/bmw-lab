@@ -191,7 +191,7 @@ function circuit(canvas){
   cars.forEach(a=>clear(a.car));cars=slots.map((s,i)=>coachwork(ctx,s.c,s.color));buildRoad(slots.length,quarter)
  }
  const mirrorPos=V(),target=V(),forward=V(0,1,0);
- function paint(samples,mode,clock,quarter,follow=-1,orbit=null){
+ function paint(samples,mode,clock,quarter,follow=-1,orbit=null,pitch=null,zoom=1){
   const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
   const ratio=Math.min(devicePixelRatio,1.8,Math.sqrt(1380000/(W*H)));
   if(Math.abs(canvas.width-W*ratio)>1||Math.abs(canvas.height-H*ratio)>1){
@@ -213,20 +213,20 @@ function circuit(canvas){
   const focus=mode===0?0:mode;
   let yaw=focus===1?.03:focus===2?-1.27:focus===3?-.04:focus===4?.84:reduced?-.71:-.88+.72*Math.min(1,clock/3.3)-.19*Math.sin(Math.min(clock,16)*.8);
   let tilt=focus===3?1.39:focus===2?.29:focus===1?.44:.234+.104*(lanes-2);
-  if(hero){yaw=orbit??[-.88,.03,-1.27,-.04,.84][focus];tilt=focus===3&&orbit===null?1.39:.198}
+  if(hero){yaw=orbit??[-.88,.03,-1.27,-.04,.84][focus];tilt=pitch??(focus===3?1.39:.17)}
   if(!hero&&gap>12&&focus!==3)tilt+=Math.min(.4,(gap-12)*.013);
   const mid=(front+last)*.5-2.25;
   target.set(mid,.83,0);
-  if(hero)target.copy(hero.car.position).setY(hero.h*.48);
+  if(hero)target.copy(hero.car.position).setY(hero.h*.52);
   for(const barrier of road.children)barrier.visible=!hero||Math.cos(yaw)>0||barrier.material===lanePaint||barrier.material===red;
   const back=V(Math.sin(yaw)*Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt));
   const right=V().crossVectors(forward,back).normalize(),up=V().crossVectors(back,right);
   let d=0;
-  for(const {car,L,h} of (hero?[hero]:cars))for(const x of [-L,L])for(const y of [0,h+.04])for(const z of [-1,1]){
+  for(const {car,L,h,w} of (hero?[hero]:cars))for(const x of [-L,L])for(const y of [0,h+.04])for(const z of [-w,w]){
    const p=V(x,y,z).add(car.position).sub(target);
    d=Math.max(d,p.dot(back)+Math.max(Math.abs(p.dot(right))/(aspect*.9),Math.abs(p.dot(up))/.62)/Math.tan(camera.fov*pi/360))
   }
-  camera.aspect=aspect;camera.far=1800;camera.updateProjectionMatrix();camera.position.copy(target).addScaledVector(back,Math.max(d,hero?4.7:6.1));camera.lookAt(target);
+  camera.aspect=aspect;camera.far=1800;camera.updateProjectionMatrix();camera.position.copy(target).addScaledVector(back,hero?Math.max(4.05,d*.917/zoom):Math.max(d*.96,6.1));camera.lookAt(target);
   sky.position.set(target.x,26,0);
   mirrorCam.copy(camera);mirrorCam.position.y*=-1;mirrorCam.up.set(0,1,0);
   mirrorPos.copy(target);mirrorPos.y*=-1;mirrorCam.lookAt(mirrorPos);

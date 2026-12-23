@@ -1,5 +1,405 @@
 // Illustrative proportions in metres, not homologation or CAD dimensions.
 // Length, width, height, axle spacing. Specific series override the class silhouette.
+const seriesSizes={
+ "Volkswagen Arteon": [4.87,1.87,1.44,2.84],
+ "Volkswagen Atlas-Teramont": [5.04,1.99,1.78,2.98],
+ "Volkswagen Beetle": [4.28,1.81,1.49,2.54],
+ "Volkswagen Golf": [4.26,1.8,1.45,2.63],
+ "Volkswagen Jetta": [4.67,1.8,1.46,2.69],
+ "Volkswagen Lamando": [4.62,1.83,1.43,2.66],
+ "Volkswagen Passat": [4.78,1.83,1.46,2.79],
+ "Volkswagen Polo GTI": [4.05,1.75,1.44,2.55],
+ "Volkswagen Scirocco": [4.26,1.81,1.4,2.58],
+ "Volkswagen Sharan": [4.86,1.9,1.72,2.92],
+ "Volkswagen T-Roc": [4.24,1.82,1.57,2.59],
+ "Volkswagen Touran": [4.52,1.83,1.66,2.79],
+ "Volkswagen Amarok": [5.25,1.95,1.84,3.1],
+ "Volkswagen Caddy": [4.49,1.8,1.84,2.68],
+ "Volkswagen Caravelle": [4.9,1.9,1.98,3],
+ "Volkswagen Eos": [4.41,1.79,1.44,2.58],
+ "Volkswagen Multivan-Transporter": [5,1.91,1.98,3.05],
+ "Volkswagen Passat CC": [4.8,1.86,1.42,2.71],
+ "Volkswagen Phaeton": [5.06,1.9,1.45,2.88],
+ "Volkswagen Polo": [3.99,1.69,1.46,2.47],
+ "Volkswagen Polo R WRC": [4,1.7,1.45,2.47],
+ "Volkswagen Scirocco R": [4.26,1.81,1.39,2.58],
+ "Volkswagen T-Cross": [4.11,1.76,1.58,2.55],
+ "Volkswagen Taigo": [4.27,1.76,1.52,2.57],
+ "Audi A1": [3.99,1.74,1.42,2.47],
+ "Audi A4": [4.75,1.84,1.43,2.82],
+ "Audi A5": [4.68,1.85,1.37,2.77],
+ "Audi A7": [4.98,1.91,1.42,2.91],
+ "Audi Q2": [4.19,1.79,1.51,2.6],
+ "Audi Q3": [4.45,1.85,1.61,2.68],
+ "Audi Q7": [5.06,1.97,1.74,2.99],
+ "Audi S1": [3.98,1.74,1.42,2.47],
+ "Audi SQ2": [4.21,1.8,1.5,2.6],
+ "Audi TT S": [4.2,1.83,1.34,2.51],
+ "Audi Q8": [4.99,2,1.71,3],
+ "Audi RS Q8": [5.01,2.01,1.69,3],
+ "Audi RS5": [4.72,1.87,1.36,2.77],
+ "Audi S4": [4.74,1.84,1.41,2.82],
+ "Audi S5": [4.7,1.85,1.38,2.77],
+ "Audi S6": [4.95,1.89,1.44,2.91],
+ "Audi S7": [4.99,1.91,1.41,2.91],
+ "Audi SQ7": [5.07,1.97,1.72,2.99],
+ "Audi SQ8": [5.01,2,1.7,3],
+ "Audi TT RS": [4.2,1.83,1.34,2.51],
+ "Škoda Karoq": [4.38,1.84,1.6,2.64],
+ "Škoda Kodiaq": [4.7,1.88,1.67,2.79],
+ "Škoda Octavia": [4.67,1.81,1.47,2.68],
+ "Škoda Superb": [4.87,1.86,1.47,2.84],
+ "Škoda Fabia": [4,1.73,1.46,2.47],
+ "Škoda Fabia RS": [4.03,1.65,1.49,2.45],
+ "Škoda Kamiq": [4.24,1.79,1.55,2.65],
+ "Škoda Kodiaq RS": [4.71,1.88,1.66,2.79],
+ "Škoda Rapid": [4.48,1.71,1.46,2.6],
+ "Škoda Roomster": [4.21,1.68,1.61,2.62],
+ "Škoda Yeti": [4.23,1.79,1.69,2.58],
+ "SEAT Leon Cupra": [4.27,1.82,1.44,2.63],
+ "SEAT Leon": [4.27,1.82,1.45,2.63],
+ "SEAT Altea": [4.29,1.77,1.57,2.58],
+ "Porsche 911 GT2": [4.55,1.88,1.3,2.45],
+ "Porsche 911 GT3": [4.55,1.86,1.28,2.45],
+ "Porsche Boxster": [4.38,1.8,1.28,2.48],
+ "Porsche Cayman": [4.38,1.8,1.29,2.48],
+ "Alfa Romeo 159": [4.66,1.83,1.42,2.7],
+ "Alfa Romeo 4C": [3.99,1.86,1.18,2.38],
+ "Alfa Romeo Giulia": [4.64,1.86,1.43,2.82],
+ "Alfa Romeo Giulietta": [4.35,1.8,1.47,2.63],
+ "Alfa Romeo MiTo": [4.06,1.72,1.45,2.51],
+ "Alfa Romeo Stelvio": [4.69,1.9,1.67,2.82],
+ "BAIC BJ40": [4.64,1.93,1.87,2.75],
+ "BAIC U5 Plus": [4.66,1.82,1.48,2.67],
+ "BELGEE X50": [4.33,1.8,1.61,2.6],
+ "BELGEE X50 plus": [4.38,1.81,1.62,2.6],
+ "BELGEE X70": [4.54,1.83,1.71,2.67],
+ "Bentley Bentayga": [5.14,2,1.74,3],
+ "Bentley Continental Flying Spur": [5.29,1.92,1.48,3.07],
+ "Bentley Flying Spur": [5.31,1.98,1.48,3.19],
+ "Bentley Mulsanne": [5.58,1.93,1.52,3.27],
+ "BMW 1er": [4.33,1.77,1.42,2.69],
+ "BMW 4er": [4.67,1.83,1.38,2.81],
+ "BMW 6er": [4.9,1.89,1.37,2.85],
+ "BMW 8er": [4.85,1.9,1.35,2.82],
+ "BMW i8": [4.69,1.94,1.29,2.8],
+ "BMW X1": [4.45,1.82,1.61,2.67],
+ "BMW X2": [4.36,1.82,1.53,2.67],
+ "BMW X3M": [4.73,1.9,1.66,2.86],
+ "BMW X4": [4.75,1.92,1.62,2.86],
+ "BMW X4M": [4.76,1.93,1.61,2.86],
+ "BMW X6": [4.92,1.99,1.7,2.94],
+ "BMW X6M": [4.95,2.02,1.68,2.97],
+ "BMW X7": [5.16,2,1.83,3.11],
+ "BMW XM": [5.11,2.01,1.76,3.11],
+ "BMW Z4": [4.31,1.86,1.3,2.47],
+ "BMW Z4M": [4.11,1.78,1.29,2.5],
+ "Cadillac CTS": [4.96,1.84,1.45,2.91],
+ "Cadillac Escalade": [5.19,2.05,1.89,2.95],
+ "Cadillac SRX": [4.83,1.91,1.67,2.81],
+ "Changan CS35 Max": [4.54,1.86,1.62,2.71],
+ "Changan CS35 Plus": [4.33,1.83,1.66,2.6],
+ "Changan CS55": [4.5,1.85,1.69,2.65],
+ "Changan CS55PLUS": [4.52,1.87,1.68,2.66],
+ "Changan CS75": [4.65,1.85,1.71,2.7],
+ "Changan CS75 Plus": [4.7,1.87,1.71,2.71],
+ "Changan CS85 Coupe": [4.72,1.85,1.66,2.71],
+ "Changan CS95 Plus": [4.95,1.93,1.79,2.81],
+ "Changan Eado Plus": [4.73,1.82,1.51,2.7],
+ "Changan Hunter Plus": [5.36,1.93,1.87,3.18],
+ "Changan Lamore / UNI-L": [4.78,1.84,1.44,2.77],
+ "Changan UNI-K": [4.87,1.95,1.7,2.89],
+ "Changan UNI-T": [4.52,1.87,1.57,2.71],
+ "Changan UNI-Z": [4.73,1.89,1.68,2.8],
+ "Changan X5 Plus": [4.54,1.86,1.61,2.71],
+ "Chery Arrizo 8": [4.78,1.84,1.47,2.79],
+ "Chery Tiggo 4 PRO": [4.32,1.83,1.66,2.61],
+ "Chery Tiggo 7 PRO": [4.5,1.84,1.71,2.67],
+ "Chery Tiggo 7 PRO MAX": [4.5,1.84,1.7,2.67],
+ "Chery Tiggo 8": [4.7,1.86,1.75,2.71],
+ "Chery Tiggo 8 PRO": [4.72,1.86,1.75,2.71],
+ "Chery Tiggo 8 PRO MAX": [4.72,1.86,1.74,2.71],
+ "Chery Tiggo 9": [4.81,1.93,1.74,2.82],
+ "Cupra Formentor": [4.45,1.84,1.51,2.68],
+ "DONGFENG Shine Max": [4.8,1.87,1.48,2.77],
+ "ESTEO MX": [4.64,1.88,1.66,2.73],
+ "EXEED LX": [4.53,1.85,1.7,2.67],
+ "EXEED RX": [4.78,1.92,1.67,2.82],
+ "EXEED TXL": [4.78,1.89,1.73,2.8],
+ "EXEED VX": [4.97,1.94,1.79,2.9],
+ "FAW B70": [4.81,1.84,1.46,2.8],
+ "FAW Bestune T55": [4.44,1.85,1.63,2.65],
+ "FAW T77": [4.53,1.85,1.61,2.7],
+ "FAW T99": [4.8,1.92,1.69,2.87],
+ "Ferrari 458": [4.53,1.94,1.21,2.65],
+ "Ferrari 488": [4.57,1.95,1.21,2.65],
+ "Ferrari 599": [4.67,1.96,1.34,2.75],
+ "Ferrari California": [4.56,1.9,1.32,2.67],
+ "Ferrari F12 Berlinetta": [4.62,1.94,1.27,2.72],
+ "Ferrari F8 Tributo / Spider": [4.61,1.98,1.21,2.65],
+ "Ferrari FF": [4.91,1.95,1.38,2.99],
+ "Ferrari GTC 4 Lusso": [4.92,1.98,1.38,2.99],
+ "Ferrari Portofino": [4.59,1.94,1.32,2.67],
+ "Ferrari Purosangue": [4.97,2.03,1.59,3.02],
+ "Ferrari Roma": [4.66,1.97,1.3,2.67],
+ "Ferrari SF90 Stradale/Spider": [4.71,1.97,1.19,2.65],
+ "Ford EcoSport": [4.11,1.77,1.65,2.52],
+ "Ford Explorer": [5.05,2,1.79,3.03],
+ "Ford Focus": [4.36,1.82,1.47,2.65],
+ "Ford Focus RS": [4.39,1.82,1.47,2.65],
+ "Ford Focus ST": [4.36,1.82,1.46,2.65],
+ "Ford Kuga": [4.53,1.84,1.69,2.69],
+ "Ford Mondeo": [4.87,1.85,1.48,2.85],
+ "GAC Empow": [4.7,1.85,1.43,2.74],
+ "GAC GN8": [5.07,1.92,1.82,3],
+ "GAC GS3": [4.41,1.85,1.6,2.65],
+ "GAC GS4": [4.55,1.85,1.69,2.68],
+ "GAC GS5": [4.69,1.88,1.72,2.71],
+ "GAC GS8": [4.98,1.95,1.78,2.92],
+ "GAC M8": [5.21,1.89,1.82,3.07],
+ "Geely Atlas": [4.51,1.83,1.69,2.67],
+ "Geely Atlas PRO": [4.54,1.83,1.71,2.67],
+ "Geely Cityray": [4.51,1.87,1.65,2.7],
+ "Geely Coolray": [4.33,1.8,1.61,2.6],
+ "Geely EX5 EM-i": [4.74,1.91,1.69,2.76],
+ "Geely Monjaro": [4.77,1.9,1.69,2.85],
+ "Geely Okavango": [4.84,1.9,1.77,2.82],
+ "Geely Preface": [4.83,1.88,1.47,2.8],
+ "Genesis G70": [4.68,1.85,1.4,2.84],
+ "Genesis G80": [5,1.93,1.47,3.01],
+ "Genesis G90": [5.22,1.92,1.49,3.16],
+ "Haval Dargo": [4.62,1.91,1.78,2.74],
+ "Haval F7": [4.62,1.85,1.69,2.73],
+ "Haval F7x": [4.62,1.85,1.66,2.73],
+ "Haval GWM Poer": [5.4,1.93,1.89,3.23],
+ "Haval H3": [4.52,1.88,1.75,2.71],
+ "Haval H5": [5.2,1.95,1.93,3.14],
+ "Haval H6": [4.65,1.89,1.72,2.74],
+ "Haval H7": [4.71,1.91,1.78,2.81],
+ "Haval H9": [4.96,1.93,1.91,2.8],
+ "Haval Jolion": [4.47,1.84,1.61,2.7],
+ "Haval M6": [4.66,1.83,1.73,2.68],
+ "HONGQI H5": [4.99,1.88,1.47,2.92],
+ "HONGQI HS5": [4.76,1.91,1.7,2.87],
+ "Hyundai Accent": [4.37,1.7,1.46,2.57],
+ "Hyundai Creta": [4.3,1.79,1.63,2.61],
+ "Hyundai Elantra": [4.65,1.82,1.43,2.72],
+ "Hyundai Equus": [5.16,1.9,1.5,3.05],
+ "Hyundai Genesis": [4.99,1.89,1.48,3.01],
+ "Hyundai Genesis Coupe": [4.63,1.87,1.39,2.82],
+ "Hyundai Getz": [3.83,1.67,1.49,2.46],
+ "Hyundai Grand Starex": [5.13,1.92,1.93,3.2],
+ "Hyundai H-1": [5.13,1.92,1.93,3.2],
+ "Hyundai i30": [4.33,1.79,1.46,2.65],
+ "Hyundai i30 N": [4.34,1.8,1.45,2.65],
+ "Hyundai i40": [4.74,1.82,1.47,2.77],
+ "Hyundai ix35": [4.41,1.82,1.66,2.64],
+ "Hyundai ix55": [4.84,1.95,1.81,2.81],
+ "Hyundai Santa Fe": [4.78,1.9,1.71,2.77],
+ "Hyundai Sonata": [4.9,1.86,1.45,2.84],
+ "Hyundai Tucson": [4.5,1.86,1.66,2.68],
+ "Hyundai Veloster": [4.23,1.79,1.4,2.65],
+ "Infiniti EX": [4.64,1.8,1.57,2.8],
+ "Infiniti FX": [4.87,1.93,1.68,2.88],
+ "Infiniti G": [4.75,1.77,1.45,2.85],
+ "Infiniti M": [4.95,1.85,1.5,2.9],
+ "Infiniti Q30": [4.43,1.81,1.49,2.7],
+ "Infiniti Q50": [4.79,1.82,1.44,2.85],
+ "Infiniti Q60": [4.69,1.85,1.39,2.85],
+ "Infiniti Q70": [4.98,1.85,1.5,2.9],
+ "Infiniti QX30": [4.43,1.82,1.53,2.7],
+ "Infiniti QX70": [4.87,1.93,1.68,2.88],
+ "JAC T6": [5.32,1.83,1.81,3.09],
+ "JAC T9": [5.33,1.97,1.92,3.11],
+ "JAECOO J6": [4.41,1.91,1.71,2.72],
+ "JAECOO J7": [4.5,1.87,1.68,2.67],
+ "JAECOO J8": [4.82,1.93,1.71,2.82],
+ "Jaguar F-Pace": [4.73,1.94,1.65,2.87],
+ "Jaguar F-Type": [4.47,1.92,1.31,2.62],
+ "Jaguar XE": [4.68,1.85,1.42,2.84],
+ "Jaguar XF": [4.96,1.88,1.46,2.96],
+ "Jaguar XJ": [5.13,1.9,1.46,3.03],
+ "Jaguar XK": [4.79,1.89,1.32,2.75],
+ "Jeep Cherokee": [4.62,1.86,1.68,2.7],
+ "Jeep Commander": [4.79,1.9,1.83,2.78],
+ "Jeep Compass": [4.41,1.82,1.65,2.64],
+ "Jeep Grand Cherokee": [4.83,1.94,1.79,2.92],
+ "Jeep Wrangler": [4.76,1.88,1.86,2.95],
+ "JETOUR Dashing": [4.59,1.9,1.68,2.72],
+ "JETOUR T1": [4.71,1.97,1.84,2.8],
+ "JETOUR T2": [4.78,2,1.88,2.8],
+ "JETOUR X70 Plus": [4.75,1.9,1.72,2.75],
+ "JETOUR X90 Plus": [4.86,1.92,1.78,2.85],
+ "KAIYI E5": [4.67,1.83,1.48,2.7],
+ "KAIYI X3 Pro": [4.4,1.83,1.65,2.63],
+ "KAIYI X7 Kunlun": [4.71,1.97,1.71,2.8],
+ "Kia Ceed": [4.31,1.78,1.47,2.65],
+ "Kia Ceed GT": [4.32,1.8,1.45,2.65],
+ "Kia Mohave": [4.93,1.92,1.79,2.9],
+ "Kia Optima GT": [4.86,1.86,1.47,2.81],
+ "Kia Sorento": [4.81,1.9,1.7,2.82],
+ "Kia Soul GT": [4.14,1.8,1.6,2.57],
+ "Kia Sportage": [4.49,1.86,1.65,2.67],
+ "Kia Stinger": [4.83,1.87,1.4,2.91],
+ "Lamborghini Gallardo": [4.34,1.9,1.17,2.56],
+ "Land Rover Defender": [5.02,2,1.97,3.02],
+ "Land Rover Discovery": [4.97,2,1.85,2.92],
+ "Land Rover Discovery Sport": [4.6,1.9,1.72,2.74],
+ "Land Rover Freelander": [4.5,1.91,1.74,2.66],
+ "Land Rover Range Rover": [5.01,1.98,1.84,2.92],
+ "Land Rover Range Rover Evoque": [4.37,1.9,1.64,2.66],
+ "Land Rover Range Rover Sport": [4.88,1.98,1.8,2.92],
+ "Land Rover Range Rover Velar": [4.8,1.93,1.66,2.87],
+ "Lexus GS": [4.88,1.84,1.46,2.85],
+ "Lexus IS": [4.68,1.81,1.43,2.8],
+ "Lexus LX": [5.08,1.98,1.89,2.85],
+ "Lexus NX": [4.65,1.87,1.65,2.69],
+ "Lexus RC": [4.7,1.84,1.4,2.73],
+ "Lexus RX": [4.89,1.9,1.69,2.79],
+ "LIVAN S6PRO": [4.73,1.82,1.47,2.7],
+ "LIVAN X6PRO": [4.52,1.83,1.72,2.66],
+ "Maserati Ghibli": [4.97,1.95,1.46,3],
+ "Maserati GranTurismo": [4.88,1.92,1.35,2.94],
+ "Maserati Levante": [5.01,1.97,1.69,3],
+ "Maserati Quattroporte": [5.26,1.95,1.48,3.17],
+ "Mazda 3": [4.46,1.8,1.44,2.73],
+ "Mazda 3-6 MPS": [4.51,1.77,1.46,2.64],
+ "Mazda 6": [4.87,1.84,1.45,2.83],
+ "Mazda CX-30": [4.4,1.8,1.54,2.66],
+ "Mazda CX-5": [4.55,1.84,1.68,2.7],
+ "Mazda CX-7": [4.68,1.87,1.65,2.75],
+ "Mazda CX-9": [5.08,1.97,1.75,2.93],
+ "McLaren 540C": [4.53,1.93,1.2,2.67],
+ "McLaren 570GT": [4.53,1.93,1.2,2.67],
+ "McLaren 570S": [4.53,1.93,1.2,2.67],
+ "McLaren 600LT": [4.6,1.93,1.19,2.67],
+ "McLaren 650S": [4.51,1.91,1.2,2.67],
+ "McLaren 675LT": [4.55,1.91,1.19,2.67],
+ "McLaren 720S": [4.54,1.93,1.2,2.67],
+ "McLaren GT": [4.68,2.05,1.21,2.67],
+ "McLaren MP4-12C": [4.51,1.91,1.2,2.67],
+ "Mercedes AMG GT 4-Door": [5.05,1.95,1.45,2.95],
+ "Mercedes B Class": [4.42,1.8,1.56,2.73],
+ "Mercedes Citan": [4.32,1.83,1.81,2.7],
+ "Mercedes CL Class": [5.1,1.87,1.42,2.95],
+ "Mercedes CLA Class": [4.63,1.78,1.43,2.7],
+ "Mercedes CLC Class": [4.45,1.73,1.41,2.72],
+ "Mercedes CLK Class": [4.65,1.74,1.41,2.72],
+ "Mercedes CLS Class": [4.95,1.88,1.42,2.87],
+ "Mercedes G Class": [4.82,1.94,1.97,2.89],
+ "Mercedes GL Class": [5.12,1.93,1.85,3.08],
+ "Mercedes GLA Class": [4.42,1.8,1.49,2.7],
+ "Mercedes GLB Class": [4.64,1.83,1.66,2.83],
+ "Mercedes GLC Class": [4.66,1.89,1.64,2.87],
+ "Mercedes GLC Coupe": [4.73,1.89,1.6,2.87],
+ "Mercedes GLE Class": [4.92,1.95,1.8,3],
+ "Mercedes GLE Coupe": [4.9,2,1.73,2.92],
+ "Mercedes GLK Class": [4.53,1.84,1.69,2.76],
+ "Mercedes GLS Class": [5.21,1.96,1.82,3.14],
+ "Mercedes M Class": [4.8,1.93,1.79,2.92],
+ "Mercedes Maybach": [5.46,1.9,1.5,3.36],
+ "Mercedes R Class": [5.16,1.92,1.67,3.22],
+ "Mercedes SL Class": [4.63,1.88,1.31,2.59],
+ "Mercedes SLC Class": [4.13,1.81,1.3,2.43],
+ "Mercedes SLK Class": [4.13,1.81,1.3,2.43],
+ "Mercedes SLS AMG": [4.64,1.94,1.26,2.68],
+ "Mercedes Sprinter": [5.92,2.03,2.44,3.66],
+ "Mercedes V Class": [5.14,1.93,1.88,3.2],
+ "Mercedes Viano": [5,1.9,1.88,3.2],
+ "Mercedes Vito": [5.14,1.93,1.91,3.2],
+ "Mercedes X Class": [5.34,1.92,1.82,3.15],
+ "MINI Clubman": [4.25,1.8,1.44,2.67],
+ "MINI Countryman": [4.3,1.82,1.56,2.67],
+ "MINI Paceman": [4.11,1.79,1.52,2.6],
+ "MINI Roadster-Coupe": [3.73,1.68,1.38,2.47],
+ "Mitsubishi ASX": [4.37,1.77,1.64,2.67],
+ "Mitsubishi Grandis": [4.77,1.8,1.65,2.83],
+ "Mitsubishi L200": [5.29,1.82,1.78,3],
+ "Mitsubishi Lancer": [4.57,1.76,1.48,2.64],
+ "Mitsubishi Lancer Evolution": [4.51,1.81,1.48,2.65],
+ "Mitsubishi Outlander": [4.7,1.81,1.68,2.67],
+ "Mitsubishi Pajero": [4.9,1.88,1.9,2.78],
+ "Mitsubishi Pajero Sport": [4.79,1.82,1.81,2.8],
+ "Nissan Juke": [4.14,1.77,1.57,2.53],
+ "Nissan Murano": [4.9,1.92,1.69,2.83],
+ "Nissan Pathfinder": [5.01,1.96,1.78,2.9],
+ "Nissan Qashqai": [4.38,1.81,1.59,2.65],
+ "Nissan X-Trail": [4.64,1.82,1.72,2.71],
+ "OMODA C5": [4.4,1.83,1.59,2.63],
+ "OMODA C7": [4.66,1.88,1.67,2.72],
+ "OMODA S5": [4.64,1.81,1.49,2.65],
+ "Opel Antara": [4.6,1.85,1.76,2.71],
+ "Opel Astra": [4.42,1.81,1.51,2.69],
+ "Opel Astra OPC": [4.47,1.84,1.48,2.69],
+ "Opel Corsa": [4,1.74,1.49,2.51],
+ "Opel Corsa OPC": [4.02,1.74,1.48,2.51],
+ "Opel Insignia": [4.84,1.86,1.5,2.74],
+ "Opel Insignia OPC": [4.84,1.86,1.47,2.74],
+ "Opel Meriva": [4.29,1.81,1.62,2.64],
+ "Opel Mokka": [4.28,1.78,1.66,2.56],
+ "Opel Vectra OPC": [4.61,1.8,1.45,2.7],
+ "Opel Zafira": [4.47,1.8,1.64,2.7],
+ "Opel Zafira OPC": [4.47,1.8,1.62,2.7],
+ "Renault Clio": [4.06,1.73,1.45,2.59],
+ "Renault Duster": [4.32,1.82,1.63,2.67],
+ "Renault Fluence": [4.62,1.81,1.48,2.7],
+ "Renault Kangoo": [4.28,1.83,1.84,2.7],
+ "Renault Koleos": [4.67,1.84,1.68,2.71],
+ "Renault Megane": [4.3,1.81,1.47,2.64],
+ "Saab 9-3": [4.64,1.76,1.45,2.68],
+ "Saab 9-5": [5.01,1.87,1.47,2.84],
+ "Smart Forfour": [3.49,1.67,1.55,2.49],
+ "Smart Fortwo": [2.7,1.64,1.55,1.85],
+ "SOUEAST S06": [4.62,1.91,1.69,2.72],
+ "SOUEAST S07": [4.72,1.9,1.72,2.72],
+ "SOUEAST S09": [4.86,1.92,1.78,2.85],
+ "SsangYong Actyon": [4.41,1.83,1.68,2.65],
+ "SsangYong Korando": [4.45,1.87,1.62,2.68],
+ "SsangYong Kyron": [4.66,1.88,1.75,2.74],
+ "SsangYong Nomad": [4.46,1.88,1.74,2.74],
+ "SsangYong Rexton": [4.85,1.96,1.82,2.87],
+ "SsangYong Stavic": [5.13,1.92,1.82,3],
+ "SsangYong Tivoli": [4.2,1.8,1.59,2.6],
+ "Suzuki Swift": [3.85,1.7,1.5,2.43],
+ "SWM G05 Pro": [4.75,1.86,1.75,2.75],
+ "Tank 400": [4.98,1.96,1.9,2.85],
+ "Tank Tank 300": [4.76,1.93,1.9,2.75],
+ "Tank Tank 500": [5.07,1.93,1.91,2.85],
+ "Tank Tank 700": [5.11,2.06,1.95,3],
+ "TENET T4": [4.32,1.83,1.66,2.61],
+ "TENET T7": [4.55,1.86,1.7,2.67],
+ "TENET T8": [4.73,1.86,1.75,2.71],
+ "TENET T9": [4.81,1.93,1.74,2.82],
+ "Toyota Auris": [4.28,1.76,1.46,2.6],
+ "Toyota Camry": [4.89,1.84,1.45,2.83],
+ "Toyota GT86": [4.24,1.78,1.29,2.57],
+ "Toyota Hilux": [5.33,1.86,1.81,3.09],
+ "Toyota Land Cruiser 200": [4.95,1.98,1.91,2.85],
+ "Toyota Land Cruiser 300": [4.96,1.98,1.94,2.85],
+ "Toyota Land Cruiser Prado": [4.84,1.89,1.85,2.79],
+ "Toyota RAV4": [4.6,1.86,1.69,2.69],
+ "Toyota Verso": [4.46,1.79,1.62,2.78],
+ "VOLGA C50": [4.83,1.88,1.47,2.8],
+ "VOLGA K40": [4.51,1.87,1.65,2.7],
+ "VOLGA K50": [4.77,1.9,1.69,2.85],
+ "Volvo C30": [4.27,1.78,1.45,2.64],
+ "Volvo C70": [4.58,1.84,1.4,2.64],
+ "Volvo S40": [4.47,1.77,1.45,2.64],
+ "Volvo S60-S60 CC": [4.64,1.86,1.48,2.78],
+ "Volvo S80": [4.85,1.86,1.49,2.84],
+ "Volvo S90": [4.97,1.88,1.44,2.94],
+ "Volvo V40-V40 CC": [4.37,1.8,1.42,2.65],
+ "Volvo V60-V60 CC": [4.64,1.86,1.48,2.78],
+ "Volvo V70": [4.82,1.86,1.55,2.82],
+ "Volvo V90-V90 CC": [4.94,1.88,1.47,2.94],
+ "Volvo XC60": [4.69,1.9,1.66,2.86],
+ "Volvo XC70": [4.84,1.87,1.6,2.82],
+ "Volvo XC90": [4.95,1.92,1.78,2.98],
+ "WEY 05": [4.87,1.96,1.69,2.91],
+ "WEY 07": [5.16,1.98,1.8,3.05],
+ "XCITE X-Cross 7": [4.5,1.84,1.7,2.67],
+ "XCITE X-Cross 8": [4.72,1.86,1.75,2.71]
+};
 function bodySpec(c){
  const b=c.brand,n=c.name,g=c.gen||'',model=b+' '+n;
  const types={
@@ -65,273 +465,6 @@ function bodySpec(c){
   'MINI Cooper':[3.84,1.73,1.41,2.49],'Toyota Supra':[4.38,1.85,1.29,2.47],
   'Lamborghini Urus':[5.11,2.02,1.64,3],'Škoda Octavia RS':[4.69,1.81,1.45,2.68]
  };
- const [length,width,height,base]=presets[model]||ranges[model]||types[type];
+ const [length,width,height,base]=presets[model]||ranges[model]||seriesSizes[model]||types[type];
  return {type,length,width,height,base}
-}
-
-function coachwork(ctx,c,color){
- const {T,scene,group,mesh,phong,solid,box,pipe,panels,tex,halo,batch,metal,iron,carbon,rubber,windowMat,white,red,glow}=ctx;
- const pi=Math.PI,sides=[-1,1],{type,length,width,height:h,base}=bodySpec(c);
- const L=length/2,w=width/2,n=c.name,b=c.brand,audi=b==='Audi',bm=b==='BMW',merc=b==='Mercedes',vw=b==='Volkswagen',porsche=b==='Porsche',r8=n==='R8',wagon=type==='estate',van=type==='van',boxy=type==='box'||van,truck=type==='truck',suv=boxy||truck||['suv','large','fastSUV','crossover'].includes(type),hatch=['hatch','mini'].includes(type),long=boxy||wagon||hatch||suv&&!truck&&type!=='fastSUV',fast=type==='fastSUV'||type==='lift',exotic=['super','wedge'].includes(type),sport=type==='sport'||exotic,coupe=sport||type==='coupe',rs=audi&&n.startsWith('RS'),mcar=bm&&/^M|M$/.test(n),hot=rs||mcar||sport||c.values[0][0]>=400||/GTI|Golf R/.test(n);
- const R=van?.365:suv?(h>1.79?.409:.379):sport?.343:hot?.342:hatch?.315:.329;
- const shoulder=h*(boxy?.607:van?.58:long?.643:exotic?.681:suv?.646:.664);
- const car=group(scene),body=group(car),wheels=[],finish=phong(color,89,.205),shade=phong(0x121a29,67,.33),seam=solid(0x172034),tail=phong(0x690312),brake=solid(0xff3d28);
- const lip=suv?.213:sport?.092:.126;
- const center=truck?-.12:bm&&!suv?.094:r8?-.06:van?.08:0;
- const front=center+base/2,rear=center-base/2;
- const axles=[rear,front],arch=R+(suv?.079:.042);
- const bulge=t=>Math.exp(-((t*L-front)**2)/.133)+Math.exp(-((t*L-rear)**2)/.133);
- const half=t=>w*(.972+(hot?.036:.024)*bulge(t)-.024*t**8);
- const belt=t=>shoulder+.035*bulge(t)-.046*t-(sport?.16:.083)*Math.max(0,t)**3-.044*t**8;
- const inset=(z,t)=>Math.pow(Math.abs(z),4)*(boxy?.064:exotic?.249:.184)+.04*Math.abs(z)**2;
- function flank(t,z){return t*L-Math.sign(t)*Math.abs(t)**6*inset(z,t)}
- const capY=(t,z)=>belt(t)+.031*(1-z*z)-.038*Math.abs(z)**5-.043*Math.abs(t)**24+.016*Math.exp(-((Math.abs(z)-.62)**2)/.008)*Math.max(0,t);
- const round=v=>v<.35?-.059*((.35-v)/.35)**2:v>.804?-.068*((v-.804)/.196)**2:0;
- const rows=[];
- for(let j=0;j<=146;j++){
-  const t=j/73-1,x=t*L,y=belt(t);
-  const d=Math.min(...axles.map(a=>Math.abs(x-a)));
-  const low=d<=arch?R+Math.sqrt(arch*arch-d*d):lip;
-  const side=[[.948,low],[.995,low+.014],[.988,Math.max(low+.018,lip+.095)],[.977,Math.max(low+.019,y*.661)],[.996,Math.max(low+.022,y-.17)],[1,Math.max(low+.024,y-.145)],[.992,Math.max(low+.025,y-.095)],[.961,capY(t,.961)],[.902,capY(t,.902)],[.821,capY(t,.821)],[.62,capY(t,.62)],[.55,capY(t,.55)-.009],[.46,capY(t,.46)]];
-  const profile=[...side,[0,capY(t,0)],...side.slice().reverse().map(([z,y])=>[-z,y])];
-  rows.push(profile.map(([z,y])=>[flank(t,z)+Math.sign(t)*Math.abs(t)**9*round((y-lip)/(capY(t,z)-lip)),y,z*half(t)]))
- }
- panels(body,finish,rows);
- box(body,carbon,0,lip+.034,0,length-.24,.069,width*.82);
- // The roof, windshields and side windows share the same curved seams.
- const rearBase=truck?-.32:long?-.982:fast||sport?-.934:coupe?-.818:-.739;
- const rearTop=truck?-.305:long?(boxy?-.903:hatch?-.746:-.799):fast?-.46:sport?-.385:coupe?-.426:-.51;
- const noseTop=van?.548:boxy?.37:truck?.18:exotic?.11:bm&&!suv?.083:hatch?.245:.164;
- const noseBase=van?.857:boxy?.549:truck?.45:exotic?.671:sport?.523:bm&&!suv?.47:hatch?.62:.525;
- const beltZ=boxy?.952:.908,roofZ=boxy?.898:long?.772:sport?.68:.731;
- const top=(t,z)=>h-.072*z*z-(boxy?.039:.184)*((t-(rearTop+noseTop)/2)/(noseTop-rearTop))**2;
- const foot=(t,z)=>[flank(t,z),capY(t,z)+.004,z*half(t)];
- const crown=(t,z)=>[t*L,top(t,z),z*w*roofZ];
- const mix=(a,b,t)=>a.map((v,k)=>v*(1-t)+b[k]*t);
- const roofSkin=[];
- for(let j=0;j<=16;j++){
-  const t=rearTop+(noseTop-rearTop)*j/16;
-  roofSkin.push(Array.from({length:15},(_,l)=>crown(t,1-l/7)))
- }
- panels(body,mcar||exotic?shade:finish,roofSkin);
- for(const s of sides){
-  const A=s<0?rearBase:noseBase,B=s<0?rearTop:noseTop;
-  const glass=[];
-  for(let i=0;i<=10;i++){
-   const u=i/10;
-   glass.push(Array.from({length:21},(_,j)=>{
-    const z=1-j/10,v=mix(foot(A,z*beltZ),crown(B,z),u);
-    v[0]+=s*Math.sin(u*pi)*.046*(1-.5*z*z);v[1]+=.021*Math.sin(u*pi);return v
-   }))
-  }
-  panels(body,windowMat,glass);pipe(body,finish,glass.at(-1),.019);
-  pipe(body,carbon,glass[0],.014);
-  if(s<0&&long){
-   const deck=glass[0].map(([x,y,z])=>[x-.021,y-.069,z]);
-   panels(body,finish,[glass[0],deck]);pipe(body,red,glass[9].slice(8,13),.011)
-  }
-  if(truck)box(body,carbon,-L*.65,shoulder+.023,0,L*.596,.056,1.56)
- }
- for(const s of sides){
-  const glass=[],upper=[],lower=[];
-  for(let j=0;j<=36;j++){
-   const u=j/36,t=rearBase+(noseBase-rearBase)*u,r=rearTop+(noseTop-rearTop)*u;
-   const lo=foot(t,s*beltZ),hi=crown(r,s);
-   hi[1]-=.018*(Math.exp(-((u-.021)**2)/.003)+Math.exp(-((u-.989)**2)/.005));
-   lower.push(lo);upper.push(hi);
-   glass.push(Array.from({length:9},(_,k)=>{
-    const p=mix(lo,hi,k/8);p[2]+=s*.029*Math.sin(k*pi/8)*Math.sin(u*pi);return p
-   }))
-  }
-  panels(body,windowMat,glass);
-  pipe(body,hot?carbon:metal,lower,.014);pipe(body,finish,upper,.034);
-  const border=(arr,q)=>arr.map(([x,y,z],i)=>[x+q*.022*Math.sin(i*pi/8),y+.015*Math.sin(i*pi/8),z]);
-  const back=border(glass[0],-1),ap=border(glass.at(-1),1);
-  pipe(body,finish,back,exotic?.119:boxy?.055:.081);pipe(body,finish,ap,.046);
-  panels(body,finish,[back,glass[1],glass[2],glass[long?3:4]]);
-  const pillar=coupe||truck?17:20;
-  const B=glass[pillar].map(([x,y,z],j)=>[x+(j/8-.5)*.11,y,z+s*.01]);
-  pipe(body,carbon,B,coupe?.023:.05);
-  if(long&&!truck)pipe(body,carbon,glass[9],.038);
-  if(bm&&!long)pipe(body,metal,[lower[6],lower[4],glass[3][2],glass[4][3]],.013);
-  const edge=(x,y)=>[x,y,s*half(x/L)*(.991+.008*Math.cos(8*(y-.74)))];
-  const sideEnd=front-arch-.059,sideStart=truck?-.77:rear+arch+.051;
-  const door=coupe?-.61:truck?-.13:B[0][0],rail=lip+.099;
-  for(const x of [door,sideEnd,...(!coupe?[sideStart]:[])]){
-   const y=belt(x/L)-.049;
-   pipe(body,seam,[edge(x,y),edge(x+.028,y-.13),edge(x+.015,rail+.138),edge(x-.025,rail)],.006)
-  }
-  for(const x of [door+.14,...(!coupe?[sideStart+.12]:[])]){
-   box(body,hot?carbon:metal,x,belt(x/L)-.144,s*half(x/L),.166,.021,.027)
-  }
-  const sill=Array.from({length:15},(_,k)=>edge(sideStart+(sideEnd-sideStart)*k/14,lip+.034));
-  pipe(body,hot?carbon:finish,sill,.044);pipe(body,shade,sill.map(([x,y,z])=>[x,y+.058,z]),.008);
-  const mx=Math.min(front-.24,noseBase*L-.234),my=shoulder+.018;
-  pipe(body,carbon,[[mx+.046,my-.037,s*w*.872],[mx,my+.072,s*(w+.067)]],.029);
-  const mirror=mesh(body,new T.SphereGeometry(1,18,10),hot?carbon:finish,mx,my+.086,s*(w+.082));mirror.scale.set(.108,.077,.139);
-  const pane=mesh(body,new T.SphereGeometry(1,12,8),metal,mx-.064,my+.087,s*(w+.089));pane.scale.set(.05,.05,.106);
-  if(wagon||suv&&long&&!boxy)pipe(body,metal,upper.slice(3,34).map(([x,y,z])=>[x,y+.072,z*.935]),.018);
-  if(r8||type==='wedge'){
-   const coords=[[-1.077,.748],[-.803,1.028],[-.614,.76],[-.779,.206],[-.956,.22]];
-   const panel=coords.map(([x,y])=>[x,y,s*(y>.8?.846:.99)*w]);
-   panels(body,carbon,[[panel[1],panel[2]],[panel[0],panel[2]],[panel[4],panel[3]]]);
-   pipe(body,carbon,[panel[1],panel[2],panel[3]],.031)
-  }
-
-  for(const x of axles){
-   const wheel=group(car,x,R,s*(w-.109));wheels.push(wheel);
-   const cylinder=(mat,r,depth,z)=>{const a=mesh(wheel,new T.CylinderGeometry(r,r,depth,42),mat,0,0,s*z);a.rotation.x=pi/2};
-   const torus=(r,t,z,mat)=>mesh(wheel,new T.TorusGeometry(r,t,8,48),mat,0,0,s*z);
-   const rim=R*(hot?.777:suv?.673:.717);
-   cylinder(rubber,R-.013,.227,0);torus(R-.036,.034,.096,rubber);
-   cylinder(carbon,rim,.24,0);cylinder(iron,rim*.812,.252,0);
-   torus(rim,.011,.133,metal);torus(rim-.018,.008,.135,iron);torus(rim*.73,.006,.132,metal);
-   const spokes=bm?5:audi?5:merc?7:vw?5:sport?6:8;
-   const paintRim=exotic||rs?iron:metal;
-   for(let j=0;j<spokes;j++){
-    const a=2*pi*j/spokes;
-    for(const q of sides){
-     const path=[[.12,0],[.5,q*.07],[.934,q*(bm?.264:.135)]].map(([m,k])=>[rim*m*Math.cos(a+k),rim*m*Math.sin(a+k),s*(.154-.02*m)]);
-     pipe(wheel,paintRim,path,.013);if(hot)pipe(wheel,metal,path.map(([x,y,z])=>[x,y,z+s*.012]),.004)
-    }
-   }
-   box(body,hot?brake:carbon,x-.116,R,s*(w+.022),rim*.243,rim*.8,.013);
-   cylinder(carbon,.055,.05,.145);cylinder(metal,.029,.054,.147);batch(wheel);
-   const archLine=Array.from({length:31},(_,j)=>{
-    const dx=arch*Math.cos(j*pi/30);
-    return [x+dx,R+arch*Math.sin(j*pi/30),s*half((x+dx)/L)*.991]
-   });
-   pipe(body,suv?carbon:finish,archLine,suv?.031:.018);
-   const liner=archLine.map(([x,y,z])=>[x,y,z*.76]);
-   panels(body,rubber,[archLine,liner])
-  }
- }
- // Radius along each corner carries the lights, air intakes and diffuser around the fender.
- const badge=tex(512,108,(g,w,h)=>{
-  g.fillStyle='#f0f3f5';g.fillRect(0,0,w,h);g.fillStyle='#0c1522';g.font='bold 78px Arial';g.textAlign='center';
-  g.fillText(c.id===526?'M240i':n.toUpperCase(),256,82,475)
- });
- const number=new T.MeshBasicMaterial({map:badge});number.userData.ownMap=true;
- for(const end of sides){
-  const nose=end>0,y=belt(end),wide=half(end),H=y-lip;
-  const P=(u,v,d=0)=>[flank(end,u)+end*(d+round(v)),lip+v*H,u*wide];
-  function patch(mat,u1,u2,v1,v2,d=.009,slope=0){
-   const layers=[];
-   for(let i=0;i<=12;i++){
-    const f=i/12,u=u1+(u2-u1)*f;
-    layers.push([P(u+f*slope,v1,d),P(u,v2,d)])
-   }
-   panels(body,mat,layers)
-  }
-  const cap=[];
-  for(let j=0;j<=54;j++){
-   const u=j/27-1;
-   cap.push([P(u,.018),P(u,.08),P(u,.31),P(u,.47),P(u,.7),P(u,.781),P(u,.83),P(u,.851),[flank(end,u)+end*round(1),capY(end,u),wide*u]])
-  }
-  panels(body,finish,cap);
-  const strip=(mat,a,b,h,r,d)=>pipe(body,mat,Array.from({length:22},(_,j)=>P(a+(b-a)*j/21,h,d)),r);
-  strip(carbon,-.971,.971,.042,.034,.025);
-  patch(carbon,-.793,.793,.048,nose?.303:.216,.02);
-  if(nose){
-   if(bm){
-    const tall=/^G8/.test(c.gen)&&mcar;
-    for(const s of sides){
-     const h=tall?.144:.53,wide=tall?.355:.42;
-     const outline=[[.029,.884],[wide-.065,.86],[wide,.783],[wide-.034,h+.071],[wide-.11,h],[.061,h],[.029,h+.06],[.029,.884]].map(([u,v])=>P(s*u,v,.038));
-     pipe(body,hot?iron:metal,outline,.016);
-     patch(rubber,.035*s,(wide-.025)*s,h+.019,.84,.025);
-     for(let j=0;j<7;j++){
-      const z=s*(.066+j*(wide-.122)/6);pipe(body,iron,[P(z,h+.044,.043),P(z,.837,.043)],.009)
-     }
-    }
-   }else if(!porsche&&(!exotic||r8)){
-    patch(carbon,-.548,.548,audi?.189:.466,.806,.023);
-    for(let i=0;i<(merc?13:6);i++){
-     if(audi&&(rs||r8)){
-      for(let j=0;j<20;j++){
-       const u=(j-10)*.052+(i%2?.023:0),v=.22+i*.092;
-       pipe(body,iron,[P(u,v,.039),P(u+.013,v+.036,.039),P(u+.044,v+.036,.039),P(u+.055,v,.039)],.004)
-      }
-     }else if(merc)pipe(body,metal,[P(-.49+i*.081,.489,.037),P(-.49+i*.081,.799,.037)],.009);
-     else strip(i===5&&vw&&n.includes('GTI')?red:iron,-.55,.55,(audi?.26:.48)+i*(audi?.092:.057),.008,.034)
-    }
-    if(audi)for(const s of sides)pipe(body,metal,[[s*.39,.18],[s*.54,.33],[s*.55,.66],[s*.43,.816],[0,.816]].map(([z,v])=>P(z,v,.039)),.01)
-   }
-  }else{
-   if(r8||type==='wedge')patch(carbon,-.926,.926,.297,.834,.024);
-   if(porsche||type==='lift'&&!audi||audi&&['C8','4K','D5'].includes(c.gen)||type==='wedge')strip(red,-.823,.823,.768,.014,.052);
-   if(mcar||fast||rs||coupe&&!r8)strip(hot?carbon:finish,-.839,.839,.944,.017,.007);
-   if(long){strip(carbon,-.793,.793,.977,.014,.014);strip(carbon,-.56,.12,1.051,.012,.002)}
-   for(let j=-2;j<=2;j++)box(body,carbon,end*L,.5*lip+.086,j*.142,.082,.114,.017)
-  }
-  for(const s of sides){
-   const inner=nose?(bm?.423:audi?.527:.49):boxy?.685:bm?.386:.464;
-   const mid=boxy&&!nose?.513:nose?.696:.717;
-   const lamp=(u,v,d=.052)=>P(s*u,mid+v,d);
-   const lit=nose?white:red;
-   patch(nose?carbon:tail,s*inner,s*.949,mid-.088,mid+.092,.032);
-   if(bm&&!nose){
-    pipe(body,lit,[[inner,.064],[inner+.021,-.021],[.608,-.041],[.895,.009],[.943,.065]].map(([u,v])=>lamp(u,v)),.018);
-    pipe(body,lit,[lamp(.569,.035),lamp(.806,.041),lamp(.918,.074)],.009)
-   }else if(audi){
-    pipe(body,lit,[lamp(inner,.071),lamp(.715,.067),lamp(.895,.087),lamp(.952,.058)],.013);
-    for(let j=0;j<6;j++)pipe(body,lit,[lamp(inner+.02+.059*j,-.049),lamp(inner+.05+.059*j,.02)],.01)
-   }else if(boxy&&!nose){
-    for(let j=-1;j<2;j++)pipe(body,lit,[lamp(.716,j*.05),lamp(.909,j*.05)],.014)
-   }else if(porsche&&nose||bm&&nose||b==='MINI'&&nose){
-    for(let j=0;j<(bm?2:1);j++){
-     const pos=lamp(bm?.56+.238*j:.748,.01);
-     const o=mesh(body,new T.TorusGeometry(bm?.052:.09,.013,6,24),lit,...pos);o.rotation.y=pi/2
-    }
-   }else{
-    pipe(body,lit,[lamp(inner,.052),lamp(.674,.046),lamp(.938,.085)],.015);
-    pipe(body,lit,[lamp(inner+.064,-.037),lamp(.701,-.031),lamp(.921,.032)],.011)
-   }
-   const sideX=L-(sport?.413:.377);
-   pipe(body,lit,[lamp(.898,.069),lamp(.973,.083),[end*sideX,belt(end*sideX/L)-.119,s*half(end*sideX/L)]],.013);
-   halo(body,...lamp(.728,.046,.09),nose?.92:.76,.33,nose?0xc2ecff:0xff0022,nose?.64:.84);
-   if(nose)patch(carbon,s*.615,s*.905,.146,.426,.029);
-   else{
-    strip(red,s*.663,s*.86,.31,.009,.038);
-    if(hot||s<0||suv||n.includes('GTI')){
-     const count=mcar||exotic&&!r8||porsche||n==='Golf R'?2:1;
-     for(let j=0;j<count;j++){
-      const u=s*(.597+j*.125),pos=P(u,.142,.074);
-      const rim=mesh(body,new T.TorusGeometry(rs||r8?.067:.049,.01,7,30),metal,...pos);
-      rim.rotation.y=pi/2;if(rs||r8)rim.scale.x=1.57;
-      const hole=mesh(body,new T.CircleGeometry(rs||r8?.067:.049,24),rubber,...pos);
-      hole.rotation.y=-pi/2;hole.scale.x=rim.scale.x
-     }
-    }
-   }
-  }
-  if(nose){
-   for(const s of sides){
-    const seamLine=Array.from({length:16},(_,j)=>{
-     const t=noseBase+(1-noseBase)*j/15,z=s*(.757-.158*j/15);
-     return [flank(t,z)+round(1)*t**9,capY(t,z)+.003,z*half(t)]
-    });
-    pipe(body,shade,seamLine,.005);
-    pipe(body,finish,seamLine.map(([x,y,z])=>[x,y-.003,z-s*.026]),.01)
-   }
-  }else{
-   const seamLine=Array.from({length:19},(_,j)=>P(j/14-.643,.346,.012));
-   pipe(body,seam,seamLine,.006);
-   if(!long&&!exotic)pipe(body,finish,seamLine.map(([x,y,z])=>[x,y-.029,z]),.018)
-  }
-  if(!nose){patch(shade,-.313,.313,.375,.592,.033);strip(metal,-.318,.318,.597,.009,.038)}
-  const plate=mesh(body,new T.PlaneGeometry(.51,.112),number,...P(0,nose?.308:.48,.067));plate.rotation.y=end*pi/2
- }
- if(long||exotic){
-  const x=rearTop*L-(long?.09:.96),y=long?h-.033:shoulder+.15;
-  box(body,exotic?carbon:finish,x,y,0,.191,.041,1.48);
-  if(exotic)for(const s of sides)box(body,carbon,x,y-.111,s*.528,.07,.224,.031)
- }
- batch(body);
- const shadow=mesh(car,new T.PlaneGeometry(length*1.56,width*1.91),new T.MeshBasicMaterial({map:glow,color:0x000000,transparent:true,opacity:.99,depthWrite:false}),0,.015,0);shadow.rotation.x=-pi/2;
- for(const s of sides){
-  const pool=mesh(car,new T.PlaneGeometry(4,.98),new T.MeshBasicMaterial({map:glow,color:0xa9d9ff,depthWrite:false,transparent:true,opacity:.42,blending:T.AdditiveBlending}),L+1.23,.019,.55*s);
-  pool.rotation.x=-pi/2
- }
- return {car,body,wheels,R,L,h}
 }

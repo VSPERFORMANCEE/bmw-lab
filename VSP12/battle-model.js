@@ -31,7 +31,7 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
  }
  // Anchor the reference fuel trace, keeping the stock VSP launch through 100 km/h.
  // The catalogue specifies no octane. Preserve the simulator's relative fuel response.
- const source=quarter&&!raw&&DMT[c.id],record=source?.stages?.[stageNames(c)[index]];
+ const source=quarter&&!raw&&QUARTER_REFS[c.id],record=source?.stages?.[stageNames(c)[index]];
  let benchmark=null;
  if(record&&initial.x<MILE4){
   const [hp0,nm0]=c.values[index],exact=hp0===record.hp&&nm0===record.nm;
@@ -40,7 +40,7 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
   const weight=(hp,nm)=>hp**.28*nm**.05;
   const power=weight(hp0,nm0),anchor=weight(record.hp,record.nm);
   let calibrated=record.seconds*anchor/power;
-  // Interpolate between adjacent DMT packages on the same car when VSP
+  // Interpolate between adjacent reference packages on the same car when VSP
   // falls between them. Never extrapolate a large gap across other cars.
   if(!exact){
    const other=Object.values(source.stages).map(v=>({...v,k:weight(v.hp,v.nm)}))
@@ -63,7 +63,7 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
    }
    points.at(-1).at=target;points.at(-1).x=MILE4;
    for(let j=0;j<shifts.length;j++)if(shifts[j]>start100)shifts[j]=start100+(shifts[j]-start100)*ratio;
-   benchmark={...record,url:source.url,exact,referenceFuel:m.presets[index].fuel};
+   benchmark={...record,exact,referenceFuel:m.presets[index].fuel};
   }
  }
  const end=points.at(-1);

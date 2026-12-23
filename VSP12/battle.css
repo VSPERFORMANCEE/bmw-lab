@@ -97,7 +97,7 @@ dialog .row button{font-size:22px}
 #garage .finder .carArt img{width:100%;height:100%;object-fit:contain}
 #garage .finder .matches{grid-template-columns:repeat(auto-fill,minmax(min(100%,274px),1fr))}
 #copyUrl{width:100%;padding:10px;font-size:16px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;white-space:nowrap;z-index:5}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;max-width:94vw;width:max-content;text-align:center;z-index:5}
 @media(max-width:980px){
  .wrap{width:min(94%,760px)}.layout{grid-template-columns:1fr;gap:12px}#arena{position:relative;top:auto}
  #screen{height:clamp(315px,49vw,430px)}#slots{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -124,12 +124,23 @@ dialog .row button{font-size:22px}
 }
 @media(max-width:355px){header img{width:90px} .toggle button{padding:0 6px;font-size:11px}#hint{font-size:10px}#cam span{display:none}.data b{font-size:12px}.pick img{width:26%}}
 @media(max-height:500px) and (orientation:landscape){#screen{height:52svh;min-height:158px}#modeBar{margin-top:2px}#progress{margin-top:2px}#controls{margin-top:4px}#controls button{height:38px}#timing{margin-top:4px}#telemetry{padding-bottom:6px}.hud{padding-top:6px}}
-.qmark{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;border-top:1px solid var(--edge);margin-top:8px;padding-top:8px;font-size:12px;color:var(--gray);font-variant-numeric:tabular-nums}
-.qmark b{font-size:14px;color:var(--ink)}.qmark a{color:var(--sea);font-weight:620}.qmark small{display:block;width:100%;font-size:11px}
 #telemetry button.read{appearance:none;align-items:stretch;text-align:left;background:transparent;color:#fff;padding:1px 2px 1px 8px;gap:1px;border-width:0 0 0 3px;border-radius:0;border-color:var(--color)}
 #telemetry button.read:hover,#telemetry button.read[aria-pressed=true]{background:#ffffff19}
 #telemetry .read span:after{content:" ⌕";opacity:.8}
 #unzoom{position:absolute;right:13px;top:58px;background:#0b1528cc;border:1px solid #ffffff50;color:white;font-size:12px;min-height:32px}
 #world{touch-action:pan-y;cursor:grab}#world:active{cursor:grabbing}
-@media(max-width:600px){#telemetry button.read{padding-left:4px}#unzoom{top:50px;right:11px}.qmark{font-size:11px}.qmark b{font-size:13px}}
+@media(max-width:600px){#telemetry button.read{padding-left:4px}#unzoom{top:50px;right:11px}}
 
+.read em{font-style:normal}
+#screen.detail #telemetry{display:flex;justify-content:center;pointer-events:none;padding:18px 6px 9px}
+#screen.detail #telemetry .read[aria-pressed=false]{display:none}
+#screen.detail #telemetry .read[aria-pressed=true]{flex-direction:row;align-items:center;font-size:12px;background:#060d20d9;gap:12px;border-radius:4px;padding:4px 10px;min-height:28px;max-width:100%;pointer-events:auto}
+#screen.detail .read b{font-size:15px;white-space:nowrap}
+#screen.detail .read small{white-space:nowrap}
+#screen.detail .read span:after{content:none}
+@media(max-width:600px){
+ #screen:not(.detail) #telemetry:has(:nth-child(3)) em{display:none}
+ #screen:not(.detail) #telemetry:has(:nth-child(3)) .read span:after{content:none}
+ #screen:not(.detail) #telemetry:has(:nth-child(4)) .read span{font-size:10px}
+ #screen.detail #telemetry .read[aria-pressed=true]{gap:7px}
+}
