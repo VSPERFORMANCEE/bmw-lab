@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
-const colors=['#ffc32c','#42bbff','#ff7374','#48ebbb'];
+const colors=['#ffbd23','#28afff','#ff484f','#2ce4a6'];
 const textName=c=>c.brand+' '+(c.id===526?'M240i':c.name);
 const program=(c,i)=>stageNames(c)[i];
 const getCar=id=>id&&CARS.find(c=>c.id===Number(id));
@@ -23,9 +23,9 @@ function resetView(){
  $('world').style.touchAction=follow<0?'pan-y':'none'
 }
 function focusCar(i){
- follow=i;resetView();$('unzoom').hidden=i<0;
+ follow=i;if(i<0&&cam===7)setLens(0);resetView();$('unzoom').hidden=i<0;
  for(const [j,item] of [...$('telemetry').children].entries())item.setAttribute('aria-pressed',j===i);
- $('screen').classList.toggle('detail',i>=0);
+ $('screen').classList.toggle('detail',i>=0);remember();
  draw()
 }
 $('unzoom').onclick=()=>focusCar(-1);
@@ -47,8 +47,9 @@ $('world').onpointermove=e=>{
  p.x=e.clientX;p.y=e.clientY;
  if(d)zoom=Math.max(.78,Math.min(1.7,zoom*pinchDistance()/d));
  else{
-  orbit=(orbit??[-.88,.03,-1.27,-.04,.84][cam])+dx*5.6/W;
-  pitch=Math.max(.048,Math.min(1.53,(pitch??(cam===3?1.39:.17))+dy*2.55/W))
+  orbit=(orbit??cameraAngles[cam])+dx*5.6/W;
+  pitch=Math.max(.048,Math.min(1.53,(pitch??cameraPitch[cam])+dy*2.55/W));
+  if(cam===7){orbit=Math.max(-1.07,Math.min(.94,orbit));pitch=Math.min(.71,pitch)}
  }
  draw()
 };
@@ -58,7 +59,16 @@ $('world').addEventListener('wheel',e=>{
  e.preventDefault();zoom=Math.max(.78,Math.min(1.7,zoom*Math.exp(-e.deltaY*.001)));
  draw()
 },{passive:false});
-const cameras=['Авто','Сбоку','Сзади','Сверху','Спереди'];
+const cameras=['Авто','Сбоку','Сзади','Сверху','Спереди','У трассы','Облёт','Колесо'];
+const cameraAngles=[-.86,.015,-1.27,-.015,1.08,-1.134,-1.05,-.424];
+const cameraPitch=[.172,.093,.194,1.462,.197,.038,.58,.07];
+const lens=$('lens');
+cameras.forEach((v,i)=>lens.add(new Option(v,i)));
+const lensKeys=['auto','side','rear','top','front','low','orbit','wheel'];
+function setLens(i){
+ cam=i;lens.value=String(i);$('cam').querySelector('span').textContent=cameras[i];
+ resetView()
+}
 function useFlat(){
  engine=null;raceCredits([]);follow=-1;$('screen').classList.remove('detail');$('unzoom').hidden=true;$('world').hidden=true;$('flat').hidden=false;$('cam').hidden=true;
  $('flat').innerHTML=slots.map(({c,color})=>'<div style="border-color:'+color+'"><img alt="" src="cars/'+c.photo+'.webp"></div>').join('')
@@ -75,6 +85,8 @@ function gridLink(){
  u.searchParams.set('grid',slots.map(s=>[s.c.id,s.index,s.fuel].join('.')).join('~'));
  u.searchParams.set('race',quarter?'402':'100');
  if(manual)u.searchParams.set('seat',seat);
+ if(cam)u.searchParams.set('cam',lensKeys[cam]);
+ if(follow>=0)u.searchParams.set('focus',follow);
  return u
 }
 function remember(){
@@ -104,7 +116,7 @@ $('garage').addEventListener('click',e=>{
 $('close').onclick=()=>$('garage').close();
 $('add').onclick=()=>openPicker(slots.length);
 function setup(){
- follow=-1;resetView();$('screen').classList.remove('detail');$('unzoom').hidden=true;
+ follow=-1;if(cam===7)setLens(0);resetView();$('screen').classList.remove('detail');$('unzoom').hidden=true;
  $('slots').replaceChildren();$('seat').replaceChildren();
  $('add').hidden=slots.length>=4;
  slots.forEach((s,i)=>{
@@ -128,7 +140,7 @@ function setup(){
  $('seat').value=seat;$('seat').hidden=!manual;$('instructions').hidden=!manual;
  $('hint').hidden=manual;$('timing').hidden=!manual;
  raceCredits(engine?slots:[]);
- $('legend').textContent=engine?'Нажмите на скорость, чтобы рассмотреть машину.':'';
+ $('legend').textContent=engine?'Нажмите на скорость, чтобы приблизить автомобиль. Выберите ракурс в меню камеры.':'';
  for(const b of $('distance').children)b.setAttribute('aria-pressed',(b.dataset.mode==='quarter')===quarter);
  for(const b of $('pilot').children)b.setAttribute('aria-pressed',(b.dataset.auto==='no')===manual);
  $('telemetry').innerHTML=slots.map((s,i)=>'<button title="Приблизить или вернуться к заезду" aria-label="Приблизить '+textName(s.c)+' № '+(i+1)+'" class="read" style="--color:'+colors[i]+'"><span>'+(i+1)+' · <em>'+s.c.brand+' </em>'+(s.c.id===526?'M240i':s.c.name)+'</span><b></b><small></small></button>').join('');
@@ -144,7 +156,11 @@ function setup(){
 for(const b of $('distance').children)b.onclick=()=>{quarter=b.dataset.mode==='quarter';setup()};
 for(const b of $('pilot').children)b.onclick=()=>{manual=b.dataset.auto==='no';setup()};
 $('seat').onchange=()=>{seat=+$('seat').value;setup()};
-$('cam').onclick=()=>{resetView();cam=(cam+1)%cameras.length;$('cam').querySelector('span').textContent=cameras[cam];draw()};
+lens.onchange=()=>{
+ setLens(+lens.value);
+ if(cam===7&&follow<0)focusCar(manual?seat:slots.length-1);
+ else{remember();draw()}
+};
 $('share').onclick=async()=>{
  const url=gridLink().href;
  if(location.protocol==='file:'){toast('Ссылка доступна в онлайн-версии');return}
@@ -216,7 +232,7 @@ function pause(){
  paused=!paused;previous=performance.now();controls();draw();queue()
 }
 $('go').onclick=hit;$('pause').onclick=pause;$('reset').onclick=reset;$('replay').onclick=()=>start(true);
-$('slow').onclick=()=>{slow=!slow;controls()};
+$('slow').onclick=()=>{slow=!slow;controls();draw()};
 $('seek').oninput=e=>{
  if(locked())paused=true;
  else {phase='review';$('result').hidden=true}
@@ -254,10 +270,11 @@ function draw(){
    const end=drivePoint(s.run,finish[i],u);
    p.x=MILE4+end.v*(t-finish[i])/3.6;p.v=end.v
   }
+  p.run=s.run;p.elapsed=waiting&&i===seat?0:t;p.driver=u;
   return p
  });
  const lead=Math.max(...frames.map(f=>f.x));
- if(engine)engine.paint(frames,cam,t,quarter,follow,orbit,pitch,zoom);
+ if(engine)engine.paint(frames,cam,t,quarter,follow,orbit,pitch,zoom,Math.min(1,t/Math.min(...finish)),locked()&&!paused?(slow?1/156:1/78):0);
  else{
   const min=Math.min(...frames.map(f=>f.x));
   frames.forEach((f,i)=>$('flat').children[i].firstChild.style.left=80*(f.x-min)/Math.max(14,lead-min)+'%')
@@ -297,4 +314,13 @@ function results(){
  $('feedback').textContent=driver?'Реакция '+fmt(driver.reaction,2)+' с. Точных переключений '+driver.shifts.filter(x=>x.good).length+' из '+driver.shifts.length+'. Чистое время '+fmt(finish[seat]-driver.reaction,2)+' с.':quarter?'Отрыв на финише от второго места — '+fmt(Math.max(0,MILE4-drivePoint(slots[order[1].i].run,top.at,null).x),1)+' м.':'До 100 км/ч быстрее на '+fmt(order[1].at-top.at,2)+' с.';
 }
 let resizeId;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(draw)});
-setup();document.fonts.ready.then(draw);
+setup();
+if(engine){
+ const initialView=lensKeys.indexOf(params.get('cam'));
+ if(initialView>0)setLens(initialView);
+ const carIndex=Number(params.get('focus'));
+ if(params.has('focus')&&Number.isInteger(carIndex)&&slots[carIndex])focusCar(carIndex);
+ else if(cam===7)focusCar(manual?seat:slots.length-1);
+ else if(cam){remember();draw()}
+}
+document.fonts.ready.then(draw);

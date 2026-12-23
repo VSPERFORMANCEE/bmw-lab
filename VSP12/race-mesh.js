@@ -1,3 +1,125 @@
+// Sample the simulated velocity history, not render-frame deltas. A damped
+// sprung mass therefore settles at the same pose on replay and on scrubbing.
+function suspensionPose(run,t,driver,deck,base){
+ if(t<=0||driver&&(!driver.launched||t<=driver.reaction))return [0,0];
+ const dt=1/80,soft=Math.max(0,Math.min(1,(deck-1.32)/.64));
+ const freq=2*Math.PI*(1.93-.54*soft),damping=.49+.063*soft;
+ const wd=freq*Math.sqrt(1-damping*damping);
+ let load=0,now=drivePoint(run,t,driver).v;
+ for(let j=0;j<68&&t>j*dt;j++){
+  const age=(j+.5)*dt,prev=drivePoint(run,t-(j+1)*dt,driver).v;
+  const acc=Math.max(-.55,Math.min(1.48,(now-prev)/(3.6*dt*9.81)));
+  load+=acc*dt*freq*freq/wd*Math.exp(-damping*freq*age)*Math.sin(wd*age);
+  now=prev
+ }
+ // Wheelbase and estimated CG height set the load transfer. Keep tyre clearance.
+ const transfer=Math.min(1.3,Math.max(-.43,load*deck*.365*5.25/base));
+ const squat=Math.min(.034+.021*soft,transfer*(.033+.019*soft));
+ const lift=transfer*(.043+.02*soft);
+ return [Math.atan((squat+lift)/base),(lift-squat)/2]
+}
+
+// Use the tread envelope to centre imported wheel meshes. Reject stray vertices
+// from adjoining parts before fitting the two axes.
+function wheelFit(data){
+ const tire=data.chunks.find(c=>c.key==='tire*'),R=data.R;
+ let z=0,x=0,y=0;
+ if(tire){
+  const ring=new Float32Array(40),p=tire.positions;
+  for(let i=0;i<p.length;i+=3){
+   const a=p[i],b=p[i+1],r=Math.hypot(a,b);
+   if(r>1.125*R)continue;
+   const k=(Math.round(Math.atan2(b,a)*20/Math.PI)+40)%40;
+   ring[k]=Math.max(ring[k],r);z=Math.max(z,Math.abs(p[i+2]))
+  }
+  if(!data.studio){
+   let count=0;
+   for(let j=0;j<20;j++)if(ring[j]>.83*R&&ring[j+20]>.83*R){
+    const diff=ring[j]-ring[j+20];
+    x+=Math.cos(j*Math.PI/20)*diff;y+=Math.sin(j*Math.PI/20)*diff;count++
+   }
+   if(count>=12){x/=count;y/=count}else{x=0;y=0}
+  }
+ }
+ return {x,y,z:z||data.width*.443}
+}
+
+// Reproject the actual rim through a short angular shutter. Only the visible
+// wheel faces are redrawn, after a single GPU copy. No full-screen blur.
+function wheelShutter(T,r){
+ const pass=new T.Scene(),origin=new T.Vector2(),plane=new T.PlaneGeometry(2,2);
+ let frame=null;
+ const mat=()=>new T.ShaderMaterial({
+  uniforms:{image:{value:null},arc:{value:0}},depthWrite:false,side:T.DoubleSide,
+  vertexShader:`
+   varying vec2 q;
+   varying vec3 hub,dx,dy;
+   void main(){
+    mat4 m=projectionMatrix*modelViewMatrix;
+    hub=m[3].xyw;dx=m[0].xyw;dy=m[1].xyw;
+    q=position.xy;gl_Position=m*vec4(position,1.);
+   }`,
+  fragmentShader:`
+   varying vec2 q;
+   varying vec3 hub,dx,dy;
+   uniform sampler2D image;uniform float arc;
+   vec2 screenAt(vec2 p){
+    vec3 a=hub+dx*p.x+dy*p.y;
+    return .5+.5*a.xy/a.z;
+   }
+   void main(){
+    float radius=length(q);
+    if(radius>.91||radius<.055)discard;
+    vec3 sum=vec3(0.);
+    float stepAngle=arc/15.;
+    float c=cos(stepAngle),s=sin(stepAngle);
+    mat2 shift=mat2(c,s,-s,c);
+    float start=-7.*stepAngle;
+    vec2 p=mat2(cos(start),sin(start),-sin(start),cos(start))*q;
+    for(int k=0;k<15;k++){
+     vec3 col=texture2D(image,screenAt(p)).rgb;
+     sum+=col*col;p=shift*p;
+    }
+    vec3 src=texture2D(image,screenAt(q)).rgb;
+    float strength=smoothstep(.055,.185,radius)*(1.-smoothstep(.72,.91,radius));
+    gl_FragColor=vec4(mix(src,sqrt(sum/15.),strength),1.);
+   }`
+ });
+ const faces=[];
+ return (cars,samples,camera,shutter)=>{
+  let n=0;
+  if(!shutter)return;
+  for(let i=0;i<cars.length;i++){
+   const {car,wheels,hub,R}=cars[i];
+   if(!car.visible||!hub)continue;
+   const arc=Math.min(1.56,shutter*samples[i].v/(3.6*R));
+   const dz=camera.position.z-car.position.z;
+   if(arc<.065||Math.abs(dz)<=hub.z)continue;
+   for(const axle of wheels){
+    const z=car.position.z+Math.sign(dz)*(hub.z+.011);
+    const x=car.position.x+axle.position.x;
+    const dist=Math.hypot(x-camera.position.x,camera.position.y-R,z-camera.position.z);
+    if(Math.abs(dz)/dist<.17||R*r.domElement.height*camera.projectionMatrix.elements[5]/dist<10)continue;
+    if(!faces[n]){const mesh=new T.Mesh(plane,mat());pass.add(mesh);faces.push(mesh)}
+    const o=faces[n++];o.visible=true;o.position.set(x,R,z);o.scale.setScalar(R);
+    o.material.uniforms.arc.value=arc
+   }
+  }
+  if(!n)return;
+  const {width,height}=r.domElement;
+  if(!frame||frame.image.width!==width||frame.image.height!==height){
+   frame?.dispose();frame=new T.FramebufferTexture(width,height);
+   frame.minFilter=frame.magFilter=T.LinearFilter
+  }
+  for(let i=0;i<faces.length;i++){
+   faces[i].visible=i<n;faces[i].material.uniforms.image.value=frame
+  }
+  r.copyFramebufferToTexture(origin,frame);
+  r.autoClear=false;
+  try{r.render(pass,camera)}finally{r.autoClear=true}
+ }
+}
+
 // VSP originals and CC BY 4.0 exteriors. Credits are embedded in
 // each binary and shown in Battle's footer. Coordinates in metres, +X forward.
 const modelFile=c=>raceFiles[c.id];
@@ -47,36 +169,46 @@ function raceMesh(file){
 }
 function raceBody(ctx,data,color){
  const {T,scene,group,mesh,phong,solid,box,tex,halo,metal,iron,carbon,white,red,glow}=ctx;
- const {length,height:h,width,R,axles}=data,w=width/2,L=length/2;
+ const {length,height:h,width}=data,w=width/2,L=length/2;
+ const hub=wheelFit(data),R=data.R+hub.y,axles=data.axles.map(x=>x+hub.x);
  const audi=data.title.startsWith('Audi');
  const car=group(scene),body=group(car),wheels=axles.map(x=>group(car,x,R,0));
- const glass=enamel(T,0x243650,true);
+ const glass=enamel(T,0x243650,true,ctx.edge);
  glass.transparent=false;glass.depthWrite=true;
  const tire=new T.MeshPhongMaterial({color:0x10131b,specular:0x222534,shininess:14,side:T.DoubleSide});
- const mats={paint:enamel(T,color),glass,dark:carbon,iron,black:solid(0x060811),chrome:phong(0xd2d8e6,86,.31),
+ const mats={paint:enamel(T,color,false,ctx.edge),glass,dark:carbon,iron,black:solid(0x060811),chrome:phong(0xd2d8e6,86,.31),
   led:white,metal,disc:phong(0x23252e,23,.06),rim:phong(0x606a79,57,.15),tire,red,ruby:phong(0x960015,60,.045),
   lamp:phong(0x243248,76,.32),plate:solid(0x0c1421)};
  for(const {key,positions,normals,index} of data.chunks){
   const g=new T.BufferGeometry();
-  g.setAttribute('position',new T.BufferAttribute(positions,3));
+  const rotating=key.endsWith('*'),brake=key==='red*'||key==='ruby*';
+  const centered=rotating&&(hub.x||hub.y);
+  g.setAttribute('position',new T.BufferAttribute(centered?positions.slice():positions,3));
   g.setAttribute('normal',new T.BufferAttribute(normals,3,true));
   g.setIndex(new T.BufferAttribute(index,1));
-  if(key.endsWith('*'))for(const axle of wheels)mesh(axle,g,mats[key.slice(0,-1)]);
+  if(rotating){
+   if(centered)g.translate(-hub.x,-hub.y,0);
+   for(const axle of wheels){
+    const material=mats[key.slice(0,-1)];
+    if(brake)mesh(car,g,material,axle.position.x,R,0);
+    else mesh(axle,g,material)
+   }
+  }
   else mesh(body,g,mats[key])
  }
  if(data.generic){
   // Separate axles share geometry. Brake calipers stay fixed in the wheel arches.
   for(const s of [-1,1]){
-   const z=s*width*.376;
+   const z=s*(hub.z-(data.studio?.067:.072));
    for(const x of axles){
-    mesh(body,new T.CylinderGeometry(R*.56,R*.56,.028,28),mats.disc,x,R,z).rotation.x=Math.PI/2;
-    box(body,red,x-R*.34,R+.018,z+s*.018,R*.18,R*.39,.024)
+    mesh(car,new T.CylinderGeometry(R*.563,R*.563,.021,40),mats.disc,x,R,z).rotation.x=Math.PI/2;
+    if(!data.chunks.some(c=>c.key==='red*'))box(car,red,x-R*.417,R+.02,z+s*.021,R*.165,R*.39,.022).rotation.z=-.127
    }
-   halo(body,L-.215,h*.46,s*width*.3,.67,.29,0xbadfff,.39);
-   halo(body,-L+.17,h*.56,s*width*.31,.81,.31,0xff0529,.46)
+   halo(body,L-.215,h*.46,s*width*.3,1.05,.41,0xbadfff,.57);
+   halo(body,-L+.17,h*.56,s*width*.31,1.24,.47,0xff0529,.68)
   }
   raceShadows(ctx,car,length,width-.14,axles,w-.09);
-  return {car,body,wheels,R,L,h,w}
+  return {car,body,wheels,R,L,h,w,hub}
  }
  const trim=group(body),{pipe,batch}=ctx;
  const plate=tex(512,104,(g,W,H)=>{
@@ -145,14 +277,14 @@ function raceBody(ctx,data,color){
  for(const s of sides){
   for(const x of axles){
    const z=s*(audi?.872:.859);
-   box(body,red,x-.132,R+.026,z,.061,.145,.032);
-   if(!audi)mesh(body,new T.CylinderGeometry(.219,.219,.035,40),mats.disc,x,R,z-.02*s).rotation.x=Math.PI/2
+   box(car,red,x-.132,R+.026,z,.061,.145,.032);
+   if(!audi)mesh(car,new T.CylinderGeometry(.219,.219,.035,40),mats.disc,x,R,z-.02*s).rotation.x=Math.PI/2
   }
   halo(body,L-.155,.72,s*.63,.85,.39,0xa6cfff,.59);
   halo(body,-L+.11,audi?.854:.82,s*.64,.91,.39,0xff0529,.56);
  }
  raceShadows(ctx,car,length,width-.19,axles,w-.11);
- return {car,body,wheels,R,L,h,w}
+ return {car,body,wheels,R,L,h,w,hub}
 }
 
 function raceShadows(ctx,car,length,width,axles,w){
@@ -168,6 +300,8 @@ function raceShadows(ctx,car,length,width,axles,w){
  for(const x of axles)for(const s of sides)shade(x,s*(w-.125),.888,.433);
  for(const s of sides){
   const pool=mesh(car,new T.PlaneGeometry(4,.98),new T.MeshBasicMaterial({map:glow,color:0xb8e6ff,depthWrite:false,transparent:true,opacity:.385,blending:T.AdditiveBlending}),L+1.23,.019,.55*s);
-  pool.rotation.x=-pi/2
+  pool.rotation.x=-pi/2;
+  const tail=mesh(car,new T.PlaneGeometry(1.71,.56),new T.MeshBasicMaterial({map:glow,color:0xff0814,depthWrite:false,transparent:true,opacity:.22,blending:T.AdditiveBlending}),-L-.28,.022,s*width*.313);
+  tail.rotation.x=-pi/2
  }
 }

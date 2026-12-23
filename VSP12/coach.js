@@ -65,52 +65,71 @@ function styling(c,p){
 
 // Two-layer lacquer and tinted glass. The strip reflections move in track
 // coordinates so they slide along the body rather than sticking to the camera.
-function enamel(T,color,glass=false){
+function enamel(T,color,glass=false,lighting={value:6.32}){
  return new T.ShaderMaterial({side:T.DoubleSide,transparent:glass,depthWrite:!glass,
-  uniforms:{coat:{value:new T.Color(color)},glazing:{value:glass?1:0}},
+  uniforms:{coat:{value:new T.Color(color)},glazing:{value:glass?1:0},edge:lighting},
   vertexShader:`
-   varying vec3 vN;varying vec3 vP;
+   varying vec3 vN,vP,localP;
    void main(){
+    localP=position;
     vP=(modelMatrix*vec4(position,1.)).xyz;
-    vN=normalize(mat3(modelMatrix)*normal);
+    vN=mat3(modelMatrix)*normal;
     gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
    }`,
   fragmentShader:`
-   varying vec3 vN;varying vec3 vP;
-   uniform vec3 coat;uniform float glazing;
+   varying vec3 vN,vP,localP;
+   uniform vec3 coat;uniform float glazing,edge;
    float strip(float x,float w){return exp(-x*x/(w*w));}
+   float repeatDist(float x,float period){return abs(mod(x+.5*period,period)-.5*period);}
    void main(){
     vec3 n=normalize(vN),v=normalize(cameraPosition-vP);
     if(dot(n,v)<0.)n=-n;
     vec3 r=reflect(-v,n);
-    float fres=pow(1.-clamp(dot(n,v),0.,1.),4.);
-    float wall=r.y+.06*r.z;
-    float beams=fract((vP.x+6.*r.x)/9.)-.5;
-    float cut=.3+.7*smoothstep(.04,.115,abs(beams));
-    float glow=strip(wall-.42,.15)*.22+strip(wall-.475,.039)*.82*cut+
-      strip(wall-.075,.014)*.41+strip(wall+.105,.038)*.19+
-      strip(wall-.79,.037)*.58*cut;
-    float lamp=strip(beams,.023)*smoothstep(.0,.32,wall)*.81;
-    float cityBand=strip(wall-.04,.085);
-    float post=strip(fract((vP.x+12.*r.x+4.*r.z)/11.)-.5,.015);
-    float windows=step(.49,fract(sin(dot(floor(vec2(r.x*57.+vP.x*.35,r.y*82.)),vec2(71.11,18.7)))*1733.237));
-    vec3 env=vec3(.014,.028,.065)+vec3(.055,.108,.216)*smoothstep(-.05,.34,wall)+
-      vec3(.79,.89,1.)*glow+vec3(1.,.86,.75)*lamp;
-    env+=vec3(.39,.54,.97)*post*strip(wall-.16,.23)+cityBand*(windows*.196+post*.78)*vec3(.69,.8,1.);
-    env+=vec3(.65,.16,.092)*strip(wall+.061,.012)*smoothstep(.02,.07,abs(beams));
-    float key=clamp(dot(n,normalize(vec3(-.25,.84,.38))),0.,1.);
-    float kick=max(0.,dot(n,normalize(vec3(.58,.16,-.67))));
-    float sky=smoothstep(-.32,.56,n.y);
-    float ao=smoothstep(.035,.59,vP.y);
-    vec3 base=coat*(.105+.32*key+.25*kick+.37*sky+.13*abs(n.x))*(.48+.52*ao);
-    base+=coat*(strip(n.y-.21,.182)*.168+strip(wall-.12,.102)*.179);
-    base*=1.-.44*fres;
-    base*=.87+.13*smoothstep(-.05,.075,n.y);
-    base+=coat*.175*strip(wall-.07,.122);
-    env+=vec3(.49,.57,.72)*strip(wall+.235,.017);
-    vec3 result=base+env*(.19+.57*fres)+vec3(.56,.72,1.)*pow(max(0.,dot(r,normalize(vec3(.08,.74,.5)))),55.)*.86;
-    if(glazing>.5)result=coat*.198+env*(.092+.394*fres);
-    gl_FragColor=vec4(result,glazing>.5?.765+.195*fres:1.);
+    float nv=clamp(dot(n,v),0.,1.);
+    float fres=pow(1.-nv,5.);
+    float sky=smoothstep(-.095,.26,r.y);
+    vec3 env=mix(vec3(.019,.028,.052),vec3(.047,.105,.23),sky);
+    env+=mix(vec3(.62,.27,.15),vec3(.32,.54,.91),smoothstep(-.45,.64,r.x))*strip(r.y-.095,.093);
+    // Intersect reflection rays with the barrier, floodlights and distant towers.
+    float travel=max(.02,(edge-sign(r.z)*vP.z)/max(.055,abs(r.z)));
+    vec2 side=vP.xy+travel*r.xy;
+    float fade=1.-smoothstep(19.,48.,travel);
+    float lamps=repeatDist(side.x,20.);
+    float mast=strip(lamps,.13)*smoothstep(0.,.48,side.y)*(1.-smoothstep(7.5,7.8,side.y));
+    env+=fade*(vec3(.12,.45,.87)*mast+vec3(.6,.81,1.)*strip(side.y-.72,.082));
+    float ad=repeatDist(side.x-2.,8.);
+    env+=fade*strip(side.y-1.23,.31)*mix(vec3(.96,.025,.02),vec3(.64,.74,.91),smoothstep(1.7,2.,ad))*(.36+.56*strip(repeatDist(side.x,.72),.21));
+    float ceiling=max(.1,(7.57-vP.y)/max(.035,r.y));
+    vec2 pos=vP.xz+ceiling*r.xz;
+    float beam=repeatDist(pos.x,20.);
+    float reach=abs(abs(pos.y)-(edge-1.17));
+    float spot=(strip(beam,.19)*5.5+strip(beam,.52)*1.3+strip(beam,1.51)*.24)
+      *(1.-smoothstep(1.26,2.1,reach))*smoothstep(.085,.35,r.y);
+    vec2 city=vP.xy+r.xy*(39.-sign(r.z)*vP.z)/max(.09,abs(r.z));
+    float windows=strip(repeatDist(city.x,4.2),1.01)*strip(repeatDist(city.y,3.54),.44);
+    env+=vec3(.52,.67,.91)*windows*smoothstep(1.5,6.,city.y)*(1.-smoothstep(19.,34.,city.y));
+    env+=vec3(.71,.85,1.)*(spot+.68*strip(r.y-.46,.041)+.81*strip(r.y-.81,.022));
+    env+=vec3(1.,.51,.21)*strip(r.y-.29,.031)*smoothstep(.22,.91,r.x);
+    env+=vec3(.41,.57,.88)*strip(r.y+.145,.036);
+    float key=max(0.,dot(n,normalize(vec3(-.25,.84,.38))));
+    float kick=max(0.,dot(n,normalize(vec3(.58,.26,-.67))));
+    float ao=smoothstep(.04,.65,vP.y);
+    float pool=strip(repeatDist(vP.x,20.),4.6);
+    vec3 dye=pow(coat,vec3(1.85));
+    vec3 pigment=mix(dye*.47,coat,.04+.53*nv);
+    float bounce=.16+.53*key+.37*kick+.25*smoothstep(-.16,.52,n.y)+.24*pool;
+    vec3 base=pigment*bounce*(.31+.69*ao);
+    base*=.69+.38*smoothstep(-.05,.35,n.y)+.22*strip(r.y-.11,.078);
+    base+=coat*(.19*strip(n.y-.25,.12)+.19*strip(r.y-.19,.18)+.097*abs(n.x));
+    // Fine metallic flecks stay in local coordinates; attenuate below pixel size.
+    vec3 flake=fract(floor(localP*365.)*vec3(.1031,.103,.0973));
+    flake+=dot(flake,flake.yzx+33.33);
+    float sparkle=pow(fract((flake.x+flake.y)*flake.z),9.)*(1.-smoothstep(1.9,6.8,length(cameraPosition-vP)));
+    float broad=pow(max(0.,dot(r,normalize(vec3(.08,.74,.5)))),45.);
+    vec3 result=base*(1.-.57*fres)+env*(.113+.66*fres+.057*nv)+vec3(.68,.81,1.)*(.44*broad+.074*sparkle*key);
+    if(glazing>.5)result=vec3(.005,.012,.021)+env*(.098+.56*fres)+vec3(.008,.018,.036)*sky+vec3(.065,.088,.146)*strip(r.y-.38,.16);
+    result=result/(1.+.21*result);
+    gl_FragColor=vec4(result,glazing>.5?.86+.14*fres:1.);
     #include <colorspace_fragment>
    }`
  })
@@ -122,7 +141,7 @@ function coachwork(ctx,c,color){
  const truck=type==='truck',van=type==='van',square=type==='box',boxy=square||van,estate=type==='estate',hatch=['mini','hatch'].includes(type),suv=truck||boxy||['suv','crossover','large','fastSUV'].includes(type);
  const exotic=['super','wedge'].includes(type),sport=exotic||type==='sport',coupe=sport||type==='coupe',fast=['lift','fastSUV'].includes(type),long=estate||hatch||suv&&!fast&&!truck,rs=audi&&/^RS/.test(n),mcar=bm&&/^M|M$/.test(n),hot=rs||mcar||sport||c.values[0][0]>=400||/GTI|Golf R|Cup(r|ra)|\bRS\b/.test(n);
  const pi=Math.PI,sides=[-1,1],series=(N,fn)=>Array.from({length:N+1},(_,i)=>fn(i/N,i));
- const car=group(scene),body=group(car),wheels=[],finish=enamel(T,color),glass=enamel(T,0x243650,true);
+ const car=group(scene),body=group(car),wheels=[],finish=enamel(T,color,false,ctx.edge),glass=enamel(T,0x243650,true,ctx.edge);
  const dark=solid(0x050810),shadow=solid(0x0d1220),tint=phong(0x181a24,27),bright=phong(0xd2dae7,86,.32),garnet=phong(0x520416,55,.076),brake=solid(0xff3026),amber=solid(0xff9827);
  const ball=(root,m,x,y,z,a,d,e)=>{const o=mesh(root,new T.SphereGeometry(1,16,10),m,x,y,z);o.scale.set(a,d,e);return o};
  const line=(m,path,r=.006)=>pipe(body,m,path,r);

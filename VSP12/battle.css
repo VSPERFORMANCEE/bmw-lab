@@ -34,7 +34,11 @@ h2{font-size:23px;letter-spacing:-.04em}
 #flat img{width:20%;height:96%;position:absolute;object-fit:contain;filter:drop-shadow(0 4px 5px #0007);transform:scaleX(-1)}
 .hud{position:absolute;inset:0 0 auto;justify-content:space-between;padding:15px 18px 34px;background:linear-gradient(#060d20d9,transparent);pointer-events:none}
 #watch{font-size:24px;text-shadow:0 2px 6px #0006;letter-spacing:-.045em}
-#cam{pointer-events:auto;font-size:13px;border:1px solid #ffffff50;background:#10152eca;min-height:36px}
+#cam{display:inline-flex;position:relative;align-items:center;gap:6px;min-width:42px;padding:0 10px;justify-content:center;border-radius:8px;cursor:pointer;font-weight:600;pointer-events:auto;font-size:13px;border:1px solid #ffffff50;background:#10152eca;min-height:36px}
+#cam svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
+#cam:after{content:'';width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg);margin:0 2px}
+#cam:focus-within{outline:2px solid #fff}
+#lens{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:100%;color:#0a1322;font-size:16px}
 #lights{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:7px;background:#081121cc;padding:8px 11px;border-radius:24px;border:1px solid #ffffff30}
 #lights i{width:14px;aspect-ratio:1;border-radius:50%;background:#44516a;box-shadow:inset 0 1px 3px #0008}
 #lights i.on{background:#ff293e;box-shadow:0 0 18px #ff223c}
