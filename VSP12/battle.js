@@ -84,7 +84,13 @@ function openPicker(i){
  if(locked())return;
  pickIndex=i;
  const finder=$('garage').querySelector('.finder');
- if(!resetFinder)resetFinder=mountFinder(finder,CARS,first);
+ if(!resetFinder){
+  const toggle=document.createElement('button'),bar=document.createElement('div'),stats=finder.querySelector('.found');
+  toggle.type='button';toggle.id='meshOnly';toggle.textContent='Детальные 3D-модели';
+  toggle.setAttribute('aria-pressed','false');
+  bar.className='meshFilter';stats.before(bar);bar.append(stats,toggle);
+  resetFinder=mountFinder(finder,CARS,first,{toggle,match:modelFile})
+ }
  resetFinder(slots[i]?.c||first);$('garage').showModal();$('garage').scrollTop=0;
  finder.querySelector('input').focus({preventScroll:true})
 }

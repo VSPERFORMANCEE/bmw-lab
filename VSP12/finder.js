@@ -1,5 +1,5 @@
 // The same catalogue filters are used on the landing page and in the motor view.
-function mountFinder(root,cars,current){
+function mountFinder(root,cars,current,detail=null){
  const input=root.querySelector('input'),grid=root.querySelector('.matches'),status=root.querySelector('.found');
  const make=root.querySelector('.brandChoice'),empty=root.querySelector('.noCars');
  const clean=t=>t.toLowerCase().replace(/š/g,'s').replace(/ё/g,'е').replace(/[,]/g,'.').replace(/[·–+/-]/g,' ').replace(/\s+/g,' ').trim();
@@ -16,7 +16,9 @@ function mountFinder(root,cars,current){
   const brand=make?.value||'';
   const words=clean(input.value).replace(/\b(rs|sq|q|a|s|r) (\d)\b/g,'$1$2').split(' ').filter(Boolean);
   let group=new Map(),count=0;
+  const detailed=detail?.toggle.getAttribute('aria-pressed')==='true';
   for(const {c,text} of rows){
+   if(detailed&&!detail.match(c))continue;
    if(stage.value&&!(c.stages||(c.only1?['Stage 1']:['Stage 1','Stage 2'])).includes(stage.value))continue;
    if(brand&&brand!==c.brand||fuel.value&&fuel.value!==(c.diesel?'diesel':'petrol')||rig.value&&rig.value!==c.rig)continue;
    const [start,end]=(c.years.match(/\d{4}/g)||[]).map(Number);
@@ -48,7 +50,11 @@ function mountFinder(root,cars,current){
  }
  function reset(c){chosen=c?.id?c:current;input.value='';if(make)make.value='';stage.value=fuel.value=rig.value='';show()}
  if(make)make.onchange=show;
- stage.onchange=fuel.onchange=rig.onchange=input.oninput=show;empty.querySelector('button').onclick=reset;
+ if(detail)detail.toggle.onclick=()=>{
+  detail.toggle.setAttribute('aria-pressed',String(detail.toggle.getAttribute('aria-pressed')!=='true'));
+  show()
+ };
+ stage.onchange=fuel.onchange=rig.onchange=input.oninput=show;empty.querySelector('button').onclick=()=>{detail?.toggle.setAttribute('aria-pressed','false');reset()};
  grid.addEventListener('click',e=>{
   const head=e.target.closest('summary');
   if(!head||head.parentNode.open)return;
