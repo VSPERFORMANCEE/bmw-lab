@@ -94,7 +94,7 @@ function remember(){
 }
 function openPicker(i){
  if(locked())return;
- pickIndex=i;
+ raceAudio.stop();pickIndex=i;
  const finder=$('garage').querySelector('.finder');
  if(!resetFinder){
   const select=document.createElement('select'),bar=document.createElement('div'),stats=finder.querySelector('.found');
@@ -127,6 +127,12 @@ function setup(){
    (slots.length>2?'<button class="del" aria-label="Убрать автомобиль '+(i+1)+'">×</button>':'')+
    '<div class="choice"><select aria-label="Программа '+(i+1)+'">'+stageNames(c).map((v,n)=>option(v,n,index===n)).join('')+'</select><select aria-label="Топливо '+(i+1)+'">'+[95,98,100].map(f=>option(fuelTitle(c,f),f,f===fuel)).join('')+'</select></div>'+
    '<div class="data"><b>'+fmt(s.run.hp)+' л. с.</b><span>'+fmt(s.run.nm)+' Н·м</span><span>'+(quarter?'¼ мили':'0–100')+' ≈ '+fmt(s.run.end.at,2)+' с</span><a href="'+c.slug+'.html">Мотор ↗</a></div>';
+  const listen=document.createElement('button');
+  listen.className='listen';listen.setAttribute('aria-pressed','false');
+  listen.setAttribute('aria-label','Звук '+textName(c)+' · '+program(c,index));
+  listen.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg><span>Послушать</span><small>'+c.rig+' · '+program(c,index)+'</small>';
+  listen.onclick=()=>raceAudio.listen(s.run,listen);
+  el.append(listen);
   $('slots').append(el);
   $('seat').add(new Option((i+1)+' · '+textName(c),i));
   el.querySelector('.pick').onclick=()=>openPicker(i);
@@ -140,7 +146,7 @@ function setup(){
  $('seat').value=seat;$('seat').hidden=!manual;$('instructions').hidden=!manual;
  $('hint').hidden=manual;$('timing').hidden=!manual;
  raceCredits(engine?slots:[]);
- $('legend').textContent=engine?'Нажмите на скорость, чтобы приблизить автомобиль. Выберите ракурс в меню камеры.':'';
+ $('legend').textContent=engine?'Нажмите на скорость, чтобы приблизить машину и выделить звук её мотора. Повторное нажатие вернёт общий вид.':'';
  for(const b of $('distance').children)b.setAttribute('aria-pressed',(b.dataset.mode==='quarter')===quarter);
  for(const b of $('pilot').children)b.setAttribute('aria-pressed',(b.dataset.auto==='no')===manual);
  $('telemetry').innerHTML=slots.map((s,i)=>'<button title="Приблизить или вернуться к заезду" aria-label="Приблизить '+textName(s.c)+' № '+(i+1)+'" class="read" style="--color:'+colors[i]+'"><span>'+(i+1)+' · <em>'+s.c.brand+' </em>'+(s.c.id===526?'M240i':s.c.name)+'</span><b></b><small></small></button>').join('');
@@ -176,6 +182,7 @@ function runs(){
  duration=Math.max(...finish)
 }
 function reset(){
+ raceAudio.stop();
  phase='idle';paused=false;playingBack=false;driver=null;notice='';noticeUntil=0;time=0;previous=0;
  $('result').hidden=true;runs();controls();draw()
 }
@@ -192,7 +199,8 @@ function controls(){
  $('slow').setAttribute('aria-label',slow?'Обычная скорость':'Замедлить вдвое')
 }
 function start(replay=false){
- if(!replay)reset();
+ if(!replay)reset();else raceAudio.stop();
+ raceAudio.unlock();
  $('result').hidden=true;time=0;previous=performance.now();paused=false;playingBack=replay;
  if(replay)phase='replay';
  else{
@@ -229,12 +237,13 @@ function hit(){
 }
 function pause(){
  if(!locked())return;
+ if(paused)raceAudio.unlock();
  paused=!paused;previous=performance.now();controls();draw();queue()
 }
 $('go').onclick=hit;$('pause').onclick=pause;$('reset').onclick=reset;$('replay').onclick=()=>start(true);
 $('slow').onclick=()=>{slow=!slow;controls();draw()};
 $('seek').oninput=e=>{
- if(locked())paused=true;
+ raceAudio.stop();if(locked())paused=true;
  else {phase='review';$('result').hidden=true}
  time=duration*+e.target.value/1000;controls();draw()
 };
@@ -273,6 +282,7 @@ function draw(){
   p.run=s.run;p.elapsed=waiting&&i===seat?0:t;p.driver=u;
   return p
  });
+ raceAudio.update(frames,time,locked()&&!paused,finish,follow,manual?seat:-1,cam,slow,phase==='done');
  const lead=Math.max(...frames.map(f=>f.x));
  if(engine)engine.paint(frames,cam,t,quarter,follow,orbit,pitch,zoom,Math.min(1,t/Math.min(...finish)),locked()&&!paused?(slow?1/156:1/78):0);
  else{
@@ -298,7 +308,7 @@ function draw(){
   const high=next??run.end.at+.45,delay=high-pt;
   const ratio=delay<0?.98:delay<.26?.76+.18*Math.min(1,1-delay/.26):Math.min(.76,.19+.57*(pt-prev)/Math.max(.01,high-prev-.26));
   $('timing').querySelector('i').style.left=Math.min(98,Math.max(0,ratio*100))+'%';
-  $('rev').textContent=(gear+1)+'-я · '+fmt(Math.round(run.redline*ratio/50)*50)+' об/мин';
+  $('rev').textContent=(gear+1)+'-я · '+fmt(Math.round(run.redline*raceAudio.state(frames[seat],phase==='idle'?-2:time).rpm/50)*50)+' об/мин';
   $('guide').textContent=phase==='idle'?'Старт по зелёному':waiting?(phase==='run'?'Нажмите «Газ»':'На старт'):t>=finish[seat]?'Финиш':next==null?'Газ автоматически':delay<-.018?'Поздно!':delay<=.26?'Передача +':'Ждите зону';
  }
 }

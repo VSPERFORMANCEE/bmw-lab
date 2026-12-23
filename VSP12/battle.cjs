@@ -81,9 +81,12 @@ for(const [file,{model:label,ids,trims={},studio:original=false}] of Object.entr
 if(Object.keys(models).length!==cars.length)throw Error('Unassigned vehicles in race catalogue');
 console.log('Detailed cars',Object.keys(registry).length,'catalogue entries',Object.keys(models).length);
 const inline=s=>s.replace(/<\/script/gi,'<\\/script');
+const bank=fs.readFileSync(path.join(__dirname,'race-sound.wav'));
+if(bank.toString('ascii',36,40)!=='data'||bank.readUInt32LE(24)!==24000||bank.readUInt16LE(22)!==1||bank.readUInt16LE(34)!==16)throw Error('Expected mono 24kHz 16-bit PCM');
+const audio=read('race-sound.js').replace('@@SAMPLES@@',()=>bank.subarray(44).toString('base64'));
 const html=read('battle.html').replace('@@PICKER@@',()=>battlePicker(true))
  .replace('@@CSS@@',()=>read('finder.css')+'\n'+read('battle.css'))
- .replace('@@CODE@@',()=>inline([read('three.min.js'),';(()=>{\n"use strict";','const CARS='+JSON.stringify(cars)+';',read('finder.js'),model,read('battle-model.js'),read('bodywork.js'),read('coach.js'),'const raceFiles='+JSON.stringify(models)+',raceTypes='+JSON.stringify(bodyTypes)+',raceAuthors='+JSON.stringify(attribution)+';',read('race-mesh.js'),read('circuit.js'),read('battle.js'),'})();'].join('\n')))
+ .replace('@@CODE@@',()=>inline([read('three.min.js'),';(()=>{\n"use strict";','const CARS='+JSON.stringify(cars)+';',read('finder.js'),model,read('battle-model.js'),read('bodywork.js'),read('coach.js'),'const raceFiles='+JSON.stringify(models)+',raceTypes='+JSON.stringify(bodyTypes)+',raceAuthors='+JSON.stringify(attribution)+';',read('race-mesh.js'),read('circuit.js'),audio,read('battle.js'),'})();'].join('\n')))
  +'<!--'+['THREE-LICENSE.txt','GolosText-OFL.txt'].map(read).join('\n').replaceAll('--','—')+'-->';
 const dest=path.resolve(__dirname,'../output/VSP12/Battle.html');
 fs.mkdirSync(path.dirname(dest),{recursive:true});

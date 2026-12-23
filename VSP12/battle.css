@@ -52,6 +52,12 @@ h2{font-size:23px;letter-spacing:-.04em}
 #controls,#progress,#modeBar,#instructions,#timing{margin:14px 18px 0}
 #controls button{height:50px;min-width:50px;font-weight:650}
 #go{flex:auto;color:white;background:var(--red);border:none;font-size:18px}
+#sound[aria-pressed="true"],.listen[aria-pressed="true"]{background:#e2f5ee;color:var(--sea);border-color:#a6d9cd}
+#sound[aria-pressed="true"] .off,#sound[aria-pressed="false"] .on{display:none}
+.listen{width:100%;margin-top:9px;color:var(--sea);background:#f5f8f7;font-size:13px;font-weight:650}
+.listen small{margin-left:auto;color:var(--gray);font-size:12px;font-weight:500}
+.listen svg{width:17px}
+@media(max-width:410px){#controls:has(#pause:not([hidden])) #slow:disabled{display:none}#controls #go{white-space:nowrap;font-size:14px;padding:0 6px}}
 #go.ready{background:var(--sea)}
 #go:active{background:#ae0311}
 #slow[aria-pressed=true]{color:white;background:var(--ink)}
