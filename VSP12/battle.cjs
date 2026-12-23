@@ -39,6 +39,7 @@ const assets=new Map(),studio=require('./race-studio.cjs');
 for(const [file,{model:label,ids,trims={},studio:original=false}] of Object.entries(registry)){
  const name=file.slice(0,-4);
  if(!/^[a-z0-9-]+\.bin$/.test(file)||original!==Object.hasOwn(studio.profiles,name))throw Error('Unknown race file '+file);
+ if(original&&studio.designs[name]&&studio.designs[name][0]!==label)throw Error('Incorrect body family '+file);
  const bytes=original?studio.build(name):fs.readFileSync(path.join(__dirname,file));
  assets.set(file,bytes);
  const size=bytes.readUInt32LE(0),meta=JSON.parse(bytes.toString('utf8',4,4+size));

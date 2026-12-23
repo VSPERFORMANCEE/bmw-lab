@@ -17,7 +17,14 @@ function raceCredits(slots){
 }
 const meshRequests=new Map();
 function raceMesh(file){
- if(!meshRequests.has(file)){
+ if(meshRequests.has(file)){
+  const cached=meshRequests.get(file);
+  meshRequests.delete(file);meshRequests.set(file,cached);
+  return cached
+ }
+ // Keep a few recent starting grids when browsing on a phone.
+ if(meshRequests.size>=12)meshRequests.delete(meshRequests.keys().next().value);
+ {
   const request=fetch(file).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
@@ -33,7 +40,7 @@ function raceMesh(file){
    });
    if(at!==bytes.byteLength||!chunks.length)throw Error('Invalid mesh');
    return {...meta,chunks}
-  }).catch(e=>{meshRequests.delete(file);throw e});
+  }).catch(e=>{if(meshRequests.get(file)===request)meshRequests.delete(file);throw e});
   meshRequests.set(file,request)
  }
  return meshRequests.get(file)
