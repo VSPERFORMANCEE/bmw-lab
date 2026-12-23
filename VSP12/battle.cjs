@@ -35,10 +35,16 @@ for(const [id,entry] of Object.entries(data)){
  }
 }
 const registry=require('./race-catalog.json'),models={},attribution={};
-for(const [file,{model:label,ids}] of Object.entries(registry)){
- const bytes=fs.readFileSync(path.join(__dirname,file));
+const assets=new Map(),studio=require('./race-studio.cjs');
+for(const [file,{model:label,ids,trims={},studio:original=false}] of Object.entries(registry)){
+ const name=file.slice(0,-4);
+ if(!/^[a-z0-9-]+\.bin$/.test(file)||original!==Object.hasOwn(studio.profiles,name))throw Error('Unknown race file '+file);
+ const bytes=original?studio.build(name):fs.readFileSync(path.join(__dirname,file));
+ assets.set(file,bytes);
  const size=bytes.readUInt32LE(0),meta=JSON.parse(bytes.toString('utf8',4,4+size));
- if(!meta.author||!meta.title||!meta.source.startsWith('https://sketchfab.com/3d-models/')||!meta.license.startsWith('CC-BY-4.0'))throw Error('Missing credits '+file);
+ if(!meta.author||!meta.title||!!meta.studio!==original)throw Error('Missing author '+file);
+ if(!original&&(!meta.source?.startsWith('https://sketchfab.com/3d-models/')||!meta.license?.startsWith('CC-BY-4.0')))throw Error('Missing credits '+file);
+ if(original&&(!meta.title.startsWith(label+' ')||meta.author!=='VS Performance'))throw Error('Unexpected studio model '+file);
  let offset=4+size+size%2;
  for(const [type,n,k] of meta.chunks){
   if(!n||!k||k%3||n>65535)throw Error('Invalid mesh '+file);
@@ -46,20 +52,26 @@ for(const [file,{model:label,ids}] of Object.entries(registry)){
   for(let j=0;j<k;j++,offset+=2)if(bytes.readUInt16LE(offset)>=n)throw Error('Invalid index '+file);
  }
  if(offset!==bytes.length||meta.axles.length!==2||!meta.chunks.some(([m])=>m.endsWith('*')))throw Error('Invalid chassis '+file);
- attribution[file]=[meta.title,meta.author,meta.source];
+ attribution[file]=[meta.title,meta.author,original?'https://github.com/VSPERFORMANCEE/bmw-lab/blob/main/VSP12/race-studio.cjs':meta.source,original];
+ const variants=new Map();
+ for(const [trim,refs] of Object.entries(trims))for(const id of refs){
+  if(!trim.startsWith(label)||!ids.includes(id)||variants.has(id))throw Error('Invalid trim '+id);
+  variants.set(id,trim)
+ }
  for(const id of ids){
   const c=cars.find(c=>c.id===id);
-  if(!c||models[id]||c.brand+' '+c.name!==label)throw Error('Invalid model assignment '+id);
+  if(!c||models[id]||c.brand+' '+c.name!==(variants.get(id)||label))throw Error('Invalid model assignment '+id);
   models[id]=file
  }
 }
-console.log('Imported cars',Object.keys(registry).length,'catalogue entries',Object.keys(models).length);
+console.log('Detailed cars',Object.keys(registry).length,'catalogue entries',Object.keys(models).length);
 const inline=s=>s.replace(/<\/script/gi,'<\\/script');
 const html=read('battle.html').replace('@@PICKER@@',()=>battlePicker(true))
  .replace('@@CSS@@',()=>read('finder.css')+'\n'+read('battle.css'))
  .replace('@@CODE@@',()=>inline([read('three.min.js'),';(()=>{\n"use strict";','const CARS='+JSON.stringify(cars)+';',read('finder.js'),model,read('battle-model.js'),read('bodywork.js'),read('coach.js'),'const raceFiles='+JSON.stringify(models)+',raceAuthors='+JSON.stringify(attribution)+';',read('race-mesh.js'),read('circuit.js'),read('battle.js'),'})();'].join('\n')))
  +'<!--'+['THREE-LICENSE.txt','GolosText-OFL.txt'].map(read).join('\n').replaceAll('--','—')+'-->';
 const dest=path.resolve(__dirname,'../output/VSP12/Battle.html');
-for(const file of Object.keys(registry))fs.copyFileSync(path.join(__dirname,file),path.join(path.dirname(dest),file));
+fs.mkdirSync(path.dirname(dest),{recursive:true});
+for(const [file,bytes] of assets)fs.writeFileSync(path.join(path.dirname(dest),file),bytes);
 fs.writeFileSync(dest,html);
 console.log('VSP Battle',cars.length,html.length);

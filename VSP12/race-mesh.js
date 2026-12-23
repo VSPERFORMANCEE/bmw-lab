@@ -1,15 +1,18 @@
-// CC BY 4.0 exterior meshes. Original credits and changes are embedded in
+// VSP originals and CC BY 4.0 exteriors. Credits are embedded in
 // each binary and shown in Battle's footer. Coordinates in metres, +X forward.
 const modelFile=c=>raceFiles[c.id];
 function raceCredits(slots){
  const box=document.getElementById('meshAuthors');
  box.replaceChildren();
+ let licensed=false;
  for(const file of new Set(slots.map(s=>modelFile(s.c)).filter(Boolean))){
-  const [title,author,url]=raceAuthors[file],link=document.createElement('a');
+  const [title,author,url,original]=raceAuthors[file],link=document.createElement('a');
+  if(!original)licensed=true;
   link.href=url;link.target='_blank';link.rel='noopener';
   link.textContent=title+' · '+author.split(' (')[0];
   box.append(link,document.createElement('br'))
  }
+ document.getElementById('meshLicense').hidden=!licensed;
  document.getElementById('credits').hidden=!box.childElementCount
 }
 const meshRequests=new Map();
