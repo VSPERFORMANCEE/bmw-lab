@@ -35,11 +35,24 @@ for(const [id,entry] of Object.entries(data)){
  }
 }
 const registry=require('./race-catalog.json'),models={},attribution={};
+// The filter describes the representative exterior actually shown in the race.
+const bodyTypes={},legacyTypes={
+ sedan:'m5-f10 s80-ii e-w212 bmw-f01 s-cl bmw-750 m3-f80 a4-b8 a4-b9 a6-c6 a6-c7 a6-c8',
+ lift:'rs7-4g a7-4k bmw-gt octavia-rs octavia-a7 octavia-a5 octavia-a8',
+ suv:'gle-c292 tiguan-ii rrs-l494 touareg-ii urus explorer g463 discovery-v q3-f3 q7 x5-e70 x5-f15 x5-g05',
+ hatch:'a3-8y focus-st-iii golf7 leon golf6 golf8 leon-5f',
+ estate:'rs6-c8',
+ coupe:'jaguar-f mustang-vi m2-f87 bentley-gt huracan 720s r8-42 p911 rs5 gt3'
+};
+const knownTypes=Object.fromEntries(Object.entries(legacyTypes).flatMap(([type,names])=>names.split(' ').map(name=>[name,type])));
 const assets=new Map(),studio=require('./race-studio.cjs');
 for(const [file,{model:label,ids,trims={},studio:original=false}] of Object.entries(registry)){
  const name=file.slice(0,-4);
  if(!/^[a-z0-9-]+\.bin$/.test(file)||original!==Object.hasOwn(studio.profiles,name))throw Error('Unknown race file '+file);
  if(original&&studio.designs[name]&&studio.designs[name][0]!==label)throw Error('Incorrect body family '+file);
+ const shape=studio.designs[name]?.[2]||knownTypes[name];
+ if(!shape)throw Error('Missing race body type '+name);
+ bodyTypes[file]=({compact:'hatch',cross:'suv',fast:'suv',mid:'coupe',roadster:'coupe',mpv:'van'})[shape]||shape;
  const bytes=original?studio.build(name):fs.readFileSync(path.join(__dirname,file));
  assets.set(file,bytes);
  const size=bytes.readUInt32LE(0),meta=JSON.parse(bytes.toString('utf8',4,4+size));
@@ -65,11 +78,12 @@ for(const [file,{model:label,ids,trims={},studio:original=false}] of Object.entr
   models[id]=file
  }
 }
+if(Object.keys(models).length!==cars.length)throw Error('Unassigned vehicles in race catalogue');
 console.log('Detailed cars',Object.keys(registry).length,'catalogue entries',Object.keys(models).length);
 const inline=s=>s.replace(/<\/script/gi,'<\\/script');
 const html=read('battle.html').replace('@@PICKER@@',()=>battlePicker(true))
  .replace('@@CSS@@',()=>read('finder.css')+'\n'+read('battle.css'))
- .replace('@@CODE@@',()=>inline([read('three.min.js'),';(()=>{\n"use strict";','const CARS='+JSON.stringify(cars)+';',read('finder.js'),model,read('battle-model.js'),read('bodywork.js'),read('coach.js'),'const raceFiles='+JSON.stringify(models)+',raceAuthors='+JSON.stringify(attribution)+';',read('race-mesh.js'),read('circuit.js'),read('battle.js'),'})();'].join('\n')))
+ .replace('@@CODE@@',()=>inline([read('three.min.js'),';(()=>{\n"use strict";','const CARS='+JSON.stringify(cars)+';',read('finder.js'),model,read('battle-model.js'),read('bodywork.js'),read('coach.js'),'const raceFiles='+JSON.stringify(models)+',raceTypes='+JSON.stringify(bodyTypes)+',raceAuthors='+JSON.stringify(attribution)+';',read('race-mesh.js'),read('circuit.js'),read('battle.js'),'})();'].join('\n')))
  +'<!--'+['THREE-LICENSE.txt','GolosText-OFL.txt'].map(read).join('\n').replaceAll('--','—')+'-->';
 const dest=path.resolve(__dirname,'../output/VSP12/Battle.html');
 fs.mkdirSync(path.dirname(dest),{recursive:true});

@@ -85,11 +85,12 @@ function openPicker(i){
  pickIndex=i;
  const finder=$('garage').querySelector('.finder');
  if(!resetFinder){
-  const toggle=document.createElement('button'),bar=document.createElement('div'),stats=finder.querySelector('.found');
-  toggle.type='button';toggle.id='meshOnly';toggle.textContent='Детальные 3D-модели';
-  toggle.setAttribute('aria-pressed','false');
-  bar.className='meshFilter';stats.before(bar);bar.append(stats,toggle);
-  resetFinder=mountFinder(finder,CARS,first,{toggle,match:modelFile})
+  const select=document.createElement('select'),bar=document.createElement('div'),stats=finder.querySelector('.found');
+  select.id='bodyType';select.setAttribute('aria-label','Кузов в заезде');
+  const types={'':'Все кузова',sedan:'Седаны',suv:'Кроссоверы и внедорожники',hatch:'Хэтчбеки',lift:'Лифтбеки',coupe:'Купе и родстеры',estate:'Универсалы',pickup:'Пикапы',van:'Минивэны и фургоны'};
+  for(const [id,title] of Object.entries(types))select.add(new Option(title,id));
+  bar.className='meshFilter';stats.before(bar);bar.append(stats,select);
+  resetFinder=mountFinder(finder,CARS,first,{select,match:c=>raceTypes[modelFile(c)]})
  }
  resetFinder(slots[i]?.c||first);$('garage').showModal();$('garage').scrollTop=0;
  finder.querySelector('input').focus({preventScroll:true})
