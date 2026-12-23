@@ -39,6 +39,14 @@ function compute(s,r){
  const temp=pos(heat-50);
  const thin=pos(enrichment-m-1.6),flow=pos(b-(kit?48:32));
  const knock=pos(a+(b-46)*.040+(98-f)*.83+temp*.12+thin*.51-3.5);
+ // Illustrative ignition adaptation relative to the programme's reference fuel.
+ // Keep it separate from knock intervention. Blend through manual boost settings.
+ const load=smooth((r-1000)/1400);
+ const map100=smooth((b-39)/7);
+ const sensitivity=.005+.011*b1+.005*clamp((b-32)/7)+.009*map100+.01*clamp((b-46)/11);
+ const octane=clamp((f-98)/2)-map100;
+ const trim=octane*sensitivity*load*(1+.18*clamp(temp/22))*(octane>0?1-clamp(knock):1);
+ const sparkTrim=trim*60;
  // Warn when the selected torque cap allows more than the reference
  // curve for this boost. This isn't a mechanical gearbox rating.
  const nominal=catalog[0].nm+(catalog[1].nm-catalog[0].nm)*b1+(catalog[2].nm-catalog[1].nm)*Math.min(1,b2);
@@ -61,8 +69,10 @@ function compute(s,r){
  ['Поздняя искра',pos(need-a-2)/5,'Когда смесь загорается слишком поздно, часть энергии уходит в выпуск. Момент падает, а тепловая нагрузка на выпуск растёт.']
  ].sort((a,b)=>b[1]-a[1]);
  const loss=clamp((knock*.024+thin*.024+temp*.003+flow*(.002+.005*hi)+extra*.003+pos(need-a)*.011+pos(m-enrichment)*.009)*effort,0,.49);
- const torque=target*(1-loss)/Math.max(1,utilization);
- return {r,torque,lowCut,target,utilization,wheelPower:torque*r/K*(1-drive/100),power:torque*r/K,heat,risks,loss,knock:knock*effort,limited:request>cap+.1,flow:torque*r/(K*catalog[2].hp)}
+ // Respect the selected torque cap and the available fuel supply.
+ const delivered=Math.min(cap*(1-lowCut),target*(1+trim));
+ const torque=delivered*(1-loss)/Math.max(1,utilization);
+ return {r,torque,lowCut,target,sparkTrim,utilization,wheelPower:torque*r/K*(1-drive/100),power:torque*r/K,heat,risks,loss,knock:knock*effort,limited:request>cap+.1,flow:torque*r/(K*catalog[2].hp)}
 }
 function curve(s){
  const points=Array.from({length:301},(_,i)=>compute(s,1000+i*20));

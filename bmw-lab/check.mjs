@@ -100,6 +100,12 @@ assert(effect({...presets[2],pump:70},5800).fuel<effect(presets[2],5800).fuel)
 console.log('PASS: inline six kinematics, firing sequence, timing, fuel and boost response')
 const race=runInNewContext(['model.js','sprint.js'].map(file=>readFileSync(new URL('./'+file,import.meta.url),'utf8')).join('\n')+';Acceleration')
 const calc=s=>race.estimate(curve(s),s)
+for(const preset of presets){
+ const a={...preset,fuel:98},b={...preset,fuel:100};
+ assert(curve(b).hp.power>curve(a).hp.power);
+ assert(curve(b).nm.torque<=preset.cap && calc(b).seconds<=calc(a).seconds);
+ assert(effect(b,5800).spark<effect(a,5800).spark)
+}
 const profiles=presets.map(calc)
 assert.deepEqual(Array.from(profiles,x=>x.seconds),[4.4,3.6,3.4])
 for(let tick=0;tick<=440;tick++){

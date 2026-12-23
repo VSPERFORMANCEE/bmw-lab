@@ -49,6 +49,14 @@ a.priceLink svg{flex:none}
 #atlas[data-optic="2"]>img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(193deg) brightness(.6)}
 #atlas[data-optic="1"]>img{filter:brightness(.7)}
 #atlas:is([data-optic="1"],[data-optic="2"],[data-optic="3"]) .pin:not(:focus-visible){opacity:.14}
+
+#options .octane button,#settings #fuel button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:auto;min-height:74px;padding:5px 2px;font-size:14px;font-weight:650;line-height:1.2;flex:1}
+#options .octane small,#settings #fuel small{font-size:12px;font-weight:480;line-height:1.4;white-space:pre;color:inherit;font-variant-numeric:tabular-nums}
+.fuelLegend{font-size:11px;line-height:1.4;font-weight:430;color:#495f59;margin-top:5px;text-align:center;width:100%}
+
+#settings .fuel.row{flex-wrap:wrap;gap:5px}
+#settings .fuel #fuel{display:flex;flex:1 0 100%;width:100%;margin-left:0}
+#settings .fuelLegend{margin-top:0}
 </style></head>
 <body class="light">
 <header><div class="wrap"><div class="identity"><a aria-label="VSP · Тюнинг" href="https://vsperformance.ru/"><img class="VSPday" src="${asset('vsp/VSP_on_light.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"><img class="VSPnight" src="${asset('vsp/VSP_on_dark.svg','image/svg+xml')}" alt="VSP Vehicle Service & Performance"></a>
@@ -113,7 +121,7 @@ ${tabs('setupProfiles',['Сток','Stage 1','Stage 2'],'Базовая наст
 <button class="zones" data-hint="risk"><i></i>Внимание<i></i>Высокий риск <span>На шкалах</span></button>
 <div class="parameters">${ranges.slice(0,4).map(range).join('')}</div>
 <details id="conditions" open><summary>Бензин, погода и доработки</summary><div class="conditions">
-<div class="fuel row">Бензин${hint('fuel','Бензин')}${tabs('fuel',['АИ-95','АИ-98','АИ-100'],'Октановое число')}</div>
+<div class="fuel row">Бензин${hint('fuel','Бензин')}${tabs('fuel',['АИ-95','АИ-98','АИ-100'],'Октановое число')}<div class="fuelLegend">Расчёт для тех же настроек · мощность и 0–100 км/ч</div></div>
 ${range(ranges[4])}
 <div><div class="kit row"><label for="kit">Доработанный выпуск</label>${hint('kit','Выпуск')}<input type="checkbox" id="kit" role="switch"></div></div>
 <div><div class="kit row"><label for="cool">Усиленное охлаждение</label>${hint('cool','Охлаждение')}<input type="checkbox" id="cool" role="switch"></div></div></div></details>

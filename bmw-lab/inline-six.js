@@ -18,8 +18,8 @@ function charge(s,p,base){
  const air=clamp(.15+.45*boost+.24*gain-p.loss*.85+.12*rpm);
  const fuel=clamp(.17+.32*gain+s.mix*.039+.10*rpm+.15*boost-.34*clamp((p.utilization-1)*3));
  const work=clamp(.18+.40*gain+.27*boost+.10*rpm-.26*clamp(p.knock/4));
- const spark=350-s.advance+p.knock;
- const heat=clamp((p.heat-42)/35+.55*p.loss);
+ const spark=350-s.advance-p.sparkTrim+p.knock;
+ const heat=clamp((p.heat-42)/35+.55*p.loss-p.sparkTrim*.022);
  return {air,fuel,work,spark,heat,span:96+fuel*86,rev:p.r/4200,
   rotor:(.24+.52*p.flow)*(1+air*1.6),retard:p.knock}
 }
