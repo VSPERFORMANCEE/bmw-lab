@@ -195,6 +195,10 @@ function change(lesson=''){
  drawPlot();paint()
 }
 function updatePeaks(){
+ const battle=id('battle');
+ const raceStage=presets.reduce((best,p,i)=>Math.abs(p.boost-s.boost)<Math.abs(presets[best].boost-s.boost)?i:best,0);
+ battle.search='?car=526&stage='+raceStage+'&fuel='+s.fuel;
+ battle.textContent='Заезд с другой машиной · '+['Сток','Stage 1','Stage 2'][raceStage]+' ↗';
  const baseline=memory||stock;
  [result.hp.power,result.nm.torque].forEach((value,i)=>{
  const v=Math.round(value),delta=v-Math.round(i?baseline.nm.torque:baseline.hp.power);

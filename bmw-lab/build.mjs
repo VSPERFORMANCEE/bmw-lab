@@ -107,6 +107,7 @@ ${['Пик мощности','Пик момента'].map((name,i)=>`<div class=
 <div class="spControls"><button id="sprintReset" aria-label="Вернуть машины на старт" title="На старт">${ic('reset')}</button>
 <button id="sprintPlay">${ic('run')}${ic('pause')}<span>Сравнить разгон</span></button></div></div>
 <div class="spScale"><span>Профиль</span><div><b>0</b><b>25</b><b>50</b><b>75</b><b>100</b></div><span>Скорость</span><span>Время</span><span>К стоку</span></div>
+<a id="battle" href="engines/Battle.html?car=526" style="display:block;text-align:center;background:#d80017;color:white;border-radius:10px;padding:12px 10px;margin:12px 0;font-weight:650;text-decoration:none">Заезд с другой машиной ↗</a>
 <div id="sprintLanes"></div>
 <div class="spScrub"><label for="sprintTime">Время от старта</label><input id="sprintTime" type="range" min="0" max="440" value="0" step="1"><output id="sprintClock" for="sprintTime">0,00 с</output></div>
 <div class="spSummary"><span id="clientConditions"></span><b id="sprintResult"></b></div>
