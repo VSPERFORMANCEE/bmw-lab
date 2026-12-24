@@ -148,7 +148,8 @@ function raceMesh(file){
  if(meshRequests.size>=12)meshRequests.delete(meshRequests.keys().next().value);
  {
   const changed=/^(?:a3-8v|a5-8t|focus-3|a-w176|e-w212a|bmw-gt)\.bin$/.test(file);
-  const request=fetch(file+(changed?'?body=4':'?body=3')).then(res=>{
+  const restyled=/^(?:2-f22|4-f32|cla-c117|insignia-a|passat-cc|v40)(?:-fl)?\.bin$/.test(file);
+  const request=fetch(file+'?body='+(restyled?5:changed?4:3)).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{
