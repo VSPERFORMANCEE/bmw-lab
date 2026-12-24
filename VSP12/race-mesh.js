@@ -151,7 +151,8 @@ function raceMesh(file){
   const restyled=/^(?:2-f22|4-f32|cla-c117|insignia-a|passat-cc|v40)(?:-fl)?\.bin$/.test(file);
   const revised=/^(?:(?:a4-b9|b-w246|astra-j|s60-2|yeti)(?:-fl)?|v60(?:-cc)?)\.bin$/.test(file);
   const trim=/^(?:gla-x156|cayenne-958|glc-[xc]253|tiguan-1|c-w204)(?:-fl)?(?:-45|-43|-63|-turbo|-gts)?\.bin$/.test(file);
-  const request=fetch(file+'?body='+(trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
+  const collection=/^(?:a5-f5|q5-8r|a8-d4|panamera-970|zafira-c|saab-93|x5-g05|golf6|5-f10|kuga-2|giulia-952|cls-c218|x1-f48|jetta-6|polo-5|a1-8x|q5-fy|3-e90|panamera-971|grand-wk2)(?:-[a-z0-9-]+)?\.bin$/.test(file);
+  const request=fetch(file+'?body='+(collection?8:trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{
