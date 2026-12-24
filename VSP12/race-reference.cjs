@@ -12,8 +12,10 @@ const variants=require('./race-variants.cjs');
 const trims=require('./race-trims.cjs');
 const collection=require('./race-collection.cjs');
 const touring=require('./race-touring.cjs');
+const signature=require('./race-signature.cjs');
 const dynamic=require('./race-dynamic.cjs');
 const bodies={
+ ...signature.bodies,
  ...dynamic.bodies,
  ...touring.bodies,
  ...collection.bodies,
@@ -244,6 +246,7 @@ function outlet(patch,z,L,floor,square=false){
 }
 
 function ends(key,tools){
+ if(signature.bodies[key])return signature.ends(bodies[key],tools,outlet);
  if(dynamic.bodies[key])return dynamic.ends(bodies[key],tools,outlet);
  if(touring.bodies[key])return touring.ends(bodies[key],tools,outlet);
  if(collection.bodies[key])return collection.ends(bodies[key],tools,outlet);
