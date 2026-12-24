@@ -152,7 +152,8 @@ function raceMesh(file){
   const revised=/^(?:(?:a4-b9|b-w246|astra-j|s60-2|yeti)(?:-fl)?|v60(?:-cc)?)\.bin$/.test(file);
   const trim=/^(?:gla-x156|cayenne-958|glc-[xc]253|tiguan-1|c-w204)(?:-fl)?(?:-45|-43|-63|-turbo|-gts)?\.bin$/.test(file);
   const collection=/^(?:a5-f5|q5-8r|a8-d4|panamera-970|zafira-c|saab-93|x5-g05|golf6|5-f10|kuga-2|giulia-952|cls-c218|x1-f48|jetta-6|polo-5|a1-8x|q5-fy|3-e90|panamera-971|grand-wk2)(?:-[a-z0-9-]+)?\.bin$/.test(file);
-  const request=fetch(file+'?body='+(collection?8:trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
+  const touring=/^(?:vsp-31|range-l405|vsp-1910|vsp-233|5-e60|5-g30|vsp-1987|mini-f56|vsp-2176|vsp-2306|vsp-2379|passat-b6|passat-b8|vsp-2932|vsp-3146|vsp-269|vsp-1452|clio-4|vsp-2536|vsp-2688)(?:-[a-z0-9-]+)?\.bin$/.test(file);
+  const request=fetch(file+'?body='+(touring?9:collection?8:trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{

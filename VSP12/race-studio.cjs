@@ -26,6 +26,7 @@ for(const [key,{year}] of Object.entries(require('./race-facelifts.cjs').shells)
 require('./race-variants.cjs').register(designs,profiles);
 require('./race-trims.cjs').register(designs);
 require('./race-collection.cjs').register(designs,profiles);
+require('./race-touring.cjs').register(designs);
 for(const [id,design] of Object.entries(designs))profiles[id]=dimensions(design);
 const {cos,sin,PI,abs,max,min,sqrt,exp}=Math, tau=2*PI;
 const mix=(a,b,t)=>a+(b-a)*t,clamp=x=>max(0,min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
@@ -134,6 +135,7 @@ function carKit(compact=false){
 const reference=require('./race-reference.cjs');
 function build(key){
  const ref=reference.bodies[key],base=ref?.base;
+ const touring=ref?.touring,xc=base==='vsp-3146',gp=ref?.trim==='gp',rsMegane=key==='vsp-2379-rs';
  const trimBody=ref?.trims!==undefined;
  const gla=base==='gla-x156',glc=base==='glc-x253'||base==='glc-c253',w204=base==='c-w204',cay=base==='cayenne-958',tiguan=base==='tiguan-1';
  const yeti=base==='yeti',v60=base==='v60',s60=base==='s60-2',astra=base==='astra-j',bclass=base==='b-w246',lift=ref?.lift||0;
@@ -145,8 +147,8 @@ function build(key){
  const vw=label?brand==='Volkswagen':key.startsWith('g'),seat=label?brand==='SEAT':key.startsWith('l'),sk=label?brand==='Škoda':key.startsWith('o');
  const mb=brand==='Mercedes',tall=label?['suv','cross','fast','pickup'].includes(shape):bm;
  const pickup=shape==='pickup',roadster=shape==='roadster',short=shape==='compact',mid=shape==='mid';
- const van=shape==='van',estate=shape==='estate',coupe=key==='a1-8x-quattro'||shape==='coupe'||roadster||short||mid,fast=shape==='fast',mpv=shape==='mpv';
- const hatch=label?tall&&!fast&&!pickup||['hatch','estate','mpv','van','compact'].includes(shape):vw||seat||bm;
+ const van=shape==='van',estate=shape==='estate',coupe=rsMegane||key==='a1-8x-quattro'||shape==='coupe'||roadster||short||mid,fast=shape==='fast',mpv=shape==='mpv';
+ const hatch=label?tall&&(!fast||touring)&&!pickup||['hatch','estate','mpv','van','compact'].includes(shape):vw||seat||bm;
  const old=label?year<2012:['a6-c6','a4-b8','x5-e70','golf6','octavia-a5'].includes(key);
  const mini=brand==='MINI',cooper=label==='MINI Cooper',jeep=brand==='Jeep',land=brand==='Land',volvo=brand==='Volvo',ford=brand==='Ford',opel=brand==='Opel',porsche=brand==='Porsche',alfa=brand==='Alfa',jag=brand==='Jaguar',saab=brand==='Saab',clio=brand==='Renault';
  const mazda=brand==='Mazda',cad=brand==='Cadillac',bent=brand==='Bentley',mas=brand==='Maserati',toy=brand==='Toyota',kia=brand==='Kia',hyun=brand==='Hyundai';
@@ -228,7 +230,7 @@ function build(key){
     const x=a+(cut+d)*cos(ang),y=R+(cut+d)*sin(ang)-(R-floor)*max(0,1-10*min(t,1-t));
     return flank(x,y,s,.003)
    }
-   const clad=tall&&!ref?.performance||mini||lift>0;
+   const clad=tall&&!ref?.performance||xc||mini||lift>0;
    patch(clad?'iron':'paint',54,4,(t,v)=>arch(t,v*(clad?.052:.021)));
    patch('black',54,3,(t,v)=>{let p=arch(t,0);p[2]-=s*v*.34;return p});
    stroke('dark',seq(38,t=>arch(t,0)),.006);
@@ -266,6 +268,29 @@ function build(key){
     stroke(jeep||saab?'metal':'iron',seq(32,t=>flank(mix(a,b,t),floor+.219+(opel?.191*(1-t)**4:mb?.093*t:.014*t),s,.009)),jeep?.012:.006)
    }
   }
+  if(touring){
+   const a=axles[1]+cut+.018,b=axles[0]-cut-.018;
+   if(porsche||xc||clio||land||van||mini||alfa||base==='vsp-269'){
+    const blade=(u,v)=>flank(mix(a,b,u),floor+.013+v*(porsche?.134+.125*(1-u)**4:clio?.097+.122*(1-u)**3:van?.188:.092+.05*(2*u-1)**6),s,.012+.023*(1-v));
+    patch('iron',26,5,blade);
+    stroke(sport||mini?'rim':'metal',seq(24,t=>blade(t,.217)),.008)
+   }
+   if(gp||rsMegane||xc){
+    for(const hub of axles){
+     const eyebrow=(t,v,d)=>{const a=PI*t,r=cut+.018+v*(gp?.085:.047);
+      return flank(hub+r*cos(a),R+r*sin(a),s,.021+.032*(1-v)+d)};
+     patch('iron',32,5,(t,v)=>eyebrow(t,v,0));
+     stroke(gp?'red':'rim',seq(32,t=>eyebrow(t,.8,.006)),.006)
+    }
+   }
+   if(base==='5-g30'||alfa&&sport){
+    const gill=(t,v)=>flank(b-.152+.122*t+.052*v,front-.134-.114*v*(.52+t*.48),s,.014);
+    patch('black',7,4,gill);stroke('metal',seq(8,t=>gill(t,.21)),.006)
+   }
+   if(land||van||xc||base==='vsp-1910'){
+    stroke(land||xc?'iron':'metal',seq(41,t=>flank(mix(a,b,t),floor+(land?.377:van?.253:.211)+.038*t,s,.009)),land?.024:.008)
+   }
+  }
   if(f32){
    const duct=(u,v,d=.01)=>flank(axles[0]-.527-.109*v+(.039+.096*v)*u,.399+.231*v,s,d);
    patch('black',6,10,(u,v)=>duct(u,v));
@@ -284,7 +309,7 @@ function build(key){
     return flank(x,max(y,sill(x)+.006),s,.001)
    });stroke('dark',curve,.0031)
   }
-  for(const x of (coupe||cooper?[bp+.183]:[bp+.183,axles[1]+.432])){
+  for(const x of (coupe||cooper||base==='clio-4'?[bp+.183]:touring&&opel?[bp+.169,bp-.162]:[bp+.183,axles[1]+.432])){
    const y=max(sill(x)+.046,belt(x)-.173),z=s*skin(x,y);
    ell('iron',x,y,z,.082,.022,.008);
    ell('paint',x,y+.006,z+s*.007,.092,.017,.021);
@@ -401,7 +426,7 @@ function build(key){
    }
    patch('black',36,10,(u,v)=>[-L-.041+.247*v,wingY+.043*(1-v)**3+.012*(2*u-1)**2,(2*u-1)*W*.91]);
    stroke('rim',seq(32,t=>[-L-.041,wingY+.043+.012*(2*t-1)**2,(2*t-1)*W*.91]),.012)
-  }else if(!hatch){
+  }else if(!hatch&&!(touring&&(bm||mb))){
    const lip=(u,v)=>{const z=.872*(2*u-1),x=nose(-1,abs(z))+.107-.091*v;return [x,crown(x,abs(z))+.004+.033*v*v,z*W]};
    patch('black',34,6,lip);
    stroke('iron',seq(32,t=>lip(t,1)),.009)
@@ -448,6 +473,14 @@ function build(key){
    patch('paint',24,6,(t,v)=>[-L+.139-.135*v,back+.002+.022*v-.028*(2*t-1)**2,(2*t-1)*W*.83])
   }
   if(dir<0&&ref&&hatch){
+   if(gp){
+    for(const s of [-1,1]){
+     patch('iron',7,3,(u,v)=>[rh-.257+.215*u,h-.067+.122*v,s*(.555+.036*u)]);
+     patch('iron',7,5,(u,v)=>[rh-.341+.249*u+.048*v,h-.058+.132*v,s*(.659+.057*v)]);
+     stroke('red',seq(9,t=>[rh-.301+.208*t,h+.064-.019*t,s*.721]),.012)
+    }
+    patch('black',23,6,(t,v)=>[rh-.323+.206*v,h+.049-.025*v+.018*(2*t-1)**2,(2*t-1)*.715])
+   }
    // Anchor the roof spoiler on the header instead of hovering above the windscreen.
    const lip=(u,v)=>{
     const z=2*u-1,p=lid(rh,z);
@@ -480,15 +513,15 @@ function build(key){
    stroke('dark',[flank(x,belt(x)-.059,s,.003),flank(x,edge(x,1),s,.002),sill,cabin(u,.05,.002)],.003)
   }
   const border=smart?'metal':roadster||mini||land?'black':'paint';
-  const left=v=>ref?.collection&&shape==='lift'?heel-.034*sin(v*PI)+ref.quarter[5]*v**3:
-   ref?.collection&&bm?heel-(heel-kink)*smooth(v/.33)+ref.quarter[5]*v**5:
+  const left=v=>(ref?.collection||touring&&!sk)&&shape==='lift'?heel-.034*sin(v*PI)+ref.quarter[5]*v**3:
+   (ref?.collection||touring)&&bm?heel-(heel-kink)*smooth(v/.33)+ref.quarter[5]*v**5:
    glc&&fast?.199-.129*v+.045*v**5:
    trimBody?heel-(heel-kink)*Math.sin(v*Math.PI*.71)+ref.quarter[5]*v**6:
    cla?heel-.088*v+.085*v**3:ref?kink+(heel-kink)*(1-smooth(v/(bm?.236:seat?.363:mb?.62:.5)))+
    ref.quarter[5]*(1-sqrt(1-v**(bm?3:seat?6:4)))+(key==='a4-b8'?.042*v:0):kink+(heel-kink)*(1-smooth(v/(bm?.29:.56)))+(square?.024:hatch?.052:.065)*(1-sqrt(1-v**4));
   const right=v=>.96-.015*(1-smooth(v/.14))-.043*(1-sqrt(1-v**6));
-  const rail=u=>(ref?.056:.036)+rise*(1-u)**3;
-  const head=u=>.921-(ref?.collection&&shape==='lift'?.113*(1-u)**5:0)-(square?.01:.018)*(2*u-1)**6;
+  const rail=u=>(ref?.056:.036)+rise*(1-u)**3+(touring&&opel?.077*smooth((u-.35)/.1):0);
+  const head=u=>.921-((ref?.collection||touring&&!sk)&&shape==='lift'?.113*(1-u)**5:0)-(square?.01:.018)*(2*u-1)**6;
   function windowAt(u,v,d=.003){
    return cabin(mix(left(v),right(v),u),mix(rail(u),head(u),v),d)
   }
@@ -514,7 +547,18 @@ function build(key){
    patch(mat,3,16,panel)
   }
   if(smart)stroke('metal',seq(18,t=>flank(bp-.065-.21*t,belt(bp)-.054-t*(belt(bp)-floor-.11),s,.029)),.052);
-  if(v40||v60){
+  if(base==='clio-4'){
+   patch('black',5,4,(t,v)=>windowAt(.027+.057*t,.279+.451*v,.019));
+   stroke('rim',[windowAt(.041,.37,.025),windowAt(.041,.662,.025)],.01)
+  }
+  if(base==='vsp-269'){
+   patch('rim',6,16,(t,v)=>cabin(.016+(left(v)-.027)*t,.065+.862*v,.014))
+  }
+  if(touring&&van){
+   const lamp=(t,v,d=0)=>{const a=pane(-1,.846+.145*t,.016+.85*v);a[0]-=.026+d;a[2]*=s;return a};
+   patch('ruby',5,16,(t,v)=>lamp(t,v));stroke('red',seq(18,t=>lamp(.68,t,.008)),.012)
+  }
+  if(v40||v60||xc){
    // Tail lamp ribbon bends from the upper edge of the rear glass into the shoulder.
    const ribbon=(t,u,d=0)=>{
     const p=pane(-1,.871+.126*u,.013+.89*t);
@@ -528,7 +572,7 @@ function build(key){
     const p=blend(a,b,t);p[0]-=.036*sin(PI*t);p[1]+=.046*sin(PI*t);return p
    };
    patch('ruby',10,6,(t,u)=>elbow(t,u));stroke('red',seq(18,t=>elbow(t,.74,.007)),.012);
-   if(s===1){
+   if(s===1&&!xc){
     const bridge=(u,t)=>{
      const z=u*2-1;
      const a=F(-1,z*.765,.953,.023),b=pane(-1,z*.898,.063);
@@ -659,7 +703,7 @@ function build(key){
   const wide=key==='a6-c8'||audi&&(modern||code==='FY'),g8=key==='golf8',newX=key==='x5-g05'||bm&&year>=2018,round=key==='a6-c6'||audi&&year<=2010;
   const tallGrille=key==='4-g22'||bm&&code==='G82',dual=key==='e-w211'||key==='e-w212a';
   const narrow=modern&&!tall||key==='cls-c257',classic=mb&&old&&label!=='Mercedes A Class';
-  const hoodStar=dual||code==='W221';
+  const hoodStar=dual||code==='W221'||base==='vsp-1910';
   if(ref){
    reference.ends(key,{dir,insert,stripe,patch,map,wrap,ell,both,seq,emblem,W,L,floor})
   }else{
@@ -986,8 +1030,10 @@ function build(key){
   }
   }
   if(offroad&&!frontEnd)continue;
-  const badge=frontEnd?(ref?.collection&&alfa?.842:bm?.949:(v40||s60||v60)?.687:yeti?.925:.716):tiguan?.682:f22?.836:insignia?.748:.777;
-  if(jeep&&ref?.collection){
+  const badge=frontEnd?((ref?.collection||touring)&&alfa?.842:base==='vsp-2932'||sk&&touring?.916:bm?.949:(v40||s60||v60)?.687:yeti?.925:.716):tiguan?.682:f22?.836:insignia?.748:.777;
+  if(xc&&!frontEnd){
+   stripe('iron',[[-.075,.7],[.075,.7]],.01,.018)
+  }else if(jeep&&ref?.collection){
    for(let j=0;j<4;j++)stripe('metal',[[.041*j-.064,frontEnd?.919:.773],[.041*j-.064,frontEnd?.956:.816]],.01,.026)
   }else if(bm&&base&&frontEnd){
    // The roundel lies on the bonnet rather than on the grille.
@@ -1022,11 +1068,11 @@ function build(key){
    if(frontEnd)insert('metal',[[0,.725],[-.045,.793],[-.045,.851],[.045,.851],[.045,.793]],'iron',.039);
    else if(!cay)for(let j=-3;j<=3;j++)stripe('metal',[[j*.05,.689],[j*.05,.721]],.011,.036)
   }else if(ford||land||jag){
-   const y=frontEnd?(key==='focus-3'?.922:land?.731:.695):.767;
-   const z=land?.31:0;
+   const y=frontEnd?(key==='focus-3'?.922:land?.731:.695):touring&&land?.727:.767;
+   const z=touring&&land&&!frontEnd?.546:land?.31:0;
    ell('metal',...map(z,y,.034),.017,.04,.084);
    ell('iron',...map(z,y,.047),.013,.032,.069)
-  }else if(clio){
+  }else if(clio||base==='vsp-2379'){
    const y=frontEnd?.711:.756;
    stripe('chrome',[[0,y-.101],[.061,y],[0,y+.105],[-.061,y],[0,y-.101]],.014,.055)
   }else if(jeep){
@@ -1057,7 +1103,7 @@ function build(key){
    });
    else stripe('metal',[[-.036,badge+.026],[.014,badge-.033],[.04,badge-.033]],.012,.057)
   }
-  if(frontEnd&&alfa&&!ref?.collection)continue;
+  if(frontEnd&&alfa&&!ref?.collection&&!touring)continue;
   const offset=frontEnd&&alfa?-.493:0;
   const y=ref?ref.plate[frontEnd?0:1]:frontEnd?(mini?.355:audi?.46:.47):.488;
   if(offset){

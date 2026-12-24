@@ -11,7 +11,9 @@ const facelifts=require('./race-facelifts.cjs');
 const variants=require('./race-variants.cjs');
 const trims=require('./race-trims.cjs');
 const collection=require('./race-collection.cjs');
+const touring=require('./race-touring.cjs');
 const bodies={
+ ...touring.bodies,
  ...collection.bodies,
  ...trims.bodies,
  ...variants.bodies,
@@ -240,6 +242,7 @@ function outlet(patch,z,L,floor,square=false){
 }
 
 function ends(key,tools){
+ if(touring.bodies[key])return touring.ends(bodies[key],tools,outlet);
  if(collection.bodies[key])return collection.ends(bodies[key],tools,outlet);
  if(trims.bodies[key])return trims.ends(bodies[key],tools,outlet);
  if(variants.bodies[key])return variants.ends(bodies[key],tools,outlet);
