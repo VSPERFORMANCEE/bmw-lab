@@ -8,7 +8,9 @@
 // W213 https://www.autoevolution.com/news/2017-mercedes-benz-e-class-w213-goes-on-sale-in-the-united-states-108628.html
 // F20 https://www.autoevolution.com/cars/bmw-1-series-lci-f20-2015.html
 const facelifts=require('./race-facelifts.cjs');
+const variants=require('./race-variants.cjs');
 const bodies={
+ ...variants.bodies,
  ...facelifts.bodies,
  // cabin: rear/front belt, rear glass foot, roof ends, cowl, roof half-width, central pillar
  // sections: fore/aft corner sweep, sill height, grille top drop, deck drop, bonnet flute
@@ -234,6 +236,7 @@ function outlet(patch,z,L,floor,square=false){
 }
 
 function ends(key,tools){
+ if(variants.bodies[key])return variants.ends(bodies[key],tools,outlet);
  if(bodies[key].base)return facelifts.ends(bodies[key],tools,outlet);
  if(bodies[key].wing)return coachwork(key,tools);
  const {dir,insert,stripe,patch,map,wrap,ell,both,seq,emblem,W,L,floor}=tools;

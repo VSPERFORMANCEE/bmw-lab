@@ -23,6 +23,7 @@ for(const [key,{year}] of Object.entries(require('./race-facelifts.cjs').shells)
  const [name,code,type,,size,windows]=series[key];
  designs[key+'-fl']=[name,code+' '+year+'+',type,year,size,windows]
 }
+require('./race-variants.cjs').register(designs,profiles);
 for(const [id,design] of Object.entries(designs))profiles[id]=dimensions(design);
 const {cos,sin,PI,abs,max,min,sqrt,exp}=Math, tau=2*PI;
 const mix=(a,b,t)=>a+(b-a)*t,clamp=x=>max(0,min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
@@ -131,6 +132,7 @@ function carKit(compact=false){
 const reference=require('./race-reference.cjs');
 function build(key){
  const ref=reference.bodies[key],base=ref?.base;
+ const yeti=base==='yeti',v60=base==='v60',s60=base==='s60-2',astra=base==='astra-j',bclass=base==='b-w246',lift=ref?.lift||0;
  const f22=base==='2-f22',f32=base==='4-f32',cla=base==='cla-c117',v40=base==='v40',insignia=base==='insignia-a',cc=base==='passat-cc';
  const [length,width,h,wb,over,R,back,front,tail,rh,fh,cowl,roof,bp]=ref?[...profiles[key].slice(0,6),...ref.cabin]:profiles[key];
  const {patch,stroke,ell,pack,wheels}=carKit(!!designs[key]),L=length/2,W=width/2,axles=[L-over,L-over-wb];
@@ -151,7 +153,7 @@ function build(key){
  const exotic=brand==='Ferrari'||brand==='McLaren';
  const sport=wing||exotic||/ OPC$| GTI$| RS$| i30 N$|^BMW 1M|^Mercedes SLS/.test(label)||mid||rs||mcar||amg||audi&&/^Audi (S|TT )/.test(label)||brand==='Cupra'||label==='Kia Stinger'||label==='Ford Focus RS';
  const vGrille=brand==='Nissan'||brand==='Infiniti',shield=brand==='Genesis'||brand==='Lexus',china=['Haval','Geely','JAECOO','Changan','Chery','EXEED','OMODA','Tank','FAW','SOUEAST','GAC','JETOUR','KAIYI','BELGEE','HONGQI','XCITE','WEY','TENET','BAIC','ESTEO','SWM','JAC','LIVAN','DONGFENG','VOLGA'].includes(brand);
- const square=brand==='Tank'||/^JETOUR T|^BAIC BJ|^Haval H[359]|^JAECOO J7/.test(label)||offroad||pickup||label==='Mercedes GLK Class'||van||land||jeep||key==='yeti',longLight=volvo&&hatch;
+ const square=brand==='Tank'||/^JETOUR T|^BAIC BJ|^Haval H[359]|^JAECOO J7/.test(label)||offroad||pickup||label==='Mercedes GLK Class'||van||land||jeep||yeti,longLight=volvo&&hatch;
  const modern=year>=2019,low=shape==='lift'||coupe;
  const floor=ref?ref.sections[2]:mid?.111:tall?(shape==='cross'?.204:.251):van?.242:low?.148:.162,cut=R+(smart?.023:tall?.069:.041),bf=ref?ref.sections[0]:smart?.117:square?.178:mini?.298:porsche?.356:bm?.248:.245,br=ref?ref.sections[1]:smart?.065:square?.101:hatch?.174:.223;
  const belt=x=>mix(back,front,clamp((x-tail)/(cowl-tail)));
@@ -177,9 +179,9 @@ function build(key){
    key==='e-w212a'?.019*exp(-(((x-axles[1])/.676)**2)-((y-.839)**2)/.004):0;
   let crease=0;
   if(base){
-   const sweep=cla?.353+.319*clamp((.36-x)/1.66)**1.85:insignia?.294+.423*clamp((x-.027)/.745)**2:
+   const sweep=bclass?.34+.348*clamp((.36-x)/1.61)**1.64:astra?.296+.332*clamp((x-.25)/.54)**2:cla?.353+.319*clamp((.36-x)/1.66)**1.85:insignia?.294+.423*clamp((x-.027)/.745)**2:
     f22||f32?.302+.17*clamp(-x/L+.23)**2:.318;
-   const lower=y-sweep,blade=(cla?.018:insignia?.015:.009);
+   const lower=y-sweep,blade=(bclass||astra?.012:cla?.018:insignia?.015:.009);
    crease=midDoor*(blade*exp(-(lower**2)/.0038)-.01*exp(-((lower-.077)**2)/.009)
     +.008*exp(-((shoulder+.008)**2)/.00091))
   }
@@ -220,13 +222,19 @@ function build(key){
     const x=a+(cut+d)*cos(ang),y=R+(cut+d)*sin(ang)-(R-floor)*max(0,1-10*min(t,1-t));
     return flank(x,y,s,.003)
    }
-   patch(tall||mini?'iron':'paint',54,4,(t,v)=>arch(t,v*(tall||mini?.052:.021)));
+   patch(tall||mini||lift?'iron':'paint',54,4,(t,v)=>arch(t,v*(tall||mini||lift?.052:.021)));
    patch('black',54,3,(t,v)=>{let p=arch(t,0);p[2]-=s*v*.34;return p});
    stroke('dark',seq(38,t=>arch(t,0)),.006);
    patch('black',32,3,(t,v)=>[a+cut*cos(PI*t),floor+v*(R-floor+cut*sin(PI*t)),s*(W-.295)])
   }
   for(const off of [.019,.064])stroke(off<.05?'dark':bm?'chrome':'paint',seq(18,t=>flank(mix(axles[1]+cut,axles[0]-cut,t),floor+off,s)),.012);
   const seams=[[bp,bp+.044],[cowl-.149,min(cowl-.097,axles[0]-cut-.044)]];
+  if(lift||yeti){
+   const rocker=(t,v,d)=>flank(mix(axles[1]+cut,axles[0]-cut,t),floor+.013+(.115+.048*(2*t-1)**6)*v,s,d);
+   patch('iron',26,5,(t,v)=>rocker(t,v,.028+.019*sin(PI*v)));
+   stroke(lift?'metal':'black',seq(24,t=>rocker(t,.45,.049)),.012);
+   if(yeti)stroke('iron',seq(24,t=>rocker(t,1.66,.018)),.021)
+  }
   if(f32){
    const duct=(u,v,d=.01)=>flank(axles[0]-.527-.109*v+(.039+.096*v)*u,.399+.231*v,s,d);
    patch('black',6,10,(u,v)=>duct(u,v));
@@ -471,7 +479,7 @@ function build(key){
    patch(mat,3,16,panel)
   }
   if(smart)stroke('metal',seq(18,t=>flank(bp-.065-.21*t,belt(bp)-.054-t*(belt(bp)-floor-.11),s,.029)),.052);
-  if(v40){
+  if(v40||v60){
    // Tail lamp ribbon bends from the upper edge of the rear glass into the shoulder.
    const ribbon=(t,u,d=0)=>{
     const p=pane(-1,.871+.126*u,.013+.89*t);
@@ -486,13 +494,26 @@ function build(key){
    };
    patch('ruby',10,6,(t,u)=>elbow(t,u));stroke('red',seq(18,t=>elbow(t,.74,.007)),.012);
    if(s===1){
-    patch('black',42,12,(u,t)=>{
+    const bridge=(u,t)=>{
      const z=u*2-1;
      const a=F(-1,z*.765,.953,.023),b=pane(-1,z*.898,.063);
      const p=blend(a,b,t);p[0]-=.03*sin(PI*t);p[1]+=.04*sin(PI*t);return p
-    })
+    };
+    patch(v60?'glass':'black',42,12,bridge);
+    if(v60){
+     for(const [j,g] of [...'VOLVO'].entries()){
+      const pts=g==='V'?[[-.028,.026],[0,-.021],[.028,.026]]:g==='L'?[[-.024,.026],[-.024,-.019],[.024,-.019]]:
+       seq(18,t=>[.027*cos(tau*t),.024*sin(tau*t)]);
+      stroke('metal',pts.map(([x,y])=>{
+       const p=bridge(.5+((j-2)*.128+x)/1.33,.302);
+       p[0]-=.013;p[1]+=y;return p
+      }),.005)
+     }
+    }
    }
-  }else if(longLight||key==='yeti'){
+  }else if(yeti){
+   patch('black',6,18,(u,v)=>cabin(.048*u,.996*v,.013))
+  }else if(longLight){
    const rail=(t,q)=>{
     const p=cabin(.009+.058*q,t,.014);
     p[0]+=(1-q)*.048*t;p[2]+=s*.01;return p
@@ -929,7 +950,7 @@ function build(key){
   }
   }
   if(offroad&&!frontEnd)continue;
-  const badge=frontEnd?(bm?.949:v40?.687:.716):f22?.836:insignia?.748:.777;
+  const badge=frontEnd?(bm?.949:(v40||s60||v60)?.687:yeti?.925:.716):f22?.836:insignia?.748:.777;
   if(bm&&base&&frontEnd){
    // The roundel lies on the bonnet rather than on the grille.
    const point=(a,r,h)=>{
@@ -939,7 +960,7 @@ function build(key){
    for(let j=0;j<4;j++)patch(j%2?'led':'blue',9,3,(u,v)=>point((u+j)*PI/2,v*.738,.005));
    patch('black',36,2,(u,v)=>point(tau*u,.735+.265*v,.005));
    stroke('metal',seq(32,t=>point(t*tau,1,.005)),.003)
-  }else if(v40&&!frontEnd){
+  }else if((v40||s60||v60)&&!frontEnd){
    // Integrated rear lettering sits above the hatch release.
    stripe('iron',[[-.076,.705],[.076,.705]],.009,.021)
   }else if(exotic){
@@ -989,7 +1010,7 @@ function build(key){
   }else{
    const p=map(0,badge,.042);ell('black',...p,.013,.055,.055);
    emblem(0,badge,.054);
-   if(v40)stripe('metal',[[-.038,badge],[.038,badge]],.009,.061);
+   if(v40||s60||v60)stripe('metal',[[-.038,badge],[.038,badge]],.009,.061);
    else if(opel)stripe('chrome',[[-.087,badge+.024],[.043,badge+.024],[-.039,badge-.024],[.086,badge-.024]],.008,.057);
    else if(vw)for(const s of [-1,1])stripe('chrome',[[.022*s,badge+.062],[0,badge],[.019*s,badge-.046],[.049*s,badge+.031]],.005,.059);
    else if(bm)for(let i=0;i<4;i++)patch(i%2?'led':'blue',7,2,(t,v)=>{
@@ -1006,13 +1027,13 @@ function build(key){
    stripe(mb&&!sport||vw?'metal':'iron',[[-.321,.635],[0,.633],[.321,.635]],.008,.014);
    for(const s of [-1,1])stripe('led',[[s*.127,.616],[s*.18,.616]],.003,.009)
   }
-  patch('plate',1,1,(u,v)=>[px,plateY+.109*(v-.5),dir*(.5-u)*.508]);
+  patch('plate',1,1,(u,v)=>[px,plateY+lift+.109*(v-.5),dir*(.5-u)*.508]);
   for(const v of [-1,1])stroke('iron',[[px-dir*.008,plateY+v*.056,-.251],[px-dir*.008,plateY+v*.056,.251]],.006);
  }
  const wheel=ref?ref.wheel:rs?6:mcar?4:amg?0:bm?(old?3:tall?5:2):mb?(old?7:4):audi?(old?0:6):seat?2:vw?(modern?8:0):porsche?3:sport?6:tall?5:old?1:7;
  wheels(R,W,wheel,sport,tall);
  const name=label||(audi?'Audi '+key.slice(0,2).toUpperCase():bm?'BMW X5':vw?'Volkswagen Golf':seat?'SEAT Leon':'Škoda Octavia');
- return pack({...(base?{plateName:ref.name}:{}),title:name+' '+(code||(vw?key.slice(4):key.split('-')[1].toUpperCase())),author:'VS Performance',studio:true,generic:true,length,width:width+.21,height:h,R,axles},(x,y,z)=>{
+ return pack({...(base?{plateName:ref.name}:{}),title:name+' '+(code||(vw?key.slice(4):key.split('-')[1].toUpperCase())),author:'VS Performance',studio:true,generic:true,length,width:width+.21,height:h+lift,R,axles},(x,y,z)=>{
   const v=abs(z)/W,e=x<0?-1:1,overhang=smooth((abs(x)-L+.62)/.54);
   const reach=overhang*smooth((v-.575)/.437);
   const foot=1-smooth((y-floor)/.23),lip=smooth((y-(x<0?back:front)+.226)/.224);
@@ -1022,7 +1043,7 @@ function build(key){
   const delta=softness*reach+curve*reach+.012*trim+overhang*(foot*.076+lip*(e>0?.046:.011));
   const droop=archRoof||exotic?smooth((x-cowl)/(L-cowl))*(.078+.026*exp(-((v/.61)**2))):0;
   const soften=.017*trim*smooth((y-(e>0?front:back)+.275)/.23);
-  return [x-e*delta,y-soften-droop*(1-foot)-(label&&e<0&&low?.055*lip*overhang:0)+overhang*foot*(e===1?.018:tall?.134:.072),z*(1-trim*.022-.034*reach-.028*overhang*foot)]
+  return [x-e*delta,y+lift-soften-droop*(1-foot)-(label&&e<0&&low?.055*lip*overhang:0)+overhang*foot*(e===1?.018:tall?.134:.072),z*(1-trim*.022-.034*reach-.028*overhang*foot)]
  })
 }
 if(require.main===module)for(const key of Object.keys(profiles))fs.writeFileSync(path.join(__dirname,key+'.bin'),build(key));
