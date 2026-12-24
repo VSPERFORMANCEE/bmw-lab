@@ -9,7 +9,9 @@
 // F20 https://www.autoevolution.com/cars/bmw-1-series-lci-f20-2015.html
 const facelifts=require('./race-facelifts.cjs');
 const variants=require('./race-variants.cjs');
+const trims=require('./race-trims.cjs');
 const bodies={
+ ...trims.bodies,
  ...variants.bodies,
  ...facelifts.bodies,
  // cabin: rear/front belt, rear glass foot, roof ends, cowl, roof half-width, central pillar
@@ -236,6 +238,7 @@ function outlet(patch,z,L,floor,square=false){
 }
 
 function ends(key,tools){
+ if(trims.bodies[key])return trims.ends(bodies[key],tools,outlet);
  if(variants.bodies[key])return variants.ends(bodies[key],tools,outlet);
  if(bodies[key].base)return facelifts.ends(bodies[key],tools,outlet);
  if(bodies[key].wing)return coachwork(key,tools);

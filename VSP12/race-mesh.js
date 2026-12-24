@@ -150,7 +150,8 @@ function raceMesh(file){
   const changed=/^(?:a3-8v|a5-8t|focus-3|a-w176|e-w212a|bmw-gt)\.bin$/.test(file);
   const restyled=/^(?:2-f22|4-f32|cla-c117|insignia-a|passat-cc|v40)(?:-fl)?\.bin$/.test(file);
   const revised=/^(?:(?:a4-b9|b-w246|astra-j|s60-2|yeti)(?:-fl)?|v60(?:-cc)?)\.bin$/.test(file);
-  const request=fetch(file+'?body='+(revised?6:restyled?5:changed?4:3)).then(res=>{
+  const trim=/^(?:gla-x156|cayenne-958|glc-[xc]253|tiguan-1|c-w204)(?:-fl)?(?:-45|-43|-63|-turbo|-gts)?\.bin$/.test(file);
+  const request=fetch(file+'?body='+(trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{
