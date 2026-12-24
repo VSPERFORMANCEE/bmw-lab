@@ -11,6 +11,57 @@ const bodies={
  // cabin: rear/front belt, rear glass foot, roof ends, cowl, roof half-width, central pillar
  // sections: fore/aft corner sweep, sill height, grille top drop, deck drop, bonnet flute
  // quarter: rear return, top of quarter window, apex height, rake, upper sill sweep, lower kink
+ // Reference points on the glass, belt line, rear quarter and both bumpers.
+ // Wing contains fore/aft lamp extensions and the height below the shoulder.
+// Audi A3 8V sportback 2014 side profile   https://www.autossegredos.com.br/materias-especiais-3/carros-com-teto-solar-ate-r-100-mil/
+// Audi A3 8V sportback 2014 rear view   https://www.hensonmotorgroup.co.uk/used-audi-a3-newcastle-upon-tyne-tyne-and-wear-3817464
+// Audi A3 8V 2013 front   https://www.motortrend.com/news/2012-geneva-2013-audi-a3
+// Audi A5 8T coupe 2009 side profile   https://www.bilgalleri.dk/galleri/356678-audi_a5_coupe_2_0_tfsi
+// Audi A5 coupe 2009 rear view   https://www.highclassautosales1.com/pre-owned-cars/detail/2009-Audi-A5/694737
+// Audi A5 coupe 2009 front   https://www.minamotors.co.uk/vehicle/1388efa6aef454bf4c3550efc57342c5
+// Ford Focus 2015 hatchback side view   https://www.zoomocarcredit.com/used-ford-focus-newcastle-upon-tyne-tyne-and-wear-3926770
+// 2015 ford focus hatchback rear view   https://www.hensonmotorgroup.co.uk/used-ford-focus-newcastle-upon-tyne-tyne-and-wear-4931475
+// Mercedes A Class W176 2013 side profile   https://www.autowereld.nl/mercedes-benz/a-klasse/180-ambition-led-stoelverwarming-42666968/foto.html
+// Mercedes W176 2013 rear view   https://www.mad4wheels.com/mercedes-benz/a-klasse-w176-sport-2013/car-wallpaper-377213
+// Mercedes W176 2013 front view   https://www.kbmotorpoint.co.uk/used-mercedes-benz-a-class-burton-on-trent-staffordshire-7789805
+// Mercedes E Class sedan W212 2010 side profile   https://auto.ria.com/uk/auto_mercedes_benz_e_class_39537626.html
+// 2010 mercedes E class W212 rear   https://www.planetcarsz.com/carros/mercedes-benz-e-class-2010
+// Mercedes E class W212 2010 sedan front grille   https://63world.com/ar/%D8%B4%D8%A8%D9%83-%D9%85%D8%B1%D8%B3%D9%8A%D8%AF%D8%B3-w212-2010-2013/p1634194030
+ 'a3-8v':{
+  cabin:[1.014,.901,-2.059,-1.51,.255,1.228,.673,-.071],
+  sections:[.242,.176,.136,.172,.074,.426],quarter:[.131,.064,.034,.045,.009,.048],
+  flank:[.859,.844,.815,.785,.736],shoulder:[-.007,.014,-.006,.012,-.009],
+  plate:[.438,.575],wheel:0,wing:[.145,.241,.041,.142],lip:.258,
+  cut:[[.738,.997],[.749,.677],[.655,.437],[.575,.405]],tip:[.551,.655],single:true
+ },
+ 'a5-8t':{
+  cabin:[.986,.885,-1.956,-.843,.16,1.036,.636,-.427],
+  sections:[.237,.221,.125,.186,.06,.394],quarter:[.159,.088,.054,.047,.01,.067],
+  flank:[.772,.835,.762,.794,.699],shoulder:[-.016,.028,-.014,.028,-.007],
+  plate:[.423,.556],wheel:3,wing:[.136,.206,.049,.142],
+  cut:[[.509,.995],[.549,.845],[.675,.627],[.683,.396],[.612,.363]],tip:[.699]
+ },
+ 'focus-3':{
+  cabin:[1.069,.903,-2.068,-1.57,.246,1.376,.664,-.113],
+  sections:[.325,.203,.154,.204,.082,.258],quarter:[.245,.124,.048,.045,.064,.042],
+  flank:[.902,.863,.771,.739,.661],shoulder:[-.023,.019,-.016,.025,-.015],
+  plate:[.41,.56],wheel:1,wing:[.264,.344,.024,.118],lip:.354,
+  cut:[[.739,.985],[.802,.815],[.758,.626],[.631,.343],[.545,.309]],tip:[.557],single:true
+ },
+ 'a-w176':{
+  cabin:[1.07,.919,-2.034,-1.419,.16,1.221,.637,-.115],
+  sections:[.318,.22,.141,.184,.078,.304],quarter:[.202,.136,.058,.043,.059,.074],
+  flank:[.896,.764,.746,.822,.747],shoulder:[-.018,.024,-.017,.018,-.015],
+  plate:[.426,.603],wheel:4,wing:[.176,.218,.019,.082],lip:.297,
+  cut:[[.657,.996],[.572,.819],[.663,.58],[.542,.406],[.462,.374]],tip:[.624],oval:true
+ },
+ 'e-w212a':{
+  cabin:[1.038,.929,-1.813,-1.09,.21,1.043,.681,-.121],
+  sections:[.198,.178,.152,.172,.061,.442],quarter:[.094,.039,.037,.048,.008,.027],
+  flank:[.792,.911,.803,.794,.748],shoulder:[-.004,.022,-.007,.014,-.005],
+  plate:[.389,.605],wheel:5,wing:[.134,.196,.039,.136],
+  cut:[[.484,.998],[.483,.828],[.592,.517],[.56,.419],[.447,.386]],tip:[.639],oval:true
+ },
  'leon-5f':{
   cabin:[1.046,.871,-2.047,-1.543,.178,1.226,.66,-.139],
   sections:[.287,.155,.138,.169,.065,.37],quarter:[.186,.099,.034,.056,.069,.061],
@@ -56,7 +107,132 @@ function section(stations,values,x){
  const a=values[Math.max(0,j-1)],b=values[j],c=values[j+1],d=values[Math.min(4,j+2)];
  return b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
 }
+
+// The grille, reflectors and light guides are fitted to the loft surface.
+// Coordinates are lateral and vertical fractions of the end panel.
+function coachwork(key,{dir,insert,stripe,patch,map,wrap,ell,both,seq,emblem,W,L,floor}){
+ const ref=bodies[key],a3=key==='a3-8v',a5=key==='a5-8t',ford=key==='focus-3',A=key==='a-w176',E=key==='e-w212a';
+ const front=dir===1;
+ const opening=(pts,edge='iron')=>insert('black',both(pts),edge,.013);
+ const span=(z,y,dy=0,m='metal',r=.006)=>stripe(m,[[-z,y+dy],[0,y],[z,y+dy]],r,.029);
+ const {PI,cos,sin}=Math;
+ if(front){
+  if(a3||a5){
+   opening(a3?[[.327,.09],[.389,.129],[.482,.764],[.423,.864],[.359,.881]]:
+    [[.325,.091],[.38,.142],[.461,.805],[.442,.863],[.361,.877]],'chrome');
+   for(let j=0;j<8;j++){
+    const t=j/7;
+    span(.361+.073*t,.155+.658*t,.013,a3&&j%2?'iron':'rim',a3?.008:.006)
+   }
+   for(let i=-5;i<=5;i++)stripe('iron',[[.064*i,.136],[.08*i,.849]],.004,.022);
+   span(.387,.066,0,'iron',.007)
+  }else if(ford){
+   opening([[.201,.449],[.307,.477],[.485,.696],[.469,.751],[.407,.81],[.268,.833]],'chrome');
+   for(let i=0;i<5;i++)span([.31,.362,.412,.45,.409][i],.499+.069*i,.011,'metal',.0075);
+   opening([[.404,.091],[.339,.239],[.274,.272]]);
+   span(.345,.144,.012,'iron');
+   stripe('rim',both([[.749,.116],[.484,.053],[.267,.067]]),.009)
+  }else if(A){
+   opening([[.306,.508],[.402,.546],[.495,.801],[.476,.879],[.393,.913]],'chrome');
+   for(let j=0;j<2;j++)span(.411+.041*j,.631+.144*j,.029,'metal',.018);
+   for(let j=0;j<5;j++)for(let i=-8;i<=8;i++){
+    const z=.047*i+(j%2?.02:0);
+    ell('rim',...map(z,.577+j*.07,.021),.004,.006,.007)
+   }
+   opening([[.532,.07],[.361,.286],[.292,.311]]);
+   span(.394,.178,.011,'iron');
+   stripe('metal',both([[.863,.142],[.682,.09],[.502,.056],[.427,.065]]),.008)
+  }else{
+   opening([[.266,.511],[.36,.562],[.449,.851],[.431,.909],[.337,.92]],'chrome');
+   for(let j=0;j<4;j++)span(.335+.024*j,.571+.096*j,.031,'chrome',.01);
+   stripe('chrome',[[0,.503],[0,.913]],.009,.036);
+   for(let i of [-3,-2,-1,1,2,3])stripe('iron',[[.086*i,.536],[.103*i,.899]],.004);
+   opening([[.351,.088],[.429,.269],[.334,.282]]);
+   span(.363,.183,.017,'rim');span(.832,.326,.032,'chrome',.008)
+  }
+ }else{
+  stripe('dark',both(ref.cut),.004,.006);
+  if(E||a5||ford)span(E?.463:a5?.451:.642,E?.739:a5?.706:.687,.009,ford?'iron':'chrome',.009);
+  opening(A?[[.87,.038],[.802,.134],[.531,.155]]:ford?[[.813,.027],[.708,.131],[.46,.149]]:
+   E?[[.778,.028],[.748,.157],[.617,.183]]:[[.851,.041],[.779,.157],[.554,.163]]);
+  stripe(E||A?'metal':'iron',both([[.84,.089],[.75,.163],[.526,.181]]),.008,.026);
+  if(!E)for(let i=-2;i<=2;i++)patch('black',2,3,(u,v)=>map(.171*i+.013*u,.024+v*.108,.057-.036*v))
+ }
+ for(const s of [-1,1]){
+  const half=path=>path.map(([z,y])=>[s*z,y]);
+  const line=(m,path,r=.007,d=.032)=>stripe(m,half(path),r,d);
+  if(front){
+   const lens=a3?[[.469,.824],[.681,.863],[.968,.951],[.99,.733],[.918,.663],[.767,.668],[.582,.618]]:
+    a5?[[.472,.813],[.561,.867],[.957,.969],[.982,.701],[.833,.627],[.512,.595]]:
+    ford?[[.488,.734],[.605,.844],[.989,.993],[.953,.751],[.813,.639],[.612,.618]]:
+    A?[[.486,.612],[.629,.826],[.852,.961],[.962,.913],[.988,.756],[.873,.639],[.606,.563]]:
+    [[.665,.612],[.78,.901],[.921,.976],[.974,.859],[.965,.662],[.709,.579]];
+   insert('lamp',half(lens),'dark',.013);wrap(s,lens);
+   if(E)insert('lamp',half([[.453,.806],[.679,.876],[.596,.586],[.524,.572]]),'dark',.014);
+   const guides=a3?[[.516,.813],[.681,.83],[.894,.881],[.912,.713],[.773,.72],[.612,.661]]:
+     a5?[[.539,.64],[.664,.699],[.815,.688],[.926,.74]]:
+     ford?[[.539,.741],[.65,.824],[.927,.924]]:
+     A?[[.563,.645],[.656,.795],[.83,.898],[.899,.867],[.917,.765]]:
+     [[.712,.646],[.803,.653],[.917,.709]];
+   if(E)line('led',[[.505,.784],[.537,.638],[.582,.638]],.006);
+   if(a5){
+    for(let i=0;i<15;i++){
+     const t=i/14;
+     ell('led',...map(s*(.55+.376*t),.652+.084*t+.015*sin(2*PI*t),.05),.007,.008,.008)
+    }
+   }else line('led',guides,.009,.049);
+   const cores=a3?[.66,.758,.817,.787]:a5?[.622,.769,.812,.811]:ford?[.656,.732,.801,.789]:A?[.694,.711,.824,.777]:[.568,.708,.824,.765];
+   for(let i=0;i<=2;i+=2){
+    const z=cores[i]*s,y=cores[i+1],r=E?.043:i?.04:.032;
+    ell('black',...map(z,y,.028),.014,r*1.17,r*1.17);
+    emblem(z,y,r,'metal',.041);
+    ell('led',...map(z,y,.045),.009,.017,.017)
+   }
+   const vent=a3?[[.488,.31],[.891,.368],[.934,.166],[.624,.14]]:
+    a5?[[.481,.309],[.894,.407],[.943,.319],[.917,.154],[.553,.112]]:
+    ford?[[.539,.316],[.88,.419],[.912,.205],[.611,.191]]:
+    A?[[.438,.344],[.611,.426],[.896,.459],[.948,.259],[.819,.117],[.592,.139]]:
+    [[.506,.106],[.624,.28],[.905,.39],[.953,.169],[.908,.122]];
+   insert('black',half(vent),'iron',.012);
+   for(let j=0;j<2;j++)line('rim',[[.623,.191+j*.052],[.876,.239+j*.056]],.006);
+   if(a5||a3||ford){
+    const z=s*(ford?.787:.812),y=ford?.305:a3?.266:.271;
+    emblem(z,y,a5?.048:.031,'metal',.035);
+    ell('lamp',...map(z,y,.028),.013,.028,.028)
+   }
+   if(E||A)line('led',E?[[.636,.187],[.866,.271]]:[[.637,.271],[.872,.325]],.009,.04)
+  }else{
+   const rear=a3?[[.453,.687],[.508,.815],[.758,.854],[.994,.904],[.98,.666],[.878,.631],[.696,.651]]:
+    a5?[[.371,.789],[.455,.829],[.845,.858],[.981,.819],[.955,.631],[.698,.603],[.544,.655]]:
+    ford?[[.72,.785],[.801,.963],[.947,.988],[.995,.87],[.989,.647],[.785,.66]]:
+    A?[[.59,.817],[.681,.895],[.883,.914],[.975,.831],[.989,.664],[.91,.598],[.694,.589]]:
+    [[.341,.776],[.832,.857],[.965,.824],[.999,.654],[.881,.556],[.496,.558]];
+   insert('ruby',half(rear),'dark',.016);wrap(s,rear);
+   const bars=a3?[[[.52,.724],[.685,.777],[.921,.819],[.921,.712],[.85,.678],[.728,.695]]]:
+    a5?[[[.427,.777],[.855,.807],[.905,.769],[.889,.68],[.711,.659],[.559,.702]]]:
+    ford?[[[.764,.78],[.834,.896],[.924,.879],[.954,.816]],[[.814,.708],[.941,.708]]]:
+    A?[[[.651,.803],[.74,.839],[.87,.841],[.918,.782],[.908,.687],[.841,.65],[.731,.654]],[[.689,.769],[.856,.775]]]:
+    [[[.43,.753],[.849,.799],[.935,.753]],[[.497,.617],[.868,.624],[.953,.702]]];
+   for(let p of bars)line('red',p,.01,.04);
+   if(ford||E||A)line('metal',E?[[.467,.69],[.915,.712]]:A?[[.696,.709],[.862,.718]]:[[.798,.758],[.951,.769]],.012);
+   if(a3||E)line('dark',a3?[[.735,.84],[.741,.65]]:[[.486,.79],[.57,.553]],.004,.055);
+   line('ruby',ford?[[.797,.217],[.897,.214]]:[[.699,.235],[.909,.263]],.012);
+   if(ref.single&&s>0)continue;
+   for(const z of ref.tip)outlet(patch,s*z*W,L+.026,floor+.008,ref.oval)
+  }
+ }
+}
+function outlet(patch,z,L,floor,square=false){
+ const {sin,cos,PI}=Math,rx=square?.105:.043,ry=square?.039:.04;
+ const arc=v=>square?Math.sign(v)*Math.abs(v)**.58:v;
+ const point=(u,k,d)=>[-L-.017+d,floor+.095+ry*k*arc(sin(2*PI*u)),z+rx*k*arc(cos(2*PI*u))];
+ patch('black',24,2,(u,v)=>point(u,v,.02));
+ patch('chrome',24,3,(u,v)=>point(u,.86+.18*v,.016-.014*sin(PI*v)));
+ patch('iron',24,1,(u,v)=>point(u,1.04,.016+.092*v))
+}
+
 function ends(key,tools){
+ if(bodies[key].wing)return coachwork(key,tools);
  const {dir,insert,stripe,patch,map,wrap,ell,both,seq,emblem,W,L,floor}=tools;
  const leon=key==='leon-5f',c=key==='c-w205',e=key==='e-w213',a4=key==='a4-b8',a6=key==='a6-c7',bm=key==='1-f20';
  const mercedes=c||e,audi=a4||a6,front=dir===1;
@@ -189,17 +365,7 @@ function ends(key,tools){
    if(audi||bm||leon)line('dark',[[tailWidth,.818],[tailWidth-.017,.638]],.004,.044);
    line('ruby',[[.682,.282],[.903,.31]],.011);
    if((bm||leon||a4)&&s>0)continue;
-   for(const z of tip){
-    const square=mercedes||a6,rx=square?.105:.043,ry=square?.039:.04;
-    const point=(u,k,d)=>{
-     const x=-L-.017+d,y=floor+.095;
-     const arc=v=>square?Math.sign(v)*Math.abs(v)**.58:v;
-     return [x,y+ry*k*arc(sin(2*PI*u)),s*z*W+rx*k*arc(cos(2*PI*u))]
-    };
-    patch('black',24,2,(u,v)=>point(u,v,.02));
-    patch('chrome',24,3,(u,v)=>point(u,.86+.18*v,.016-.014*sin(PI*v)));
-    patch('iron',24,1,(u,v)=>point(u,1.04,.016+.092*v))
-   }
+   for(const z of tip)outlet(patch,s*z*W,L,floor,mercedes||a6)
   }
  }
 }

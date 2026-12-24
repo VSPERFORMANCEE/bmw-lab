@@ -147,7 +147,8 @@ function raceMesh(file){
  // Keep a few recent starting grids when browsing on a phone.
  if(meshRequests.size>=12)meshRequests.delete(meshRequests.keys().next().value);
  {
-  const request=fetch(file+'?body=3').then(res=>{
+  const changed=/^(?:a3-8v|a5-8t|focus-3|a-w176|e-w212a|bmw-gt)\.bin$/.test(file);
+  const request=fetch(file+(changed?'?body=4':'?body=3')).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{
@@ -180,17 +181,19 @@ function raceBody(ctx,data,color){
   led:white,metal,disc:phong(0x23252e,23,.06),rim:phong(0x606a79,57,.15),tire,red,ruby:phong(0x960015,60,.045),
   lamp:phong(0x243248,76,.32),plate:solid(0x0c1421)};
  const cabin=data.studio&&data.chunks.some(c=>c.key==='pane');
- if(cabin){
+ if(cabin||data.plateName){
   const badge=tex(512,108,(g,W,H)=>{
    g.fillStyle='#0a111c';g.fillRect(0,0,W,H);
    g.strokeStyle='#aab4c3';g.lineWidth=5;g.strokeRect(2,2,W-4,H-4);
    g.fillStyle='#e50921';g.fillRect(10,10,153,88);
    g.font='italic 1000 58px Arial';g.fillStyle='#fff';g.fillText('VSP',23,75);
-   const name=data.title.split(' ').slice(1).join(' ').replace(' Class','');
+   const name=data.plateName||data.title.split(' ').slice(1).join(' ').replace(' Class','');
    g.textAlign='center';g.font='bold 59px Arial';g.fillText(name.toUpperCase(),334,75,305)
   });
   mats.plate=new T.MeshBasicMaterial({map:badge,side:T.DoubleSide});
   mats.plate.userData.ownMap=true;
+ }
+ if(cabin){
   mats.blue=solid(0x1589dd);
   mats.trim=new T.MeshPhongMaterial({color:0x303443,specular:0x383947,shininess:13,side:T.DoubleSide});
   const pane=mats.pane=enamel(T,0x243650,true,ctx.edge,.45);
@@ -202,7 +205,7 @@ function raceBody(ctx,data,color){
   const centered=rotating&&(hub.x||hub.y);
   g.setAttribute('position',new T.BufferAttribute(centered?positions.slice():positions,3));
   g.setAttribute('normal',new T.BufferAttribute(normals,3,true));
-  if(key==='plate'&&cabin){
+  if(key==='plate'&&(cabin||data.plateName)){
    const uv=new Float32Array(positions.length/3*2);
    for(let i=0;i<uv.length;i+=8)uv.set([0,0,1,0,0,1,1,1],i);
    g.setAttribute('uv',new T.BufferAttribute(uv,2))
@@ -222,7 +225,7 @@ function raceBody(ctx,data,color){
   // Separate axles share geometry. Brake calipers stay fixed in the wheel arches.
   for(const s of [-1,1]){
    const z=s*(hub.z-(data.studio?.067:.072));
-   if(!cabin)for(const x of axles){
+   if(!cabin&&!data.plateName)for(const x of axles){
     mesh(car,new T.CylinderGeometry(R*.563,R*.563,.021,40),mats.disc,x,R,z).rotation.x=Math.PI/2;
     if(!data.chunks.some(c=>c.key==='red*'))box(car,red,x-R*.417,R+.02,z+s*.021,R*.165,R*.39,.022).rotation.z=-.127
    }

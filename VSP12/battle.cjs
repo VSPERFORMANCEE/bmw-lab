@@ -53,7 +53,8 @@ for(const [file,{model:label,ids,trims={},studio:original=false}] of Object.entr
  const shape=studio.designs[name]?.[2]||knownTypes[name];
  if(!shape)throw Error('Missing race body type '+name);
  bodyTypes[file]=({compact:'hatch',cross:'suv',fast:'suv',mid:'coupe',roadster:'coupe',mpv:'van'})[shape]||shape;
- const bytes=original?studio.build(name):fs.readFileSync(path.join(__dirname,file));
+ const asset=original?studio.build(name):fs.readFileSync(path.join(__dirname,file));
+ const bytes=name==='bmw-gt'?require('./race-f34.cjs')(asset,studio):asset;
  assets.set(file,bytes);
  const size=bytes.readUInt32LE(0),meta=JSON.parse(bytes.toString('utf8',4,4+size));
  if(!meta.author||!meta.title||!!meta.studio!==original)throw Error('Missing author '+file);

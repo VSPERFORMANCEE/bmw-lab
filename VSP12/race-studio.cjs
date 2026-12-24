@@ -166,7 +166,10 @@ function build(key){
   const fold=(mb?.019:.012)*exp(-((shoulder+.016)**2)/.0023)-.007*exp(-((shoulder-.059)**2)/.003);
   const stamping=ref?reference.section(stations,ref.shoulder,x)*smooth((y-floor)/.48)
     +.016*exp(-(((y-floor-.126-(mb?.159:seat?.101:.047)*clamp(-x/L+.3))/.061)**2))*midDoor:0;
-  return W-taper(x,y)+lip+swell+midDoor*(fold-flute)+stamping
+  // W176 rising lower crease and W212 rear arch relief.
+  const contour=key==='a-w176'?.016*exp(-((y-.352-.407*clamp((.36-x)/1.61)**1.64)**2)/.0038)*midDoor:
+   key==='e-w212a'?.019*exp(-(((x-axles[1])/.676)**2)-((y-.839)**2)/.004):0;
+  return W-taper(x,y)+lip+swell+midDoor*(fold-flute)+stamping+contour
  };
  const flank=(x,y,s,d=0)=>[x,y,s*(skin(x,y)+d)];
  const sill=x=>dist(x)<cut?R+sqrt(max(0,cut*cut-dist(x)**2)):floor;
@@ -378,7 +381,7 @@ function build(key){
    // Anchor the roof spoiler on the header instead of hovering above the windscreen.
    const lip=(u,v)=>{
     const z=2*u-1,p=lid(rh,z);
-    return [rh+.084-(seat?.281:.254)*v,p[1]+.002+.027*sin(v*PI*.75),p[2]*(1+.035*v)]
+    return [rh+.084-(ref.lip??(seat?.281:.254))*v,p[1]+.002+(ref.lip?.011:.027)*sin(v*PI*.75),p[2]*(1+.035*v)]
    };
    patch('paint',28,6,lip);
    patch('dark',28,4,(u,v)=>{const a=lip(u,1);a[1]-=.021*v;return a});
@@ -428,7 +431,7 @@ function build(key){
   patch('pane',44,19,(u,v)=>windowAt(u,v,0));
   patch('paint',44,4,(u,v)=>{let p=cabin(u,0);return blend(flank(p[0],edge(p[0],1),s),p,v)});
   const pillars=[[bp,coupe?.045:.107,'black']];
-  if(!coupe&&!cooper&&!(ref&&(bm||seat)))pillars.push([axles[1]+(tall||estate||van?.36:.249),tall||estate||van?.077:.019,'black']);
+  if(!coupe&&!cooper&&!(ref&&(bm||seat||key==='a-w176')))pillars.push([axles[1]+(tall||estate||van?.36:.249),tall||estate||van?.077:.019,'black']);
   for(const [x,w,mat] of pillars){
    const panel=(t,v)=>{
     let a=windowAt(0,v),b=windowAt(1,v);
@@ -514,9 +517,14 @@ function build(key){
     if(ref){
      const y0=mix(y,frontEnd?.869:seat?.826:.762,frontEnd?.29:.12);
      if(t<=0)return map(s*mix(z,1,1+t),mix(y,y0,1+t),.014+d);
-     const a=map(s,y0,.014),x=start-dir*t*(frontEnd?(bm?.142:.106):(seat?.184:mb?.172:.243));
-     const endY=edge(x,1)-(frontEnd?.028:seat?.076:mb?.116:.14);
-     const q=mix(a[1],endY,t*t)+.017*sin(PI*t);
+     const a=map(s,y0,.014),x=start-dir*t*(ref.wing?.[frontEnd?0:1]??(frontEnd?(bm?.142:.106):(seat?.184:mb?.172:.243)));
+     const endY=edge(x,1)-(ref.wing?.[frontEnd?2:3]??(frontEnd?.028:seat?.076:mb?.116:.14));
+     if(key==='focus-3'&&!frontEnd){
+      // Long, hooked outer reflector above the rear wheel.
+      const k=t**3,y=mix(a[1],endY,k)+.032*sin(PI*t)*(v-.15);
+      const p=flank(x,y,s,(.008+d)*smooth(t/.36));p[0]-=(.014+d)*(1-t);return p
+     }
+     const q=mix(a[1],endY,t*t)+(ref.wing?.006:.017)*sin(PI*t);
      const p=flank(x,q,s,(.008+d)*smooth(t/.36));
      p[0]+=dir*(.014+d)*(1-t);return p
     }
@@ -891,7 +899,7 @@ function build(key){
    if(frontEnd)insert('metal',[[0,.725],[-.045,.793],[-.045,.851],[.045,.851],[.045,.793]],'iron',.039);
    else for(let j=-3;j<=3;j++)stripe('metal',[[j*.05,.689],[j*.05,.721]],.011,.036)
   }else if(ford||land||jag){
-   const y=frontEnd?(land?.731:.695):.767;
+   const y=frontEnd?(key==='focus-3'?.922:land?.731:.695):.767;
    const z=land?.31:0;
    ell('metal',...map(z,y,.034),.017,.04,.084);
    ell('iron',...map(z,y,.047),.013,.032,.069)
