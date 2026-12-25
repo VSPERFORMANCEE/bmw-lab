@@ -153,12 +153,13 @@ function raceMesh(file){
   const trim=/^(?:gla-x156|cayenne-958|glc-[xc]253|tiguan-1|c-w204)(?:-fl)?(?:-45|-43|-63|-turbo|-gts)?\.bin$/.test(file);
   const collection=/^(?:a5-f5|q5-8r|a8-d4|panamera-970|zafira-c|saab-93|x5-g05|golf6|5-f10|kuga-2|giulia-952|cls-c218|x1-f48|jetta-6|polo-5|a1-8x|q5-fy|3-e90|panamera-971|grand-wk2)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const touring=/^(?:vsp-31|range-l405|vsp-1910|vsp-233|5-e60|5-g30|vsp-1987|mini-f56|vsp-2176|vsp-2306|vsp-2379|passat-b6|passat-b8|vsp-2932|vsp-3146|vsp-269|vsp-1452|clio-4|vsp-2536|vsp-2688)(?:-[a-z0-9-]+)?\.bin$/.test(file);
+  const sculpt=/^(?:vsp-2547|vsp-2591|vsp-2611|vsp-2903|polo-6|vsp-3049|a1-gb|a8-d3|a8-d5|vsp-343|vsp-352|vsp-408|vsp-464|2-g42|vsp-653|7-e65|vsp-714|vsp-896|vsp-900|vsp-941|focus-4|kuga-1|vsp-1082|vsp-1134|vsp-1138|vsp-1154|vsp-1163|vsp-1181|vsp-1289|vsp-1315|vsp-1324|vsp-1424|vsp-1469|a-w169|vsp-1524|vsp-1752|vsp-1900|vsp-1968|vsp-2009|vsp-2053|vsp-2093|vsp-2108|vsp-2140|vsp-2255|vsp-2259|vsp-2295|vsp-2299|vsp-2605|vsp-2632|vsp-2650)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const shapes=/^(?:golf8|multivan-t5|vsp-2961|2-f44|x6-f16|vsp-1175|vsp-1336|vsp-1347|vsp-1399|vsp-1442|vsp-1518|vsp-1602|cls-c257|vsp-1761|gle-w167|vsp-1904|sl-r230|vsp-1972|vsp-1978|vsp-2047|vsp-2057|cayenne-957|vsp-2371|octavia-a8|vsp-2638|vsp-2746|touareg-3|vsp-3036|tt-8s|x3-e83|vsp-886|vsp-977|vsp-1158|vsp-1215|vsp-1248|vsp-1256|grand-wk|vsp-1319|vsp-1434|vsp-1464|b-w247|vsp-1756|vsp-1873|vsp-1878|vsp-1954|vsp-2084|vsp-2144|zafira-b|vsp-2233|vsp-2478)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const exteriors=/^(?:mondeo4|vsp-1199|xf-x260|vsp-1264|vsp-1372|cls-c219|vsp-1792|vsp-1849|vsp-1959|vsp-2002|mini-r56|country-r60|vsp-2075|vsp-2238|cayenne-9y|clio-3|vsp-2407|vsp-2486|caddy-3|caravelle-t5)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const coachwork=/^(?:vsp-1416|cla-c118|gla-h247|ml-w166|country-f60|astra-k|vsp-2188|vsp-2414|fabia-2|fabia-3|jetta-5|vsp-2826|vsp-3028|1-e87|1-f40|4-g22|vsp-657|vsp-758|x6-e71|vsp-877)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const signature=/^(?:vsp-3123|vsp-3135|vsp-1|a6-c6|x1-e84|x4-g02|a-w177|vsp-1639|e-w211|vsp-1864|ml-w164|sl-r231|superb-2|vsp-2679|vsp-2702|passat-b7|touareg-1|vsp-451|x4-f26|xf-x250)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const dynamic=/^(?:caddy-4|vsp-2946|a3-8p|a6-c8|vsp-280|vsp-324|tt-8j|3-g20|7-g11|x3-f25|x3-g01|x5-e70|x6-g06|mondeo5|vsp-1235|gle-w166|octavia-a5|superb-3|caravelle-t6|multivan-t6)(?:-[a-z0-9-]+)?\.bin$/.test(file);
-  const request=fetch(file+'?body='+(shapes?14:exteriors?13:coachwork?12:signature?11:dynamic?10:touring?9:collection?8:trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
+  const request=fetch(file+'?body='+(sculpt?15:shapes?14:exteriors?13:coachwork?12:signature?11:dynamic?10:touring?9:collection?8:trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{
