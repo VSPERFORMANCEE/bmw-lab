@@ -153,6 +153,7 @@ function raceMesh(file){
   const trim=/^(?:gla-x156|cayenne-958|glc-[xc]253|tiguan-1|c-w204)(?:-fl)?(?:-45|-43|-63|-turbo|-gts)?\.bin$/.test(file);
   const collection=/^(?:a5-f5|q5-8r|a8-d4|panamera-970|zafira-c|saab-93|x5-g05|golf6|5-f10|kuga-2|giulia-952|cls-c218|x1-f48|jetta-6|polo-5|a1-8x|q5-fy|3-e90|panamera-971|grand-wk2)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const touring=/^(?:vsp-31|range-l405|vsp-1910|vsp-233|5-e60|5-g30|vsp-1987|mini-f56|vsp-2176|vsp-2306|vsp-2379|passat-b6|passat-b8|vsp-2932|vsp-3146|vsp-269|vsp-1452|clio-4|vsp-2536|vsp-2688)(?:-[a-z0-9-]+)?\.bin$/.test(file);
+  const clubsport=/^(?:vsp-437|vsp-2246|vsp-2263|vsp-359|vsp-360|vsp-365|vsp-366|vsp-367|vsp-368|vsp-370|vsp-378|vsp-379|vsp-402|vsp-406|vsp-407|vsp-436|vsp-506|vsp-708|vsp-709|vsp-713|vsp-718|vsp-719|vsp-726|vsp-727|vsp-870|vsp-871|vsp-894|vsp-2245)(?:-[a-z0-9]+)?\.bin$/.test(file);
   const apex=/^(?:vsp-2252|vsp-2303|vsp-29|vsp-362|vsp-381|vsp-386|vsp-391|vsp-394|vsp-396|vsp-398|vsp-400|vsp-412|vsp-414|vsp-416|vsp-433|5-g60|vsp-703|vsp-731|x1-u11|x3-g45|vsp-792|vsp-811|vsp-875|vsp-884|vsp-10|vsp-361|vsp-364|vsp-380|vsp-393|vsp-435)(?:-[a-z0-9]+)?\.bin$/.test(file);
   const contours=/^(?:vsp-2656|vsp-2663|vsp-2670|vsp-2957|vsp-3042|vsp-3158|vsp-26|vsp-356|vsp-371|vsp-383|vsp-388|vsp-403|vsp-444|vsp-461|vsp-650|7-g70|vsp-700|vsp-723|vsp-728|vsp-872|vsp-891|vsp-1069|vsp-1072|vsp-1086|vsp-1093|vsp-1108|vsp-1112|vsp-1121|vsp-1144|vsp-1151|vsp-1168|vsp-1171|vsp-1195|vsp-1245|vsp-1253|vsp-1261|vsp-1312|vsp-1353|range-l322|vsp-1379|vsp-1428|vsp-1431|vsp-1439|vsp-1449|b-w245|vsp-1599|vsp-1636|vsp-1984|vsp-1999|vsp-2071)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const sculpt=/^(?:vsp-2547|vsp-2591|vsp-2611|vsp-2903|polo-6|vsp-3049|a1-gb|a8-d3|a8-d5|vsp-343|vsp-352|vsp-408|vsp-464|2-g42|vsp-653|7-e65|vsp-714|vsp-896|vsp-900|vsp-941|focus-4|kuga-1|vsp-1082|vsp-1134|vsp-1138|vsp-1154|vsp-1163|vsp-1181|vsp-1289|vsp-1315|vsp-1324|vsp-1424|vsp-1469|a-w169|vsp-1524|vsp-1752|vsp-1900|vsp-1968|vsp-2009|vsp-2053|vsp-2093|vsp-2108|vsp-2140|vsp-2255|vsp-2259|vsp-2295|vsp-2299|vsp-2605|vsp-2632|vsp-2650)(?:-[a-z0-9-]+)?\.bin$/.test(file);
@@ -161,7 +162,7 @@ function raceMesh(file){
   const coachwork=/^(?:vsp-1416|cla-c118|gla-h247|ml-w166|country-f60|astra-k|vsp-2188|vsp-2414|fabia-2|fabia-3|jetta-5|vsp-2826|vsp-3028|1-e87|1-f40|4-g22|vsp-657|vsp-758|x6-e71|vsp-877)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const signature=/^(?:vsp-3123|vsp-3135|vsp-1|a6-c6|x1-e84|x4-g02|a-w177|vsp-1639|e-w211|vsp-1864|ml-w164|sl-r231|superb-2|vsp-2679|vsp-2702|passat-b7|touareg-1|vsp-451|x4-f26|xf-x250)(?:-[a-z0-9-]+)?\.bin$/.test(file);
   const dynamic=/^(?:caddy-4|vsp-2946|a3-8p|a6-c8|vsp-280|vsp-324|tt-8j|3-g20|7-g11|x3-f25|x3-g01|x5-e70|x6-g06|mondeo5|vsp-1235|gle-w166|octavia-a5|superb-3|caravelle-t6|multivan-t6)(?:-[a-z0-9-]+)?\.bin$/.test(file);
-  const request=fetch(file+'?body='+(apex?17:contours?16:sculpt?15:shapes?14:exteriors?13:coachwork?12:signature?11:dynamic?10:touring?9:collection?8:trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
+  const request=fetch(file+'?body='+(clubsport?18:apex?17:contours?16:sculpt?15:shapes?14:exteriors?13:coachwork?12:signature?11:dynamic?10:touring?9:collection?8:trim?7:revised?6:restyled?5:changed?4:3)).then(res=>{
    if(!res.ok)throw Error('HTTP '+res.status);
    return res.arrayBuffer()
   }).then(bytes=>{
@@ -193,7 +194,7 @@ function raceBody(ctx,data,color){
  const mats={paint:enamel(T,color,false,ctx.edge),glass,dark:carbon,iron,black:solid(0x060811),chrome:phong(0xd2d8e6,86,.31),
   led:white,metal,disc:phong(0x23252e,23,.06),rim:phong(0x606a79,57,.15),tire,red,ruby:phong(0x960015,60,.045),
   lamp:phong(0x243248,76,.32),plate:solid(0x0c1421)};
- if(data.chunks.some(c=>c.key==='bronze'))mats.bronze=phong(0xc39553,74,.24);
+ if(data.chunks.some(c=>c.key==='bronze'||c.key==='bronze*'))mats.bronze=phong(0xc39553,74,.24);
  const cabin=data.studio&&data.chunks.some(c=>c.key==='pane');
  if(cabin||data.plateName){
   const badge=tex(512,108,(g,W,H)=>{
