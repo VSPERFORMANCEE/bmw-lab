@@ -68,7 +68,19 @@ for(const brand of brands)$('brand').add(new Option(brand,brand));
 const norm=s=>s.toLowerCase().replaceAll('š','s').replace(/[^a-zа-яё0-9]/g,'');
 const aliases={BMW:'бмв',Audi:'ауди',Volkswagen:'фольксваген фольц ваг',Mercedes:'мерседес',Toyota:'тойота','Škoda':'шкода',Porsche:'порше',Kia:'киа',Hyundai:'хендай хундай',Ford:'форд',Nissan:'ниссан',Volvo:'вольво',Lexus:'лексус',Mazda:'мазда',Haval:'хавал хавейл',Geely:'джили',Chery:'чери',Mitsubishi:'митсубиси',Tank:'танк'};
 const byId=new Map(cars.map(c=>[c.id,c]));
-for(const c of cars)c.search=[c.model+' '+(c.gen||''),c.engine,c.years,c.hp,c.tuned,aliases[c.brand]||''].map(v=>norm(String(v))).join(' ');
+for(const c of cars){
+ c.nameKey=norm(c.model.slice(c.brand.length));
+ c.search=[c.model+' '+(c.gen||''),c.engine,c.years,c.hp,c.tuned,aliases[c.brand]||''].map(v=>norm(String(v))).join(' ');
+}
+// Match the model before a trim or engine that merely contains the same letters.
+function rank(c,query){
+ const terms=query.filter(t=>norm(c.brand)!==t&&!(aliases[c.brand]||'').split(' ').includes(t));
+ const phrase=terms.join('');
+ if(phrase===c.nameKey||phrase===norm(c.model))return 0;
+ if(terms.includes(c.nameKey))return 1;
+ if(terms.some(t=>c.nameKey.startsWith(t)))return 2;
+ return 3
+}
 const footer=document.querySelector('footer');
 const state=history.state||{};
 const selected=new Set((state.ids||[]).filter(id=>byId.has(id)).slice(0,4));
@@ -118,8 +130,14 @@ function more(from){
 }
 function draw(){
  const brand=$('brand').value,recent=$('batch').value;
- const q=$('q').value.trim().replace(/\b(rs|sq|m|q|s|x|a)\s+(?=\d\b)/gi,'$1').split(/\s+/).map(norm).filter(Boolean);
+ const q=$('q').value.trim().toLowerCase().replace(/(^|\s)([махсевк])(?=\s*\d)/g,(_,space,s)=>space+'maxcebk'['махсевк'.indexOf(s)])
+   .replace(/\b(rs|sq|m|q|s|x|a)\s+(?=\d\b)/gi,'$1').split(/\s+/).map(norm).filter(Boolean);
  results=cars.filter(c=>(!brand||brand===c.brand)&&(!recent||c.recent)&&q.every(t=>c.search.includes(t)));
+ if(q.length){
+  const groups=[[],[],[],[]];
+  for(const c of results)groups[rank(c,q)].push(c);
+  results=groups.flat();
+ }
  $('count').textContent='Найдено '+results.length.toLocaleString('ru')+' из '+cars.length.toLocaleString('ru');
  $('reset').hidden=!brand&&!recent&&!$('q').value;
  $('list').replaceChildren();more(0);
