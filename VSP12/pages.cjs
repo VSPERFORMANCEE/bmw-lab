@@ -13,6 +13,20 @@ for (const args of [
 ]) execFileSync(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
 
 fs.mkdirSync(path.join(dest, '3D'), {recursive: true});
+// Rebuild the race selector from the same vehicles and IDs as Battle.
+const series17 = new Set(Object.keys(require('./race-catalogue.cjs').bodies));
+const models = new Map(Object.entries(require('./race-catalog.json'))
+  .flatMap(([file, car]) => car.ids.map(id => [id, file.slice(0, -4)])));
+const fleet = require('./cars.json').map(({id, brand, name, gen, years, engine, values, url, photo}) => {
+  assert(models.has(id) && values[1] && /^https:\/\/vsperformance\.ru\//.test(url), 'Fleet entry ' + id);
+  const model = name.startsWith(brand + ' ') ? name : brand + ' ' + name;
+  return {id, brand, model, gen, years, engine, hp: values[0][0], tuned: values[1][0],
+    url, photo, recent: series17.has(models.get(id))};
+}).sort((a,b) => a.model.localeCompare(b.model, 'ru', {numeric:true}) ||
+  a.years.localeCompare(b.years) || a.hp - b.hp);
+const selector = fs.readFileSync(path.join(__dirname, 'fleet.html'), 'utf8')
+  .replace('@@FLEET@@', () => JSON.stringify(fleet).replaceAll('<', '\\u003c'));
+fs.writeFileSync(path.join(dest, 'Fleet.html'), selector);
 for (const page of ['VSP12/index.html','VSP12/Audi.html','VSP12/Battle.html',...require('./cars.json').map(c=>'VSP12/'+c.slug+'.html'), 'VSP12/Motors.html', 'EA888/EA888.html']) {
   const src = path.join(out, page);
   assert(!/@@[A-Z]+@@/.test(fs.readFileSync(src, 'utf8')), page);
