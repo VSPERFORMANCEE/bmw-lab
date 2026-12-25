@@ -36,6 +36,7 @@ require('./race-sculpt.cjs').register(designs);
 require('./race-contours.cjs').register(designs);
 require('./race-apex.cjs').register(designs);
 require('./race-clubsport.cjs').register(designs);
+require('./race-catalogue.cjs').register(designs);
 for(const [id,design] of Object.entries(designs))profiles[id]=dimensions(design);
 const {cos,sin,PI,abs,max,min,sqrt,exp}=Math, tau=2*PI;
 const mix=(a,b,t)=>a+(b-a)*t,clamp=x=>max(0,min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
@@ -145,13 +146,14 @@ const reference=require('./race-reference.cjs');
 function build(key){
  const ref=reference.bodies[key],base=ref?.base;
  const fleet=ref?.fleet,fid=ref?.id,p992=fid==='992',gtr=fid==='AMGGT'&&ref.trim==='r';
+ const catalogue=ref?.catalog;
  const clubsport=ref?.clubsport,openM=fid==='Z4E85';
- const series13=ref?.series13,boxster=openM||ref?.box||fid==='B981'||fid==='B982',aventador=fid==='AV',r8=fid==='R8';
- const series14=ref?.series14,cs=fid==='F90'&&ref.trim==='cs',doubleCab=fid==='W470';
+ const series13=ref?.series13,boxster=catalogue&&ref.kit==='open'||openM||ref?.box||fid==='B981'||fid==='B982',aventador=fid==='AV',r8=fid==='R8';
+ const series14=ref?.series14,cs=fid==='F90'&&ref.trim==='cs',doubleCab=catalogue&&ref.bed||fid==='W470';
  const apex=ref?.apex,i8=apex&&fid==='I8',ttRS=apex&&!clubsport&&fid.startsWith('TT');
- const roofBlack=clubsport&&(ref.weissach||['M3G80','M4G82','M5G90','M3E92','M6E63','S18X'].includes(fid))||apex&&['I8','F92','G09','4C'].includes(fid)||series14&&['F90','M6','AT2','J7','F7','TCROSS'].includes(fid);
+ const roofBlack=catalogue&&ref.roofBlack||clubsport&&(ref.weissach||['M3G80','M4G82','M5G90','M3E92','M6E63','S18X'].includes(fid))||apex&&['I8','F92','G09','4C'].includes(fid)||series14&&['F90','M6','AT2','J7','F7','TCROSS'].includes(fid);
  const singleDoor=fid==='JK'||fid==='R55'||fid==='COR';
- const cargo=fid==='SPRINTER'||fid==='W906'||fid==='CITAN',swept=clubsport&&['X6E71','X6F86','RS74K','RSQ84M','RS58T','M4G82'].includes(fid)||apex&&['F98','SQ8','S74G','S74K','S5F5','4C','987','I8','G09'].includes(fid)||series14&&['F96','X150','GIU','LEV','G15','FX','MD','I40','BL','JOL','AT2','F7'].includes(fid)||series13&&['R8','AV','X290','C981','C982','R58','Q8','VZ'].includes(fid)||fid==='F16'||fid==='CLS'||fid==='AMGGT'||fid==='STINGER'||fid==='8S'||p992;
+ const cargo=fid==='SPRINTER'||fid==='W906'||fid==='CITAN',swept=catalogue&&ref.swept||clubsport&&['X6E71','X6F86','RS74K','RSQ84M','RS58T','M4G82'].includes(fid)||apex&&['F98','SQ8','S74G','S74K','S5F5','4C','987','I8','G09'].includes(fid)||series14&&['F96','X150','GIU','LEV','G15','FX','MD','I40','BL','JOL','AT2','F7'].includes(fid)||series13&&['R8','AV','X290','C981','C982','R58','Q8','VZ'].includes(fid)||fid==='F16'||fid==='CLS'||fid==='AMGGT'||fid==='STINGER'||fid==='8S'||p992;
  const spare=fid==='KJ'||fid==='ECO'&&!ref.late,hardtop=fid==='SL'||fid==='Z4'||fid==='EOS';
  const newBody=ref?.series11||fleet,pajero=base==='vsp-2075',p997=base==='vsp-2238'||p992||ref?.gt,turbo997=p997&&ref.trim.startsWith('turbo');
  const slk=base==='vsp-1959'||fid==='SLC',evo=base==='vsp-1372',kodiaq=base==='vsp-2486'||fid==='KAMIQ',club=fid==='R55'||base==='vsp-2002',coupeGT=key==='cayenne-9y-gt';
@@ -160,7 +162,7 @@ function build(key){
  const signature=ref?.signature,x4=base==='x4-g02'||base==='x4-f26',clk=base==='vsp-1639',sl=base==='sl-r231',eClass=base==='e-w211';
  const vEstate=base==='vsp-3123',vHigh=base==='vsp-3135'||fid==='C30'||fid==='XC90',b7=base==='passat-b7';
  const dynamic=ref?.dynamic,tt8=clubsport&&fid.startsWith("TTS")||ttRS||base==='tt-8j',xj=base==='vsp-1235',x6=base==='x6-g06';
- const t6=base==='caravelle-t6'||base==='multivan-t6',multi=fid==='T5'||fid==='V'||fid==='VIANO'||base==='multivan-t6'||base==='caravelle-t5',sharan=base==='vsp-2946',sliding=fleet&&['T5','KANGOO','SPRINTER','W906','V','VIANO','CITAN'].includes(fid)||t6||sharan||base==='caravelle-t5'||base==='caddy-3'||base==='caddy-4';
+ const t6=base==='caravelle-t6'||base==='multivan-t6',multi=fid==='T5'||fid==='V'||fid==='VIANO'||base==='multivan-t6'||base==='caravelle-t5',sharan=base==='vsp-2946',sliding=catalogue&&ref.shape==='van'||fleet&&['T5','KANGOO','SPRINTER','W906','V','VIANO','CITAN'].includes(fid)||t6||sharan||base==='caravelle-t5'||base==='caddy-3'||base==='caddy-4';
  const touring=ref?.touring,xc=base==='vsp-3146',gp=ref?.trim==='gp',rsMegane=key==='vsp-2379-rs';
  const trimBody=ref?.trims!==undefined;
  const gla=base==='gla-x156',glc=base==='glc-x253'||base==='glc-c253',w204=base==='c-w204',cay=base==='cayenne-958',tiguan=base==='tiguan-1';
@@ -173,19 +175,19 @@ function build(key){
  const vw=label?brand==='Volkswagen':key.startsWith('g'),seat=label?brand==='SEAT':key.startsWith('l'),sk=label?brand==='Škoda':key.startsWith('o');
  const mb=brand==='Mercedes',tall=label?['suv','cross','fast','pickup'].includes(shape):bm;
  const pickup=shape==='pickup',roadster=shape==='roadster',short=shape==='compact',mid=shape==='mid';
- const van=shape==='van',estate=shape==='estate',coupe=rsMegane||key==='a1-8x-quattro'||shape==='coupe'||roadster||short||mid,fast=shape==='fast',mpv=shape==='mpv';
+ const van=shape==='van',estate=shape==='estate',coupe=catalogue&&ref.sportWagon||rsMegane||key==='a1-8x-quattro'||shape==='coupe'||roadster||short||mid,fast=shape==='fast',mpv=shape==='mpv';
  const hatch=label?tall&&(!fast||touring)&&!pickup||['hatch','estate','mpv','van','compact'].includes(shape):vw||seat||bm;
  const old=label?year<2012:['a6-c6','a4-b8','x5-e70','golf6','octavia-a5'].includes(key);
  const mini=brand==='MINI',cooper=label==='MINI Cooper',jeep=brand==='Jeep',land=brand==='Land',volvo=brand==='Volvo',ford=brand==='Ford',opel=brand==='Opel',porsche=brand==='Porsche',alfa=brand==='Alfa',jag=brand==='Jaguar',saab=brand==='Saab',clio=brand==='Renault';
  const mazda=brand==='Mazda',cad=brand==='Cadillac',bent=brand==='Bentley',mas=brand==='Maserati',toy=brand==='Toyota',kia=brand==='Kia',hyun=brand==='Hyundai';
  const beetle=label==='Volkswagen Beetle',smart=brand==='Smart',circles=label==='Tank Tank 300'||beetle||bent||label==='Jeep Cherokee'&&code==='KJ'||key==='vsp-1639';
- const offroad=label==='Tank Tank 300'||label==='Tank Tank 500'||label==='BAIC BJ40'||label==='JETOUR T2'||label==='Mercedes G Class'||label==='Jeep Wrangler'||label==='Land Rover Defender';
+ const offroad=catalogue?ref.spare:label==='Tank Tank 300'||label==='Tank Tank 500'||label==='BAIC BJ40'||label==='JETOUR T2'||label==='Mercedes G Class'||label==='Jeep Wrangler'||label==='Land Rover Defender';
  const rs=audi&&/^Audi RS/.test(label),mcar=bm&&/^BMW (M[2-8]|X\dM)/.test(label),amg=label?.startsWith('Mercedes AMG');
- const wing=ttRS||apex&&fid==='987'&&ref.trim==='r'||fid==='X150'&&ref.trim==='rs'||series13&&(['sv','gt4','perf'].includes(ref.trim)||r8&&ref.trim==='plus'||fid==='M4'&&ref.trim==='gts')||/^Porsche 911 GT|^Mitsubishi Lancer Evolution|^Ford Focus RS/.test(label);
+ const wing=catalogue?ref.fixedWing:ttRS||apex&&fid==='987'&&ref.trim==='r'||fid==='X150'&&ref.trim==='rs'||series13&&(['sv','gt4','perf'].includes(ref.trim)||r8&&ref.trim==='plus'||fid==='M4'&&ref.trim==='gts')||/^Porsche 911 GT|^Mitsubishi Lancer Evolution|^Ford Focus RS/.test(label);
  const exotic=brand==='Ferrari'||brand==='McLaren';
  const sport=ref?.performance||wing||exotic||/ OPC$| GTI$| RS$| i30 N$|^BMW 1M|^Mercedes SLS/.test(label)||mid||rs||mcar||amg||audi&&/^Audi (S|TT )/.test(label)||brand==='Cupra'||label==='Kia Stinger'||label==='Ford Focus RS';
  const vGrille=brand==='Nissan'||brand==='Infiniti',shield=brand==='Genesis'||brand==='Lexus',china=['Haval','Geely','JAECOO','Changan','Chery','EXEED','OMODA','Tank','FAW','SOUEAST','GAC','JETOUR','KAIYI','BELGEE','HONGQI','XCITE','WEY','TENET','BAIC','ESTEO','SWM','JAC','LIVAN','DONGFENG','VOLGA'].includes(brand);
- const square=brand==='Tank'||/^JETOUR T|^BAIC BJ|^Haval H[359]|^JAECOO J7/.test(label)||offroad||pickup||label==='Mercedes GLK Class'||van||land||jeep||yeti,longLight=volvo&&hatch;
+ const square=catalogue&&ref.rugged||brand==='Tank'||/^JETOUR T|^BAIC BJ|^Haval H[359]|^JAECOO J7/.test(label)||offroad||pickup||label==='Mercedes GLK Class'||van||land||jeep||yeti,longLight=volvo&&hatch;
  const modern=year>=2019,low=shape==='lift'||coupe;
  const floor=ref?ref.sections[2]:mid?.111:tall?(shape==='cross'?.204:.251):van?.242:low?.148:.162,cut=R+(smart?.023:tall?.069:.041),bf=ref?ref.sections[0]:smart?.117:square?.178:mini?.298:porsche?.356:bm?.248:.245,br=ref?ref.sections[1]:smart?.065:square?.101:hatch?.174:.223;
  const belt=x=>mix(back,front,clamp((x-tail)/(cowl-tail)));
@@ -454,6 +456,58 @@ function build(key){
       for(const [j,color]of ['blue','metal','red'].entries())stroke(color,[gill(.24+j*.075,.21),gill(.297+j*.075,.76)],.006)
      }
      if(ref.gt)for(let j=0;j<2;j++)stroke(ref.trim==='rs40'?'ruby':'iron',seq(31,t=>flank(mix(a,b,t),floor+.176-.054*t+j*.043,s,.021)),j?.005:.017)
+    }
+   }
+   if(catalogue){
+    const {tag,face,kit,track,mc,gt,rugged,bed}=ref;
+    const moulded=rugged||kit==='arches'||kit==='black'&&tall;
+    if(moulded){
+     for(const hub of axles){
+      const mould=(u,v)=>{
+       const angle=u*PI,r=cut+.012+v*(rugged?.065:.037);
+       return flank(hub+r*cos(angle),R+r*sin(angle),s,.012+.038*(1-v))
+      };
+      patch(rugged||kit==='arches'?'iron':'black',44,5,mould);
+      stroke('rim',seq(38,t=>mould(t,.041)),.006);
+      if(['T400','BJ40','T2'].includes(tag))for(let j=1;j<=6;j++)ell('metal',...mould(j/7,.3),.011,.011,.014)
+     }
+    }
+    if(sport||moulded||kit==='chrome'){
+     const sillLine=(u,v)=>flank(mix(a,b,u),floor+.016+v*(.061+(rugged?.013:.083)*(1-u)**5+.04*u**6),s,.029+(rugged?.067:.032)*(1-v));
+     patch(kit==='chrome'?'paint':'iron',30,5,sillLine);
+     stroke(['I30N','GTI','CEEDGT','S1'].includes(tag)?'ruby':rugged||kit==='chrome'?'metal':'rim',seq(30,t=>sillLine(t,.341)),.009)
+    }
+    if(mid||face==='supra'){
+     const slim=tag==='458'||face==='supra',height=Math.min(back-floor-.147,.523);
+     const port=(u,v,d=.02)=>{
+      const dx=mc?(.442+.32*(1-v))*(1-u)**1.44:slim?.158*(1-u):(.296-.128*v)*(1-u);
+      return flank(a+.013+dx+(.174-.132*u)*v,floor+.146+height*(.84*v+.16*u)+.054*u,s,d)
+     };
+     patch('black',21,13,(u,v)=>port(u,v));
+     for(const j of [0,1]){
+      stroke(mc?'iron':'paint',seq(21,t=>port(t,j,.032)),.013);
+      stroke('iron',seq(19,t=>port(j,t,.033)),.009)
+     }
+     if(mc){
+      const blade=(u,v)=>port(u,.119+.147*v+.566*(1-u)**2,.048+.02*v);
+      patch(tag==='570GT'?'paint':'rim',22,4,blade);
+      stroke('paint',seq(23,t=>blade(t,1)),.013)
+     }else if(!slim)stroke('rim',seq(14,t=>port(t,.537,.034)),.012)
+    }
+    if(face==='sls'||face==='inf'||tag==='GT86'||gt&&!mid||kit==='rally'||tag==='EVO'){
+     const size=face==='sls'?.459:face==='inf'?.166:.264;
+     const port=(u,v,d=.021)=>flank(b-.041-size*u-.072*v,front-.164-(face==='sls'?.223:face==='inf'?.251:.116)*v*(1-.46*u),s,d);
+     patch('black',13,9,(u,v)=>port(u,v));
+     for(const j of [0,1])stroke('rim',seq(14,t=>port(t,j,.027)),.007);
+     if(face==='inf')for(let j=1;j<5;j++)stroke('metal',seq(11,t=>port(j/5,t,.03)),.008);
+     else for(const j of [.28,.71])stroke(face==='sls'?'chrome':'rim',seq(16,t=>port(t,j,.034)),.011)
+    }
+    if(bed){
+     stroke('iron',seq(20,t=>flank(tail-.092,floor+.046+t*(back-floor-.117),s,.007)),.005);
+     stroke('metal',seq(20,t=>flank(mix(-L+.177,tail-.117,t),back-.124,s,.018)),.009)
+    }
+    if(tag==='S1'||tag==='EVO'||track&&gt||tag==='WRC'){
+     for(let j=0;j<2;j++)stroke(tag==='WRC'?'blue':'iron',seq(28,t=>flank(mix(a,b,t),floor+.144+.061*(1-t)+.043*j,s,.013)),j?.005:.014)
     }
    }
    if(series14){
@@ -757,6 +811,39 @@ function build(key){
   p[2]+=z*.033*bow;
   return p
  }
+ if(catalogue){
+  const {tag,face,trim,mc}=ref;
+  const point=(u,z,d=.01)=>{
+   const x=mix(cowl,L,u),p=cap((x-nose(-1,abs(z)))/(nose(1,abs(z))-nose(-1,abs(z))),z);
+   p[1]+=d;return p
+  };
+  if(face==='supra'){
+   // Twin roof crowns above the seats and a raised trailing edge on the hatch.
+   for(const s of [-1,1])patch('paint',24,18,(u,v)=>{
+    const p=lid(mix(rh,fh,u),v*s);p[1]+=.049*sin(u*PI)*sin(v*PI)**1.5;return p
+   });
+   patch('paint',32,10,(u,v)=>{const z=(2*u-1)*.84,p=cap(.083-.072*v,z);p[1]+=.09*v*v*(1-z*z);return p})
+  }
+  if(tag==='EVO'||tag==='FOCUS'&&sport||ref.gt||tag==='MPS'){
+   for(const s of [-1,1]){
+    const pos=tag==='EVO'?.023:mc?.395:.284;
+    const vent=(u,v,d=.011)=>point(.162+v*(mc?.403:.281),s*(pos+.086*v+u*(tag==='EVO'?.283:.134)*(1-.421*v)),d);
+    patch('iron',10,12,(u,v)=>vent(u,v));
+    if(!mc)for(let j=1;j<5;j++)stroke('rim',seq(10,t=>vent(t,j/5,.018)),.007)
+   }
+  }
+  if(trim==='speciale'||trim==='tdf'||tag==='WRC'){
+   for(const s of [-1,1])patch(tag==='WRC'?'blue':'iron',6,30,(u,v)=>point(.068+.833*v,s*(.031+.086*u),.009))
+  }
+  if(tag==='600LT'){
+   for(const s of [-1,1]){
+    const tube=(u,v,d)=>{const x=-L+.212+.089*cos(tau*u)*v,z=s*(.176+.082*sin(tau*u)*v);
+     const p=cap((x-nose(-1,abs(z)))/(nose(1,abs(z))-nose(-1,abs(z))),z);p[1]+=d;return p};
+    patch('black',24,3,(u,v)=>tube(u,v,.024));
+    patch('metal',24,3,(u,v)=>tube(u,.88+.12*v,.025+.016*sin(v*PI)))
+   }
+  }
+ }
  if(clubsport&&(ref.gt||fid==='M3E92'||fid==='M3G80'||fid==='M4G82'||fid==='M5G90')){
   const top=(u,z,d=.009)=>{
    const x=mix(cowl,L,u),point=cap((x-nose(-1,abs(z)))/(nose(1,abs(z))-nose(-1,abs(z))),z);
@@ -822,7 +909,7 @@ function build(key){
  }
  if(sport){
   if(wing||gtr){
-   const wingY=back+(ref?.weissach?.257:ttRS?.114:apex&&fid==='987'?.109:apex&&ref.gt?(ref.trim?.228:.158):gtr?.139:r8?.106:aventador?.228:.201);
+   const wingY=back+(catalogue?(ref.tag==='600LT'?.116:.201):ref?.weissach?.257:ttRS?.114:apex&&fid==='987'?.109:apex&&ref.gt?(ref.trim?.228:.158):gtr?.139:r8?.106:aventador?.228:.201);
    for(const s of [-1,1]){
     patch('black',6,3,(u,v)=>[mix(-L+.184,-L+.279,u)-v*.102,mix(back-.045,wingY,v),s*.454]);
     patch('iron',5,4,(u,v)=>[-L-.056+.296*u,wingY-.048+v*.097,s*W*.906])
@@ -865,7 +952,7 @@ function build(key){
   }
  }
  if(pickup){
-  if(signature||doubleCab&&ref.trim==='350'){
+  if(catalogue&&ref.bed&&(ref.index||ref.tag==='T9')||signature||doubleCab&&ref.trim==='350'){
    for(const s of [-1,1]){
     const rail=t=>[tail-.109-.313*t-.113*t**3,back+.034+.396*Math.sin(t*PI),s*(.771-.041*Math.sin(t*PI))];
     stroke('metal',seq(28,rail),.035);
@@ -982,7 +1069,7 @@ function build(key){
    stroke('black',seq(14,t=>screen(-.83+k*.79+t*.77,.079+.028*t+.023*k,.008)),.009);
    stroke('dark',seq(7,t=>screen(-.21+k*.7-.29*t,.032+.064*t,.009)),.008)
   }
-  if(mid&&!apex&&dir<0){
+  if(mid&&(!apex||catalogue&&ref.face==='wedge')&&dir<0){
    for(let j=0;j<5;j++)stroke('iron',seq(16,t=>screen((2*t-1)*.92,.1+.152*j,.012)),.021)
   }
   if(dir<0&&p997){
@@ -1088,6 +1175,24 @@ function build(key){
     return windowAt(clamp((x+(t-.5)*w+v*(x===bp?-.05:.12)-a[0])/(b[0]-a[0])),v,.014)
    };
    patch(mat,3,16,panel)
+  }
+  if(catalogue){
+   if(ref.rear==='pillar'){
+    const rise=volvo?.918:cad?.789:.633;
+    const fin=(u,v,d=.018)=>cabin(.006+u*.047,.016+v*rise,d);
+    patch('ruby',7,18,(u,v)=>fin(u,v));
+    stroke('red',seq(22,t=>fin(.46,t,.026)),.011);
+    const bridge=(u,v)=>{const p=blend(F(-1,s*(.805+.104*u),.871,.023),fin(u,0),v);
+     p[0]-=.032*sin(PI*v);p[1]+=.044*sin(PI*v);p[2]+=s*.039*sin(PI*v);return p};
+    patch('ruby',6,10,bridge);stroke('red',seq(11,t=>bridge(.45,t)),.009)
+   }
+   if(smart||ref.kit==='black'||ref.tag==='SOUL'){
+    const fin=(u,v)=>cabin(.004+u*(left(v)-.005),.194+.229*v+.116*u,.015);
+    patch(smart?'metal':'black',12,7,fin)
+   }
+   if(ref.face==='sls'||ref.face==='inf'||ref.tag==='Q60'){
+    stroke('metal',seq(24,t=>windowAt(0,t,.016)),.009)
+   }
   }
   if(series14){
    if(fid==='GIU'){
@@ -1687,6 +1792,9 @@ function build(key){
     }
    }
   }
+  }
+  if(catalogue&&offroad&&!frontEnd){
+   patch('plate',1,1,(u,v)=>[-L-.057,floor+.096+.093*v,(.5-u)*.492]);continue
   }
   if((offroad||pajero)&&!frontEnd)continue;
   if(spare&&!frontEnd){

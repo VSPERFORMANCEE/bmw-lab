@@ -15,6 +15,7 @@ const touring=require('./race-touring.cjs');
 const contours=require('./race-contours.cjs');
 const apex=require('./race-apex.cjs');
 const clubsport=require('./race-clubsport.cjs');
+const catalogue=require('./race-catalogue.cjs');
 const sculpt=require('./race-sculpt.cjs');
 const shapes=require('./race-shapes.cjs');
 const exteriors=require('./race-exteriors.cjs');
@@ -25,6 +26,7 @@ const bodies={
  ...contours.bodies,
  ...apex.bodies,
  ...clubsport.bodies,
+ ...catalogue.bodies,
  ...sculpt.bodies,
  ...shapes.bodies,
  ...exteriors.bodies,
@@ -263,6 +265,7 @@ function ends(key,tools){
  if(contours.bodies[key])return contours.ends(bodies[key],tools,outlet);
  if(apex.bodies[key])return apex.ends(bodies[key],tools,outlet);
  if(clubsport.bodies[key])return clubsport.ends(bodies[key],tools,outlet);
+ if(catalogue.bodies[key])return catalogue.ends(bodies[key],tools,outlet);
  if(sculpt.bodies[key])return sculpt.ends(bodies[key],tools,outlet);
  if(shapes.bodies[key])return shapes.ends(bodies[key],tools,outlet);
  if(exteriors.bodies[key])return exteriors.ends(bodies[key],tools,outlet);
