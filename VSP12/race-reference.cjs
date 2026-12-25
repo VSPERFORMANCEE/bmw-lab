@@ -12,6 +12,7 @@ const variants=require('./race-variants.cjs');
 const trims=require('./race-trims.cjs');
 const collection=require('./race-collection.cjs');
 const touring=require('./race-touring.cjs');
+const contours=require('./race-contours.cjs');
 const sculpt=require('./race-sculpt.cjs');
 const shapes=require('./race-shapes.cjs');
 const exteriors=require('./race-exteriors.cjs');
@@ -19,6 +20,7 @@ const coachSeries=require('./race-coachwork.cjs');
 const signature=require('./race-signature.cjs');
 const dynamic=require('./race-dynamic.cjs');
 const bodies={
+ ...contours.bodies,
  ...sculpt.bodies,
  ...shapes.bodies,
  ...exteriors.bodies,
@@ -254,6 +256,7 @@ function outlet(patch,z,L,floor,square=false){
 }
 
 function ends(key,tools){
+ if(contours.bodies[key])return contours.ends(bodies[key],tools,outlet);
  if(sculpt.bodies[key])return sculpt.ends(bodies[key],tools,outlet);
  if(shapes.bodies[key])return shapes.ends(bodies[key],tools,outlet);
  if(exteriors.bodies[key])return exteriors.ends(bodies[key],tools,outlet);
