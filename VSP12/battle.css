@@ -21,7 +21,7 @@ header img{display:block;width:144px}
 .intro{margin:20px 0 16px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(34px,4vw,48px);font-weight:830;letter-spacing:-.06em;line-height:1.08}
-h1 i{color:var(--primary);font-weight:760}
+h1 i{color:#e50017;font-weight:760}
 h2{font-size:23px;letter-spacing:-.04em}
 .layout{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(355px,1fr);align-items:start;gap:18px}
 #arena,#lineup,#result{background:#fff;border-radius:17px;border:1px solid var(--edge);min-width:0}
@@ -29,7 +29,7 @@ h2{font-size:23px;letter-spacing:-.04em}
 #screen{position:relative;height:clamp(350px,34vw,550px);background:#10182e;overflow:hidden;isolation:isolate;color:white}
 #world,#flat{position:absolute;inset:0;width:100%;height:100%;display:block}
 #flat{background:linear-gradient(#1a2c41,#0f1824);padding:56px 10px 68px;display:grid}
-#flat::before{content:"VS PERFORMANCE";position:absolute;top:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font:italic 900 12px Arial;letter-spacing:1px;color:#fff;padding:1px 9px;background:linear-gradient(105deg,#345583 20%,#091326 21%)}
+#flat::before{content:"VS PERFORMANCE";position:absolute;top:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font:italic 900 12px Arial;letter-spacing:1px;color:#fff;padding:1px 9px;background:linear-gradient(105deg,#e5112d 20%,#091326 21%)}
 #flat>div{border-bottom:1px dashed #8290a2;position:relative}
 #flat img{width:20%;height:96%;position:absolute;object-fit:contain;filter:drop-shadow(0 4px 5px #0007);transform:scaleX(-1)}
 .hud{position:absolute;inset:0 0 auto;justify-content:space-between;padding:15px 18px 34px;background:linear-gradient(#060d20d9,transparent);pointer-events:none}
@@ -41,8 +41,8 @@ h2{font-size:23px;letter-spacing:-.04em}
 #lens{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:100%;color:#0a1322;font-size:16px}
 #lights{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:7px;background:#081121cc;padding:8px 11px;border-radius:24px;border:1px solid #ffffff30}
 #lights i{width:14px;aspect-ratio:1;border-radius:50%;background:#44516a;box-shadow:inset 0 1px 3px #0008}
-#lights i.on{background:#508ade;box-shadow:0 0 18px #336ab5}
-#lights i.go{background:#fff;box-shadow:0 0 16px #cbddff}
+#lights i.on{background:#ff293e;box-shadow:0 0 18px #ff223c}
+#lights i.green{background:#5effac;box-shadow:0 0 16px #2aff94}
 #banner{max-width:96%;overflow:hidden;text-overflow:ellipsis;position:absolute;top:19%;left:50%;transform:translateX(-50%);padding:6px 15px;border-radius:8px;background:#07101edb;color:#fff;white-space:nowrap;font-size:clamp(15px,2vw,24px);font-weight:700;letter-spacing:-.025em}
 #telemetry{position:absolute;inset:auto 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:40px 18px 16px;gap:10px;background:linear-gradient(transparent,#030a19f7)}
 .read{min-width:0;display:flex;flex-direction:column;border-left:3px solid var(--color);padding-left:9px;line-height:1.15;text-shadow:0 1px 4px #0009}

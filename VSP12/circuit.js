@@ -56,12 +56,12 @@ function circuit(canvas){
   if(board){c.fillStyle='#0a162a';c.fillRect(0,0,w,h)}
   c.save();
   c.transform(1,0,-.27,1,37,0);
-  c.fillStyle='#284b77';c.fillRect(0,0,172,h);
+  c.fillStyle='#ed0928';c.fillRect(0,0,172,h);
   c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
   c.font='900 100px Arial';c.fillText('VS',86,69,150);
   c.font='900 88px Arial';c.fillText('PERFORMANCE',544,69,682);
   for(let j=0;j<3;j++){
-   c.fillStyle=['#284b77','#4e7099','#92b1d6'][j];c.fillRect(909+j*30,0,17,h)
+   c.fillStyle=['#ed0928','#fb4256','#ff98aa'][j];c.fillRect(909+j*30,0,17,h)
   }
   c.restore()
  }

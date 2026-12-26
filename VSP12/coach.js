@@ -98,7 +98,7 @@ function enamel(T,color,glass=false,lighting={value:6.32},windowOpacity=.86){
     float mast=strip(lamps,.13)*smoothstep(0.,.48,side.y)*(1.-smoothstep(7.5,7.8,side.y));
     env+=fade*(vec3(.12,.45,.87)*mast+vec3(.6,.81,1.)*strip(side.y-.72,.082));
     float ad=repeatDist(side.x-2.,8.);
-    env+=fade*strip(side.y-1.23,.31)*mix(vec3(.035,.105,.25),vec3(.64,.74,.91),smoothstep(1.7,2.,ad))*(.36+.56*strip(repeatDist(side.x,.72),.21));
+    env+=fade*strip(side.y-1.23,.31)*mix(vec3(.96,.025,.02),vec3(.64,.74,.91),smoothstep(1.7,2.,ad))*(.36+.56*strip(repeatDist(side.x,.72),.21));
     float ceiling=max(.1,(7.57-vP.y)/max(.035,r.y));
     vec2 pos=vP.xz+ceiling*r.xz;
     float beam=repeatDist(pos.x,20.);
