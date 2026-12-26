@@ -97,3 +97,60 @@ function finishTime(run,driver,quarter){
  for(let j=0;j<20;j++){const mid=(a+b)/2;if(drivePoint(run,mid,driver).x<MILE4)a=mid;else b=mid}
  return b
 }
+
+
+// The normal catalogue run already represents a prepared start. Only an
+// unprepared launch needs a different trace. This is a simulator option,
+// not a claim that the vehicle has a factory launch control system.
+function prepareLaunch(run,armed,quarter){
+ const c=run.c,auto=c.gear==='Вариатор',awd=c.awd;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const weight=c.mass/1000;
+ const thrust=clamp((run.nm/weight-120)/355);
+ const sport=clamp((run.hp/weight-65)/310);
+ const boosted=['turbo','compound','twin','electric'].includes(c.kind);
+ const name=stageNames(c)[run.index];
+ const stage=clamp((name==='Stage 1+'?1.5:parseInt(name.slice(6))||0)/3);
+ const target=run.redline*((c.diesel?.39:auto?.34:.37)+.067*!!awd+.087*sport+.027*stage+.031*(c.gear==='МКПП'));
+ const rpm=armed?50*Math.round(target/50):c.diesel?780:850;
+ const slip=clamp((.045+thrust*.47+sport*.36+.14*stage)*(awd?.54:c.rear?.87:1)*(armed?1:.64));
+ const loss=.105+.17*thrust+.074*sport+(boosted?.106:.02)+(awd?.052:0);
+ const burst=armed&&stage>=2/3&&!c.diesel&&!auto;
+ run.launch={armed,rpm,slip,burst,holdHz:8+stage*3+sport*2,spinTime:.34+slip*.59};
+ if(armed)return run;
+ // Stretch only the low-speed segment. Integrate the extra distance at the
+ // local velocity, then interpolate the true finish line crossing.
+ const points=run.points;
+ const ramp=Math.min(.91,run.start100*.245,(run.shifts[0]??1.5)*.81);
+ const delay=t=>loss*(1-(1-clamp(t/ramp))**2);
+ let dx=0,prior=0;
+ for(let j=1;j<points.length;j++){
+  const p=points[j],a=points[j-1],dt=delay(p.at);
+  dx+=(p.v+a.v)*(dt-prior)/7.2;prior=dt;
+  p.at+=dt;p.x+=dx;
+  if(quarter&&p.x>=MILE4){
+   const f=(MILE4-a.x)/(p.x-a.x);
+   p.at=a.at+f*(p.at-a.at);p.v=a.v+f*(p.v-a.v);p.x=MILE4;
+   points.length=j+1;break
+  }
+ }
+ run.start100+=loss;run.end=points.at(-1);
+ run.shifts=run.shifts.map(t=>t+delay(t)).filter(t=>t<run.end.at-.12);
+ return run
+}
+
+// Shared animation clock. Negative age means the car is still on the brakes.
+// Wheel spin distance is the integral of a smooth slip-speed pulse.
+function launchFrame(run,t,driver){
+ const l=run.launch;
+ const age=driver&&!driver.launched?Math.min(t,0):t-(driver?.reaction||0);
+ const waiting=t<0||driver&&(!driver.launched||age<0);
+ const hold=waiting&&l.armed?Math.min(1,Math.max(0,(t+1.57)/.68)):0;
+ const beat=.5+.5*Math.sin(2*Math.PI*l.holdHz*t+run.c.id*.07);
+ const u=waiting?0:Math.min(1,Math.max(0,age/l.spinTime));
+ const peak=l.slip*8.6;
+ const spin=peak*Math.sin(Math.PI*u)**2;
+ const extra=peak*l.spinTime*(u*.5-Math.sin(2*Math.PI*u)/(4*Math.PI));
+ const flash=l.burst&&!waiting&&age>=0&&age<.135?Math.sin(Math.PI*age/.135):0;
+ return {age,waiting,hold,beat,spin,extra,flash}
+}

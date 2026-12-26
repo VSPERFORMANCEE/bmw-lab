@@ -92,10 +92,13 @@ function wheelShutter(T,r){
   for(let i=0;i<cars.length;i++){
    const {car,wheels,hub,R}=cars[i];
    if(!car.visible||!hub)continue;
-   const arc=Math.min(1.56,shutter*samples[i].v/(3.6*R));
+   const p=samples[i],drivenX=(p.run.c.rear?Math.min:Math.max)(...wheels.map(a=>a.position.x));
    const dz=camera.position.z-car.position.z;
-   if(arc<.065||Math.abs(dz)<=hub.z)continue;
+   if(Math.abs(dz)<=hub.z)continue;
    for(const axle of wheels){
+    const slip=p.run.c.awd||axle.position.x===drivenX?p.start?.spin||0:0;
+    const arc=Math.min(1.56,shutter*(p.v/3.6+slip)/R);
+    if(arc<.065)continue;
     const z=car.position.z+Math.sign(dz)*(hub.z+.011);
     const x=car.position.x+axle.position.x;
     const dist=Math.hypot(x-camera.position.x,camera.position.y-R,z-camera.position.z);

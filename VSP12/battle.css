@@ -164,3 +164,22 @@ dialog .row button{font-size:22px}
 
 #credits summary{cursor:pointer;width:fit-content;padding:6px 0}
 #credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+
+.launchControl{width:100%;margin-top:10px;justify-content:space-between;font-size:13px;border:1px solid var(--edge);background:#fff;min-height:44px;padding:0 10px}
+.launchControl b{font-weight:620;letter-spacing:-.02em}
+.launchControl span{margin-left:auto;color:var(--gray);font-size:12px}
+.launchControl i{width:35px;height:20px;flex-shrink:0;border-radius:20px;background:#a4b4af;padding:3px}
+.launchControl i:after{content:'';display:block;width:14px;height:14px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}
+.launchControl[aria-checked=true]{border-color:#b6dcd3;color:var(--sea);background:#f0faf7}
+.launchControl[aria-checked=true] span{color:inherit}
+.launchControl[aria-checked=true] i{background:var(--sea)}
+.launchControl[aria-checked=true] i:after{transform:translateX(15px)}
+#screen .read.armed b{color:#fff3bd}
+#screen .read.armed:after{content:'';display:block;position:absolute;bottom:-6px;left:2px;right:5px;height:3px;border-radius:2px;background:linear-gradient(to right,var(--color) var(--charge),#ffffff36 var(--charge))}
+#screen .read.armed{position:relative}
+#screen.charging #banner{font-size:clamp(12px,1.3vw,17px);top:17%;letter-spacing:.015em}
+#screen.detail.charging #banner{left:12px;transform:none;top:51px}
+@media(max-width:600px){#screen.charging #banner{top:46px;padding:4px 10px}#hint{max-width:100px}#screen.detail.charging #banner{top:52px}}
+@media(max-width:370px){.launchControl{font-size:12px;padding:0 6px}.launchControl span{font-size:11px}}
+@media(max-height:500px) and (orientation:landscape){#screen.charging #banner,#screen.detail.charging #banner{top:6px;left:23%;transform:none;font-size:11px}}

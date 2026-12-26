@@ -1,7 +1,7 @@
 // Edited, generated vehicle recordings. Mono PCM slices in frames, 24 kHz.
 // Engine samples, crank-synchronous exhaust pulses and air noise. Audio starts on user input.
 const raceAudio=(()=>{
- const slices={"R3": [0, 11913], "R4": [11913, 25389], "R5": [37302, 21737], "R6": [59039, 15603], "B4": [74642, 17813], "B6": [92455, 14011], "V6": [106466, 20407], "VR6": [126873, 15925], "V8": [142798, 30833], "V10": [173631, 37981], "V12": [211612, 29415], "W12": [241027, 21313], "clatter": [262340, 35495], "rumble": [297835, 32202], "growl": [330037, 14025], "intake": [344062, 13413], "turbo": [357475, 32045], "blower": [389520, 27815], "gear": [417335, 8640], "cut": [425975, 9000], "throat": [434975, 27190], "snap": [462165, 4320], "bark": [466485, 3960], "burble": [470445, 8976]};
+ const slices={"R3": [0, 11913], "R4": [11913, 25389], "R5": [37302, 21737], "R6": [59039, 15603], "B4": [74642, 17813], "B6": [92455, 14011], "V6": [106466, 20407], "VR6": [126873, 15925], "V8": [142798, 30833], "V10": [173631, 37981], "V12": [211612, 29415], "W12": [241027, 21313], "clatter": [262340, 35495], "rumble": [297835, 32202], "growl": [330037, 14025], "intake": [344062, 13413], "turbo": [357475, 32045], "blower": [389520, 27815], "gear": [417335, 8640], "cut": [425975, 9000], "throat": [434975, 27190], "snap": [462165, 4320], "bark": [466485, 3960], "burble": [470445, 8976], "launch": [479421, 48000], "rubber": [527421, 18000]};
  // Approximate RPM of the sustained portion of each engine recording.
  // The second layer models the unequal acoustic paths to the two collectors.
  const tones={
@@ -105,7 +105,8 @@ const raceAudio=(()=>{
    gear++;since=age
   }
   const idle=(r.c.diesel?780:850)/limit;
-  const launch=(r.c.awd?.41:.345)+(r.index?.026:0)+(r.c.gear==='МКПП'?.041:0);
+  const start=p.start;
+  const launch=r.launch?r.launch.rpm/limit:(r.c.awd?.41:.345)+(r.index?.026:0)+(r.c.gear==='МКПП'?.041:0);
   const stopped=t<0||p.track<0||d&&!d.launched;
   const speedAt=k=>r.shifts[k]==null?(k<3?126:126*1.32**(k-2)):atTrace(r,r.shifts[k]).v;
   // Brief clutch slip during launch, then follow road speed, not elapsed time.
@@ -114,18 +115,23 @@ const raceAudio=(()=>{
    if(k)return Math.max(.39,.962*takeup);
    return launch+(.962-launch)*takeup-.047*Math.sin(Math.PI*2*takeup)*Math.exp(-takeup*1.9)
   };
-  const hold=ease((t+1.4)/.94);
-  let rpm=stopped?idle+(launch-idle)*hold+.036*Math.sin(Math.PI*hold)+.007*hold*Math.sin(52*t):
+  const hold=start?ease(start.hold):ease((t+1.4)/.94);
+  const limiter=hold*hold*(start?.beat??.5);
+  let rpm=stopped?idle+(launch-idle)*hold+.036*Math.sin(Math.PI*hold)+.026*(limiter-.5*hold*hold):
     cvt?launch+(.87-launch)*ease(p.track/1.53):ratio(gear,p.v);
+  if(!stopped&&!gear&&start){
+   rpm+=.059*start.spin/8.6;
+   if(!r.launch.armed)rpm+=.155*ease(start.age/.42)*(1-ease(start.age/1.1))
+  }
   // Release the outgoing clutch, then let the next gear pull RPM down.
   if(gear&&since<.36){
    const f=since/shiftDuration(r.c);
    rpm+=(ratio(gear-1,p.v)-rpm)*(1-ease(f))-.025*Math.exp(-(((f-1.08)/.31)**2))
   }
   const remaining=cvt||d?Infinity:(r.shifts[gear]??Infinity)-p.track;
-  const load=stopped?.095+.38*hold+.19*Math.sin(Math.PI*hold):
+  const load=stopped?.095+.65*hold-.31*limiter+.15*Math.sin(Math.PI*hold):
     (.71+.29*ease(p.track/.17))*(.62+.38*ease(remaining/.066));
-  return {rpm,load,gear,since,speed:p.v}
+  return {rpm,load,gear,since,speed:p.v,start}
  }
  function voice(run,lane){
   const c=run.c,[recorded,pattern,res]=tones[c.rig];
@@ -152,7 +158,8 @@ const raceAudio=(()=>{
   gain.gain.value=0;
   if(pan){gain.connect(pan);pan.connect(master)}else gain.connect(master);
   body.type='peaking';body.frequency.value=res*pitch*(.86+.33*specific);body.Q.value=1.3;
-  body.gain.value=1.5+1.6*tune;body.connect(tone);tone.Q.value=-2;
+  const ignition=ctx.createGain();
+  body.gain.value=1.5+1.6*tune;body.connect(ignition);ignition.connect(tone);tone.Q.value=-2;
   // Broad low-mid lift preserves the exhaust harmonics on small speakers.
   const warmth=ctx.createBiquadFilter(),sub=ctx.createBiquadFilter();
   warmth.type='lowshelf';warmth.frequency.value=205+58*size;
@@ -194,6 +201,19 @@ const raceAudio=(()=>{
   const bass=sample(diesel?'W12':small?'growl':'throat',true,chamber);
   const injection=diesel&&sample('clatter',true,body);
   const whistle=turbo&&sample('turbo',true,gain),belt=blower&&sample('blower',true,gain);
+  const staged=run.launch?.armed&&sample('launch',true,body);
+  // Modulate the firing envelope at audio rate so the two-step is still
+  // audible on a phone rendering fewer frames than the limiter cycles.
+  let gate;
+  if(staged&&!diesel&&c.gear!=='Вариатор'){
+   const key='limiter';
+   if(!samples[key]){
+    const data=(samples[key]=ctx.createBuffer(1,2400,24000)).getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=-((.5-.5*Math.cos(i*2*Math.PI/data.length))**2)
+   }
+   gate=sample(key,true,ignition.gain)
+  }
+  let waiting=false;
   const birth=now();
   let pressure=0,stamp=birth;
   let prev=null,last=-Infinity,coast=false,lastRPM=0,lastStretch=1,nearby=false,lastPop=-Infinity;
@@ -216,6 +236,19 @@ const raceAudio=(()=>{
   return {
    play(s,t,volume,position,slow,rear,lift,doppler=1){
     const stretch=(slow?.78:1)*doppler;
+    const launch=s.start,held=launch?.hold||0;
+    if(staged)staged((1.13+1.42*s.rpm)*stretch,held*(.18+.31*(launch?.beat||0))*(diesel?.48:1)*rear);
+    if(gate)gate(run.launch.holdHz*.1*(slow?.5:1),held**4*(.45+.36*tune));
+    // Trigger once on the car's own release, including a delayed manual start.
+    if(launch&&!launch.waiting&&launch.age<.18&&(waiting||prev===null&&launch.age<.045)){
+     const {slip,burst}=run.launch;
+     if(slip>.105)sample('rubber',false,gain,(1.52-.65*slip+.04*lane)*stretch,.39*slip);
+     if(burst&&volume>.13&&now()>=nextPop){
+      sample('bark',false,body,(1.25-.27*size)*stretch,.42,.014);
+      lastPop=now();nextPop=lastPop+.21
+     }
+    }
+    waiting=!!launch?.waiting;
     const dt=Math.max(0,now()-stamp);stamp=now();
     const dip=ease((s.since/cutTime-.1)/.94);
     const floor=manual?.08:dual?.19:.28;
@@ -229,7 +262,7 @@ const raceAudio=(()=>{
     const attack=unit((now()-birth)/.065);
     const open=ease((rpm-.29)/.58);
     const spool=ease((rpm-.2)/.39)*(1-.25*ease((rpm-.87)/.15));
-    const target=spool*load;
+    const target=Math.max(spool*load,held*(.51+.27*tune));
     pressure+=(target-pressure)*(1-Math.exp(-dt/(target>pressure?response:.115)));
     const road=unit((s.speed||0)/215);
     const kick=s.since/cutTime;
@@ -273,7 +306,7 @@ const raceAudio=(()=>{
     for(const src of active)src.stop(now()+(tail?.73:.09));
     setTimeout(()=>{
      tails.delete(gain);
-     for(const node of [wall,dull,bounce,tube,chamber,wind,body,tone,warmth,sub,gain,pan,motorEQ])node?.disconnect()
+     for(const node of [wall,dull,bounce,tube,chamber,wind,body,ignition,tone,warmth,sub,gain,pan,motorEQ])node?.disconnect()
     },tail?825:145)
    }
   }
@@ -298,22 +331,26 @@ const raceAudio=(()=>{
   if(!enabled)toggle(true);
   if(!unlock())return;
   try{
-   const v=voice(run,0),start=ctx.currentTime;
+   const v=voice(run,0),previewStart=ctx.currentTime;
    voices=[v];preview={el};
    el.setAttribute('aria-pressed','true');
    const frame=()=>{
     if(!preview||preview.el!==el)return;
-    const t=ctx.currentTime-start;
+    const t=ctx.currentTime-previewStart;
     if(t>=3.65){stop();return}
-    const shiftAt=1.89-.29*unit((run.hp/run.c.mass-.05)/.21);
+    const shiftAt=2.04-.29*unit((run.hp/run.c.mass-.05)/.21);
     const shift=run.c.gear!=='Вариатор'&&t>=shiftAt,lift=t>2.79;
-    const rise=unit((t-.23)/(shiftAt-.23)),fall=ease((t-2.79)/.86);
+    const release=.94,age=t-release;
+    const rise=unit(age/(shiftAt-release)),fall=ease((t-2.79)/.86);
     const cut=shiftDuration(run.c),drop=shift?ease((t-shiftAt)/cut):0;
     const idle=(run.c.diesel?780:850)/run.redline;
     const climb=run.c.gear==='Вариатор'?.87:.96;
-    const rpm=(idle+(climb-idle)*rise-drop*(.371-.327*unit((t-shiftAt-cut)/(2.79-shiftAt-cut))))*(1-fall)+idle*fall;
-    v.play({rpm,gear:shift?1:0,since:shift?t-shiftAt:Infinity,load:lift?.12:.17+.83*unit((t-.18)*4)},t,.65,0,false,1,lift);
-    el.querySelector('span').textContent=fmt(Math.round(rpm*run.redline/100)*100)+' об/мин';
+    const start=launchFrame(run,age<0?age*1.95:age,null);
+    const base=run.launch.rpm/run.redline;
+    const rpm=(base+(climb-base)*rise-drop*(.371-.327*unit((t-shiftAt-cut)/(2.79-shiftAt-cut))))*(1-fall)+idle*fall;
+    const frameState=age<0?state({run,start,track:age,v:0},age):{rpm,gear:shift?1:0,since:shift?t-shiftAt:Infinity,load:lift?.12:1,start};
+    v.play(frameState,t,.65,0,false,1,lift);
+    el.querySelector('span').textContent=fmt(Math.round(frameState.rpm*run.redline/100)*100)+' об/мин';
     preview.raf=requestAnimationFrame(frame)
    };
    frame()

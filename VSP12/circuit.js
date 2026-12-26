@@ -280,6 +280,143 @@ function circuit(canvas){
   });
   canvas.dataset.models=0
  }
+ // Pool the launch effects once. Puffs stay on the road at their emission
+ // position, so a replay or a seek reconstructs the same trail without a
+ // particle simulation. All lanes share one transparent billboard batch.
+ const mist=tex(128,128,(c,w,h)=>{
+  const data=c.createImageData(w,h);
+  const fields=[5,10,20,40].map(n=>({n,a:Array.from({length:(n+1)**2},rand)}));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const k=4*(y*w+x),u=x/w,v=y/h;
+   let cloud=0;
+   fields.forEach(({n,a},i)=>{
+    const l=Math.floor(u*n),b=Math.floor(v*n),f=u*n-l,g=v*n-b,j=b*(n+1)+l;
+    cloud+=((1-g)*(a[j]*(1-f)+a[j+1]*f)+g*(a[j+n+1]*(1-f)+a[j+n+2]*f))/(1<<i)
+   });
+   const radial=Math.max(0,1-Math.hypot(u-.5,v-.5)*2);
+   const alpha=Math.min(1,Math.max(0,(cloud-.44)*1.45))*radial**1.18;
+   data.data.set([212,222,239,alpha*255],k)
+  }
+  c.putImageData(data,0,0)
+ });
+ const fogGeo=new T.BufferGeometry(),capacity=4*4*9;
+ const corners=new T.BufferAttribute(new Float32Array(capacity*8),2);
+ const centres=new T.BufferAttribute(new Float32Array(capacity*12),3);
+ const shape=new T.BufferAttribute(new Float32Array(capacity*16),4);
+ const indices=[];
+ for(let i=0;i<capacity;i++){
+  const n=i*4;
+  corners.array.set([-1,-1,1,-1,1,1,-1,1],i*8);
+  indices.push(n,n+1,n+2,n,n+2,n+3)
+ }
+ fogGeo.setIndex(indices);fogGeo.setAttribute('position',centres);
+ fogGeo.setAttribute('uv',corners);fogGeo.setAttribute('shape',shape);
+ const fog=mesh(scene,fogGeo,new T.ShaderMaterial({
+  transparent:true,depthWrite:false,uniforms:{mist:{value:mist}},
+  vertexShader:`attribute vec4 shape;varying vec2 coords;varying float alpha;
+  void main(){
+   vec4 center=modelViewMatrix*vec4(position,1.);
+   center.xy+=uv*shape.xy;
+   float s=sin(shape.z),c=cos(shape.z);
+   coords=.5+.5*mat2(c,s,-s,c)*uv;
+   alpha=shape.w;
+   gl_Position=projectionMatrix*center;
+  }`,
+  fragmentShader:`uniform sampler2D mist;varying vec2 coords;varying float alpha;
+  void main(){
+   vec4 color=texture2D(mist,coords);
+   gl_FragColor=vec4(color.rgb,alpha*color.a);
+   #include <colorspace_fragment>
+  }`
+ }));
+ fog.frustumCulled=false;fog.renderOrder=4;
+ let puffCount=0;
+ function puff(x,y,z,r,rotation,alpha){
+  for(let q=0;q<4;q++){
+   centres.setXYZ(4*puffCount+q,x,y,z);
+   shape.setXYZW(4*puffCount+q,r,r*.79,rotation,alpha)
+  }
+  puffCount++
+ }
+ function makeLamps(){
+  const root=group(scene);
+  function sprite(color){
+   const o=new T.Sprite(new T.SpriteMaterial({map:glow,color,depthWrite:false,blending:T.AdditiveBlending}));
+   root.add(o);return o
+  }
+  const sides=[-1,1].map(side=>{
+   const brake=sprite(0xff1025),fire=sprite(0xff942c),core=sprite(0xffecd1);
+   const patch=mesh(root,new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:glow,color:0xff180f,blending:T.AdditiveBlending,transparent:true,depthWrite:false}));
+   patch.rotation.x=-pi/2;
+   const tip=mesh(root,new T.ConeGeometry(.053,1,9),new T.MeshBasicMaterial({
+    color:0xff9d36,blending:T.AdditiveBlending,transparent:true,depthWrite:false
+   }));
+   tip.rotation.z=pi/2;
+   return {side,brake,fire,core,patch,tip}
+  });
+  const marks=Array.from({length:4},()=>{
+   const m=mesh(scene,new T.PlaneGeometry(1,.19),new T.MeshBasicMaterial({
+    map:asphalt,color:0x151825,depthWrite:false,transparent:true
+   }));
+   m.rotation.x=-pi/2;return m
+  });
+  return {root,sides,marks}
+ }
+ const lamps=Array.from({length:4},makeLamps);
+ function startEffects(v,i,ax,front,rear,reduced){
+  const {root,sides,marks}=lamps[i],{car,w,L,h,R,hub}=cars[i];
+  const st=v.start,run=v.run,c=run.c;
+  if(!car.visible||!st||!run.launch||st.age>4)return;
+  const {slip,spinTime}=run.launch;
+  const age=st.age;
+  const braking=st.waiting?1:Math.max(0,1-age/.115);
+  const flare=reduced?0:st.flash;
+  if(braking||flare){
+   root.visible=true;
+   root.position.copy(car.position);
+   const single=/911 GT3|600LT|Aventador|458|488/.test(c.name);
+   for(const {side,brake,fire,core,patch,tip} of sides){
+    const outlet=w*(single?.11:.58)*side;
+    brake.position.set(-L+.04,h*.566,w*.66*side);
+    brake.scale.set(1.34,.66,1);brake.material.opacity=braking*.82;
+    fire.position.set(-L-.125,.88*R,outlet);
+    fire.scale.set(.74,.52,1);fire.material.opacity=flare*.92;
+    core.position.set(-L-.077,.88*R,outlet);
+    core.scale.set(.26,.17,1);core.material.opacity=flare;
+    const length=flare*(.32+.09*Math.sin(162*age+i+side));
+    tip.visible=length>0;
+    tip.scale.set(1,length,1);tip.position.set(-L-.024-length*.5,.88*R,outlet);
+    tip.material.opacity=.88*flare;
+    patch.position.set(-L-.49,.026,w*.59*side);
+    patch.scale.set(2.84,.91,1);patch.material.color.setHex(flare>.1?0xff651a:0xff1016);
+    patch.material.opacity=.6*braking+.85*flare
+   }
+  }
+  if(reduced||st.waiting||slip<.08)return;
+  let mark=0;
+  for(const x of ax){
+   if(!c.awd&&x!==(c.rear?rear:front))continue;
+   const distance=atTrace(run,Math.min(age,spinTime)).x;
+   for(const side of [-1,1]){
+    const m=marks[mark++];
+    m.visible=slip>.16&&distance>.015;
+    m.position.set(-L+x+distance*.5,.019,car.position.z+side*((hub?.z??w)-.1));
+    m.scale.x=distance;m.material.opacity=.58*slip*Math.min(1,4-age)
+   }
+   if(age>spinTime+1.46)continue;
+   for(const side of [-1,1])for(let q=0;q<9;q++){
+    const u=(q+.28)/9,when=u*spinTime,life=age-when;
+    if(life<0||life>1.46)continue;
+    const seed=19*i+q*7.7+side*2+x*4;
+    const slipAt=Math.sin(pi*u);
+    const origin=atTrace(run,when).x-L+x;
+    const opacity=(.09+.46*slip)*slipAt*Math.min(1,life*16)*(1-life/1.46)**1.65;
+    const radius=.24+.78*life+.34*slip+.09*Math.sin(seed);
+    puff(origin-.1-life*(.5+.54*slip+.31*Math.cos(seed)),.09+life*(.48+.18*Math.sin(seed)),
+     car.position.z+side*((hub?.z??w)-.075+.28*life+.115*Math.sin(seed)),radius,seed+life*Math.sin(seed),opacity)
+   }
+  }
+ }
  const mirrorPos=V(),target=V(),forward=V(0,1,0);
  function paint(samples,mode,clock,quarter,follow=-1,orbit=null,pitch=null,zoom=1,progress=0,shutter=0){
   const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
@@ -292,17 +429,31 @@ function circuit(canvas){
   const hero=cars[follow];
   road.position.x=Math.round((hero?samples[follow].x:(front+last)*.5)/40)*40;
   const reduced=reducedMotion.matches;
+  puffCount=0;
+  for(const entry of lamps){
+   entry.root.visible=false;
+   for(const mark of entry.marks)mark.visible=false
+  }
   for(let i=0;i<samples.length;i++){
    const v=samples[i],{car,body,wheels,R,L}=cars[i];
    car.visible=!hero||i===follow;
    car.position.set(v.x-L,0,(i-(lanes-1)/2)*3.44);
    const ax=wheels.map(wh=>wh.position.x),frontAxle=Math.max(...ax),rearAxle=Math.min(...ax);
    const [angle,heave]=suspensionPose(v.run,v.elapsed,v.driver,cars[i].h,frontAxle-rearAxle);
-   body.rotation.z=angle;
-   body.position.y=heave-(frontAxle+rearAxle)*.5*Math.sin(angle);
+   const st=v.start,lc=v.run.launch;
+   const clampLoad=st&&lc&&!reduced?st.hold*(.89+.11*st.beat):0;
+   const hit=st&&lc&&!reduced&&!st.waiting?Math.sin(11*st.age)*Math.exp(-4.2*st.age)*(.5+lc.slip):0;
+   body.rotation.z=angle+.0035*clampLoad+.012*hit;
+   body.position.y=heave-.009*clampLoad-.004*hit-(frontAxle+rearAxle)*.5*Math.sin(body.rotation.z);
    body.rotation.x=.0015*Math.sin(v.x*.75)*Math.min(1,v.v/85);
-   for(const wh of wheels)wh.rotation.z=-v.x/R
+   for(const wh of wheels){
+    const driven=v.run.c.awd||wh.position.x===(v.run.c.rear?rearAxle:frontAxle);
+    wh.rotation.z=-(v.x+(driven&&st?st.extra:0))/R
+   }
+   startEffects(v,i,ax,frontAxle,rearAxle,reduced)
   }
+  fog.visible=puffCount>0;
+  if(fog.visible){fogGeo.setDrawRange(0,6*puffCount);centres.needsUpdate=shape.needsUpdate=true}
   // Timed, continuous camera moves use race time, so replays and seeks match.
   const ease=(a,b,t)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
   const race=ease(0,1,progress),launch=ease(.04,1.36,clock);
@@ -342,6 +493,12 @@ function circuit(canvas){
   if(!reduced&&(mode===5||close)){
    const x=hero?samples[follow].x:front;
    target.y+=speed*.006*(Math.sin(2.3*x)+.47*Math.sin(5.2*x))
+  }
+  const staged=samples[hero?follow:0].start;
+  if(!reduced&&mode===0&&staged&&orbit==null){
+   const release=staged.waiting?0:Math.sin(Math.min(pi,Math.max(0,staged.age)*5.5));
+   fov+=2.2*release-.9*staged.hold;
+   target.y+=.045*release
   }
   camera.fov=fov;
   // Keep the fence behind the cars even when the viewer orbits across the track.
