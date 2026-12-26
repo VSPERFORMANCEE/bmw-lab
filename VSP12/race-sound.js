@@ -108,17 +108,18 @@ const raceAudio=(()=>{
   const start=p.start;
   const launch=r.launch?r.launch.rpm/limit:(r.c.awd?.41:.345)+(r.index?.026:0)+(r.c.gear==='МКПП'?.041:0);
   const stopped=t<0||p.track<0||d&&!d.launched;
-  const speedAt=k=>r.shifts[k]==null?(k<3?126:126*1.32**(k-2)):atTrace(r,r.shifts[k]).v;
+  const speedAt=k=>r.rolling?126*1.32**k:r.shifts[k]==null?(k<3?126:126*1.32**(k-2)):atTrace(r,r.shifts[k]).v;
   // Brief clutch slip during launch, then follow road speed, not elapsed time.
   const ratio=(k,v)=>{
    const takeup=unit(v/Math.max(1,speedAt(k)));
-   if(k)return Math.max(.39,.962*takeup);
+   if(k||r.rolling)return Math.max(.39,.962*takeup);
    return launch+(.962-launch)*takeup-.047*Math.sin(Math.PI*2*takeup)*Math.exp(-takeup*1.9)
   };
   const hold=start?ease(start.hold):ease((t+1.4)/.94);
   const limiter=hold*hold*(start?.beat??.5);
   let rpm=stopped?idle+(launch-idle)*hold+.036*Math.sin(Math.PI*hold)+.026*(limiter-.5*hold*hold):
     cvt?launch+(.87-launch)*ease(p.track/1.53):ratio(gear,p.v);
+  if(r.rolling)rpm=cvt?.53+.33*ease(Math.max(0,p.track)/.45):ratio(gear,p.v);
   if(!stopped&&!gear&&start){
    rpm+=.059*start.spin/8.6;
    if(!r.launch.armed)rpm+=.155*ease(start.age/.42)*(1-ease(start.age/1.1))
@@ -129,7 +130,7 @@ const raceAudio=(()=>{
    rpm+=(ratio(gear-1,p.v)-rpm)*(1-ease(f))-.025*Math.exp(-(((f-1.08)/.31)**2))
   }
   const remaining=cvt||d?Infinity:(r.shifts[gear]??Infinity)-p.track;
-  const load=stopped?.095+.65*hold-.31*limiter+.15*Math.sin(Math.PI*hold):
+  const load=stopped&&r.rolling?.23:stopped?.095+.65*hold-.31*limiter+.15*Math.sin(Math.PI*hold):
     (.71+.29*ease(p.track/.17))*(.62+.38*ease(remaining/.066));
   return {rpm,load,gear,since,speed:p.v,start}
  }
@@ -338,6 +339,12 @@ const raceAudio=(()=>{
     if(!preview||preview.el!==el)return;
     const t=ctx.currentTime-previewStart;
     if(t>=3.65){stop();return}
+    if(run.rolling){
+     const dt=t-.54,pt=drivePoint(run,dt,null),sound=state({...pt,run},dt);
+     v.play(sound,t,.65,0,false,1,t>2.95||dt>run.end.at);
+     el.querySelector('span').textContent=fmt(Math.round(sound.rpm*run.redline/100)*100)+' об/мин';
+     preview.raf=requestAnimationFrame(frame);return
+    }
     const shiftAt=2.04-.29*unit((run.hp/run.c.mass-.05)/.21);
     const shift=run.c.gear!=='Вариатор'&&t>=shiftAt,lift=t>2.79;
     const release=.94,age=t-release;

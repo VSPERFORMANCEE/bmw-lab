@@ -34,11 +34,13 @@ footer{position:fixed;inset:auto 0 0;background:white;z-index:3;box-shadow:0 -4p
 @media(max-width:800px){#list{grid-template-columns:1fr;gap:9px}.filters{grid-template-columns:1fr 1fr;gap:6px}#q{grid-column:span 2}#picks{grid-template-columns:repeat(2,minmax(0,1fr))}header .wrap{height:50px}header img{width:112px}h1{margin-top:16px}article{padding:13px;gap:9px}strong{font-size:17px}p,.actions>*,header a{font-size:14px}.add{padding:0 12px}#demo{margin-right:-4vw;padding-right:4vw;scrollbar-width:none}#demo a{font-size:13px}.stats{height:32px}select{padding:0 6px}#start{font-size:14px}}
 @media(max-width:365px){.actions>*,small,#hint,#clear,#start{font-size:12px}.add{padding:0 7px}.line{gap:5px}#picks button{font-size:12px;padding:6px}.stats{font-size:12px}}
 @media(max-height:560px){nav{position:static}footer{position:sticky;bottom:0}main{padding-bottom:12px}}
+#raceType{width:auto;min-width:0;height:44px;font-size:14px;background:white;border-radius:9px}
+@media(max-width:420px){#raceType{font-size:12px;padding:0 2px;max-width:116px}footer .line{gap:6px}#clear{padding:0 3px}}
 </style></head>
 <body>
 <header><div class="wrap"><a href="index.html"><img src="cars/VSP_on_light.svg" alt="Каталог VSP"></a><a id="track" href="Battle.html">На трассу →</a></div></header>
 <main class="wrap"><h1>Подбор соперников</h1>
-<p>Выберите от 2 до 4 машин. Stage и топливо можно изменить на трассе.</p>
+<p>Выберите от 2 до 4 машин. Выберите режим заезда. Stage и топливо можно изменить на трассе.</p>
 <div id="demo" aria-label="Готовые заезды"></div>
 <nav aria-label="Поиск и фильтры">
 <div class="filters"><input id="q" type="search" aria-label="Поиск автомобиля" placeholder="Марка, модель или двигатель" autocomplete="off" enterkeyhint="search">
@@ -49,19 +51,20 @@ footer{position:fixed;inset:auto 0 0;background:white;z-index:3;box-shadow:0 -4p
 <section id="list" aria-label="Автомобили"></section>
 <button id="next">Показать ещё</button>
 </main>
-<footer hidden><div class="wrap"><div id="picks"></div><div class="line"><button id="clear">Очистить</button><span id="hint">Добавьте соперника</span><a id="start" hidden>В заезд →</a></div></div></footer>
+<footer hidden><div class="wrap"><div id="picks"></div><div class="line"><button id="clear">Очистить</button><span id="hint">Добавьте соперника</span><select id="raceType" aria-label="Режим заезда" hidden><option value="402">¼ мили</option><option value="100">0–100 км/ч</option><option value="100-200">100–200 км/ч</option></select><a id="start" hidden>В заезд →</a></div></div></footer>
 <script>
 'use strict';
 const cars=@@FLEET@@;
 const demos=[["Supra и соперники","2669.1.98~1967.1.98~2070.1.98~1015.1.98","front"],["Суперкары","960.1.98~976.1.98~1477.1.98~1329.1.98","orbit"],["Внедорожники","2625.1.98~2627.1.98~1296.1.98~1334.1.98","front"],["Кроссоверы","1079.1.98~1097.1.98~2102.1.98~937.1.98","orbit"],["Пикапы","1099.1.98~1192.1.98~2066.1.98~2649.1.98","front"]];
 const $=id=>document.getElementById(id);
-const route=(grid,cam='front')=>'Battle.html?grid='+grid+'&race=402&cam='+cam;
+const route=(grid,cam='front',race='402')=>'Battle.html?grid='+grid+'&race='+race+'&cam='+cam;
 function el(tag,text,cls=''){
  const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e
 }
 function link(text,href,cls=''){
  const a=el('a',text,cls);a.href=href;return a
 }
+$('demo').append(link('100–200 с хода ↗',route('723.0.98~378.0.98','auto','100-200')));
 for(const [label,grid,cam] of demos)$('demo').append(link(label+' ↗',route(grid,cam)));
 const brands=[...new Set(cars.map(c=>c.brand))].sort((a,b)=>a.localeCompare(b,'en'));
 for(const brand of brands)$('brand').add(new Option(brand,brand));
@@ -83,11 +86,13 @@ function rank(c,query){
 }
 const footer=document.querySelector('footer');
 const state=history.state||{};
+$('raceType').value=state.race||'402';
+$('raceType').onchange=()=>{sync();remember()};
 const selected=new Set((state.ids||[]).filter(id=>byId.has(id)).slice(0,4));
 let limit=state.limit||36,results=[];
 for(const k of ['q','brand','batch'])$(k).value=state[k]||'';
 function remember(){
- history.replaceState({ids:[...selected],limit,q:$('q').value,brand:$('brand').value,batch:$('batch').value},'')
+ history.replaceState({race:$('raceType').value,ids:[...selected],limit,q:$('q').value,brand:$('brand').value,batch:$('batch').value},'')
 }
 function measure(){document.body.style.setProperty('--dock',footer.offsetHeight+'px')}
 new ResizeObserver(measure).observe(footer);
@@ -99,8 +104,9 @@ function sync(){
   btn.onclick=()=>toggle(id);return btn
  }));
  footer.hidden=!n;$('hint').hidden=n!==1;$('start').hidden=n<2;
- $('start').textContent='В заезд на 402 м · '+n+'/4 →';
- $('start').href=route(ids.map(id=>id+'.0.98').join('~'));
+ $('raceType').hidden=n<2;
+ $('start').textContent='В заезд · '+n+'/4 →';
+ $('start').href=route(ids.map(id=>id+'.0.98').join('~'),'front',$('raceType').value);
  $('track').href=n>=2?$('start').href:'Battle.html';
  for(const btn of document.querySelectorAll('.add')){
   const on=selected.has(Number(btn.dataset.id));

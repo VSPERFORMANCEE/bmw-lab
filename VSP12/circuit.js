@@ -200,6 +200,10 @@ function circuit(canvas){
   }
  }
  batch(track);
+ // Repeat the skyline well beyond the end of the drag strip.
+ for(const x of [1360,2720]){
+  const extension=track.clone();extension.position.x=x;scene.add(extension)
+ }
  // The near strip repeats in world space with the moving camera.
  function buildRoad(n,quarter){
   clear(road);road=group(scene);lanes=n;
@@ -427,7 +431,12 @@ function circuit(canvas){
   }
   const front=Math.max(...samples.map(v=>v.x)),last=Math.min(...samples.map(v=>v.x)),gap=front-last;
   const hero=cars[follow];
-  road.position.x=Math.round((hero?samples[follow].x:(front+last)*.5)/40)*40;
+  // Long pulls can travel several kilometres. Follow the trailing car as
+  // the field spreads, without altering wheel speed, timing or positions.
+  const roll=samples[0].run.rolling;
+  const span=roll?Math.min(gap,32):gap,centre=last+span*.5;
+  road.position.x=Math.round((hero?samples[follow].x:centre)/40)*40;
+  floor.position.x=road.position.x;
   const reduced=reducedMotion.matches;
   puffCount=0;
   for(const entry of lamps){
@@ -481,7 +490,7 @@ function circuit(canvas){
    if(mode!==3&&mode!==5)tilt=Math.min(1.29,tilt+Math.min(.36,Math.max(0,gap-11)*.014))
   }
   const mid=(Math.max(...cars.map(c=>c.car.position.x+c.L))+Math.min(...cars.map(c=>c.car.position.x-c.L)))*.5;
-  target.set(mid,mode===5?.56:.78,0);
+  target.set(roll?mid-(gap-span)*.5:mid,mode===5?.56:.78,0);
   if(hero){
    target.copy(hero.car.position).setY(hero.h*(mode===5?.386:.49));
    if(close){
@@ -509,6 +518,7 @@ function circuit(canvas){
   let d=0;
   for(const {car,L,h,w} of (hero?[hero]:cars))for(const x of [-L,L])for(const y of [0,h+.04])for(const z of [-w,w]){
    const p=V(x,y,z).add(car.position).sub(target);
+   if(roll&&!hero&&gap>span)p.x=Math.min(p.x,span*.5+x);
    d=Math.max(d,p.dot(back)+Math.max(Math.abs(p.dot(right))/(aspect*.9),Math.abs(p.dot(up))/.62)/Math.tan(camera.fov*pi/360))
   }
   camera.aspect=aspect;camera.far=1800;camera.updateProjectionMatrix();camera.position.copy(target).addScaledVector(back,close?Math.max(1.22,Math.max(1.64,2.35/aspect)/zoom):hero?Math.max(3.21,d*.931/zoom):Math.max(d*.958,6.1));camera.lookAt(target);

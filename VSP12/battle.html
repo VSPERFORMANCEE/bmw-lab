@@ -7,7 +7,7 @@
 <body>
 <header><div class="wrap"><a href="index.html" aria-label="Каталог VSP"><img src="cars/VSP_on_light.svg" alt="VSP"></a><a href="index.html" class="back">← Каталог</a><button id="share"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Поделиться</button></div></header>
 <main class="wrap">
-<div class="intro"><h1>VSP <i>Battle</i></h1><div id="distance" class="toggle"><button data-mode="sprint">0–100 км/ч</button><button data-mode="quarter">¼ мили</button></div></div>
+<div class="intro"><h1>VSP <i>Battle</i></h1><div id="distance" class="toggle"><button data-mode="sprint">0–100 км/ч</button><button data-mode="roll">100–200 км/ч</button><button data-mode="quarter">¼ мили</button></div></div>
 <div class="layout">
 <section id="arena">
 <div id="screen">
@@ -15,6 +15,7 @@
 <div class="hud"><b id="watch">0,00 с</b><div id="lights"><i></i><i></i><i></i></div><label id="cam"><svg viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>Авто</span><select id="lens" aria-label="Ракурс камеры"></select></label></div>
 <div id="banner" role="status" hidden></div>
 <button id="unzoom" hidden>Все машины</button><div id="telemetry"></div></div>
+<p id="rollWarning" role="status" hidden></p>
 <div id="timing" hidden><div class="meter"><i></i><b></b></div><div><b id="rev"></b><span id="guide"></span></div></div>
 <div id="controls"><button id="reset" title="На старт" aria-label="На старт"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.8 6.3"/></svg></button><button id="go">Начать заезд</button><button id="pause" hidden aria-label="Пауза">Ⅱ</button><button id="sound" aria-label="Звук" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><button id="slow" aria-pressed="false">×0,5</button></div>
 <div id="progress"><input type="range" min="0" max="1000" value="0" aria-label="Просмотр заезда" id="seek"><span id="limit"></span></div>

@@ -1,4 +1,50 @@
 const MILE4=402.336;
+// Both high-speed events integrate the same wheel power and road load.
+// Stop at the actual crossing, never round the timer to the next tick.
+function pull(c,curve,m,points,shifts,rolling){
+ const mass=c.mass,cdArea=.61+Math.min(.39,Math.max(0,mass-1350)*.00032);
+ const cvt=c.gear==='Вариатор';
+ let speed=100/3.6,{x,at:time}=points.at(-1),shift=126,cut=0;
+ while(rolling?time<60:x<MILE4&&time<90){
+  const dt=rolling?Math.min(.025,60-time):.025;
+  if(!cvt&&speed*3.6>=shift){shifts.push(time);shift*=1.32;cut=time+.14}
+  const rpm=m.clamp(m.redline*(cvt?.86:.94*speed*3.6/shift),1000,m.redline);
+  const k=Math.round((rpm-1000)/20);
+  const force=time<cut?0:curve.points[k].wheelPower*735.49875/speed;
+  const resistance=.014*mass*9.81+.61*cdArea*speed*speed;
+  const acc=(Math.min(force,mass*(c.awd?10.6:6.9))-resistance)/mass;
+  if(rolling&&time>=cut&&acc<=0)break;
+  const cross=rolling?speed+acc*dt>=200/3.6:x+dt*(speed+.5*acc*dt)>=MILE4;
+  const step=!cross?dt:rolling?(200/3.6-speed)/acc:2*(MILE4-x)/(speed+Math.sqrt(speed*speed+2*acc*(MILE4-x)));
+  x+=step*(speed+.5*acc*step);time+=step;speed+=acc*step;
+  points.push({at:time,v:cross&&rolling?200:speed*3.6,x:cross&&!rolling?MILE4:x});
+  if(cross)break
+ }
+}
+function makeRoll(c,index,fuel){
+ const {Model:m}=vehicleModel(c),base=m.presets[index];
+ const settings={...base,fuel:fuel??base.fuel},curve=m.curve(settings);
+ const points=[{at:0,v:100,x:0}],shifts=[];
+ pull(c,curve,m,points,shifts,true);
+ const end=points.at(-1),unavailable=end.v!==200;
+ const source=QUARTER_REFS[c.id]?.stages,record=source?.[stageNames(c)[index]];
+ let benchmark=null;
+ if(!unavailable&&record?.roll&&!record.ignoreRoll){
+  // Normalize only like-for-like packages. Do not copy times to a different
+  // engine, tune or fuel. Keep the curve's octane response and distance integral.
+  const [hp,nm]=c.values[index];
+  const reference=[{at:0,v:100,x:0}];
+  if(settings.fuel!==base.fuel)pull(c,m.curve(base),m,reference,[],true);
+  const raw=settings.fuel===base.fuel?end.at:reference.at(-1).at;
+  const factor=record.roll*(record.hp/hp)**1.08*(record.nm/nm)**.06/raw;
+  if(Math.abs(record.hp/hp-1)<=.16&&Math.abs(record.nm/nm-1)<=.23&&factor>=.74&&factor<=1.26){
+   for(const p of points){p.at*=factor;p.x*=factor}
+   for(let j=0;j<shifts.length;j++)shifts[j]*=factor;
+   benchmark={...record,exact:hp===record.hp&&nm===record.nm,referenceFuel:base.fuel}
+  }
+ }
+ return {c,index,fuel,settings,benchmark,rolling:true,unavailable,hp:curve.hp.power,nm:curve.nm.torque,start100:0,points,redline:m.redline,shifts:shifts.filter(t=>t<end.at-.12),end}
+}
 // Reuse the simulator's calibrated 0–100 trace, then integrate wheel power in SI units.
 function makeRun(c,index,fuel,quarter,custom,raw=false){
  const {Model:m,Acceleration:a}=vehicleModel(c);
@@ -8,22 +54,7 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
  const shifts=points.filter((p,i)=>i&&points[i-1].v===p.v).map(p=>p.at);
  const initial=points.at(-1),start100=initial.at;
  if(quarter){
-  const mass=c.mass,cdArea=.61+Math.min(.39,Math.max(0,mass-1350)*.00032);
-  let speed=100/3.6,x=initial.x,time=start100,shift=126,cut=0;
-  while(x<MILE4&&time<90){
-   const dt=.025;
-   if(speed*3.6>=shift){shifts.push(time);shift*=1.32;cut=time+.14}
-   const rpm=m.clamp(m.redline*.94*speed*3.6/shift,1000,m.redline);
-   const k=Math.round((rpm-1000)/20);
-   const force=time<cut?0:curve.points[k].wheelPower*735.49875/speed;
-   const resistance=.014*mass*9.81+.61*cdArea*speed*speed;
-   const acc=(Math.min(force,mass*(c.awd?10.6:6.9))-resistance)/mass;
-   const next=speed+acc*dt,dx=dt*(next+speed)/2;
-   const frac=Math.min(1,(MILE4-x)/dx);
-   x+=frac*dx;time+=frac*dt;speed+=acc*dt*frac;
-   points.push({at:time,v:speed*3.6,x});
-   if(frac<1)break
-  }
+  pull(c,curve,m,points,shifts,false);
   if(initial.x>=MILE4){
    const k=points.findIndex(p=>p.x>=MILE4),a=points[k-1],b=points[k],f=(MILE4-a.x)/(b.x-a.x);
    points.splice(k,Infinity,{at:a.at+(b.at-a.at)*f,v:a.v+(b.v-a.v)*f,x:MILE4})
@@ -33,9 +64,10 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
  // The catalogue specifies no octane. Preserve the simulator's relative fuel response.
  const source=quarter&&!raw&&QUARTER_REFS[c.id],record=source?.stages?.[stageNames(c)[index]];
  let benchmark=null;
- if(record&&initial.x<MILE4){
+ if(record?.seconds&&initial.x<MILE4){
   const [hp0,nm0]=c.values[index],exact=hp0===record.hp&&nm0===record.nm;
-  const reference=settings.fuel===m.presets[index].fuel&&!custom?points.at(-1).at:makeRun(c,index,undefined,true,null,true).end.at;
+  const ref=settings.fuel===m.presets[index].fuel&&!custom?{end:points.at(-1),start100,x:initial.x}:makeRun(c,index,undefined,true,null,true);
+  const reference=ref.end.at;
   // Approximate ET dependence on specific power (total exponent about one third).
   const weight=(hp,nm)=>hp**.28*nm**.05;
   const power=weight(hp0,nm0),anchor=weight(record.hp,record.nm);
@@ -43,7 +75,7 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
   // Interpolate between adjacent reference packages on the same car when VSP
   // falls between them. Never extrapolate a large gap across other cars.
   if(!exact){
-   const other=Object.values(source.stages).map(v=>({...v,k:weight(v.hp,v.nm)}))
+   const other=Object.values(source.stages).filter(v=>v.seconds).map(v=>({...v,k:weight(v.hp,v.nm)}))
     .filter(v=>power<anchor?v.k<=power:v.k>=power)
     .sort((a,b)=>Math.abs(a.k-power)-Math.abs(b.k-power))[0];
    if(other&&other.k!==anchor)calibrated=record.seconds+(other.seconds-record.seconds)*(power-anchor)/(other.k-anchor)
@@ -53,7 +85,12 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
   // Stretch the time axis and integrate the scaled velocity above 100. This
   // preserves both position and speed at the join and distance at the finish.
   const k=(dx/span-100/3.6)/(dx/old-100/3.6);
-  if(k>0&&k<4&&span>0){
+  // Reject incompatible ETs instead of inventing an implausible trap speed.
+  // Qualify once at the reference fuel, so changing octane never switches calibration.
+  const refDistance=MILE4-(ref.x??atTrace(ref,ref.start100).x);
+  const refScale=(refDistance/(calibrated-ref.start100)-100/3.6)/(refDistance/(reference-ref.start100)-100/3.6);
+  const exit=ref.end.v,adjusted=100+(exit-100)*refScale;
+  if(k>0&&span>0&&Math.abs(adjusted/exit-1)<=.105){
    const ratio=span/old;
    for(const p of points){
     if(p.at<=start100)continue;
@@ -73,7 +110,7 @@ function makeRun(c,index,fuel,quarter,custom,raw=false){
 // same speed. Both the racing camera and replay use the same timeline.
 function atTrace(run,t){
  const list=run.points;
- if(t<=0)return {v:0,x:0};
+ if(t<=0)return {v:list[0].v,x:t*list[0].v/3.6};
  if(t>=run.end.at)return {v:run.end.v,x:run.end.x+(t-run.end.at)*run.end.v/3.6};
  let lo=0,hi=list.length-1;
  while(hi-lo>1){let j=(lo+hi)>>1;if(list[j].at<t)lo=j;else hi=j}
@@ -87,7 +124,7 @@ function drivePoint(run,t,driver){
   track-=loss;coast+=loss*atTrace(run,item.at).v/3.6
  }
  const p=atTrace(run,track);
- return {x:p.x+coast,v:p.v,track}
+ return {x:p.x+coast+(run.rolling?(driver?.reaction||0)*100/3.6:0),v:p.v,track}
 }
 function finishTime(run,driver,quarter){
  if(!driver)return run.end.at;

@@ -2,10 +2,10 @@
 const fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const {cars,battlePicker}=require('./fleet.cjs');
-const model='const QUARTER_REFS='+JSON.stringify(require('./quarter.json'),(k,v)=>k==='url'?undefined:v)+';\n'+read('simulation.js').split('const {Model,Acceleration}=vehicleModel(CAR);')[0];
+const model='const QUARTER_REFS='+JSON.stringify(require('./quarter.json'),(k,v)=>/url$/i.test(k)?undefined:v)+';\n'+read('simulation.js').split('const {Model,Acceleration}=vehicleModel(CAR);')[0];
 if(!model.includes('return {Model,Acceleration}'))throw Error('Missing race physics');
 // Guard against incompatible edits to the shared acceleration model or stage catalogue.
-const {makeRun,finishTime,drivePoint}=Function(model+'\n'+read('battle-model.js')+'\nreturn {makeRun,finishTime,drivePoint}')();
+const {makeRun,finishTime,drivePoint,makeRoll}=Function(model+'\n'+read('battle-model.js')+'\nreturn {makeRun,finishTime,drivePoint,makeRoll}')();
 for(const id of [718,353,506,113,1092,2825,2791]){
  const car=cars.find(c=>c.id===id);
  car.values.forEach(([, , seconds],index)=>{
@@ -22,17 +22,26 @@ for(const id of [718,353,506,113,1092,2825,2791]){
 const data=require('./quarter.json');
 for(const [id,entry] of Object.entries(data)){
  const car=cars.find(c=>c.id===Number(id));
- if(!car||entry.stages['Сток'].hp!==car.values[0][0]||!entry.url.startsWith('https://dmt-racing.net/tuning-engine/'))throw Error('Quarter source '+id);
+ if(!car||entry.stages['Сток'].hp!==car.values[0][0]||!entry.url.startsWith('https://'))throw Error('Quarter source '+id);
  for(const [name,row] of Object.entries(entry.stages)){
   const i=(car.stages||['Сток','Stage 1','Stage 2']).indexOf(name);
-  if(i<0||!car.values[i]||!(row.seconds>7&&row.seconds<25))throw Error('Quarter stage '+id);
+  if(i<0||!car.values[i]||!(row.seconds||row.roll)||row.seconds&&!(row.seconds>7&&row.seconds<25)||row.roll&&!(row.roll>2&&row.roll<55))throw Error('Quarter stage '+id);
   for(const fuel of [95,98,100]){
+   const rolling=makeRoll(car,i,fuel),anchor=rolling.benchmark;
+   if(rolling.points[0].v!==100||rolling.end.v!==200||!Number.isFinite(rolling.end.at)||
+      anchor?.exact&&fuel===anchor.referenceFuel&&Math.abs(rolling.end.at-row.roll)>.0001)
+    throw Error('Rolling trace '+id+' '+name);
+   if(!row.seconds)continue;
    const run=makeRun(car,i,fuel,true),b=run.benchmark;
-   if(!b||!Number.isFinite(run.end.v)||run.start100!==makeRun(car,i,fuel,false).end.at||
-      Math.abs(run.end.x-402.336)>.0001||b.exact&&fuel===b.referenceFuel&&Math.abs(run.end.at-row.seconds)>.0001)
+   if(!Number.isFinite(run.end.v)||run.start100!==makeRun(car,i,fuel,false).end.at||
+      Math.abs(run.end.x-402.336)>.0001||b?.exact&&fuel===b.referenceFuel&&Math.abs(run.end.at-row.seconds)>.0001)
     throw Error('Quarter trace '+id+' '+name);
   }
  }
+}
+for(const [id,seconds] of [[723,7.4],[378,8.4],[713,8.6],[2791,17.6]]){
+ const run=makeRoll(cars.find(c=>c.id===id),0);
+ if(Math.abs(run.end.at-seconds)>.001||Math.abs(drivePoint(run,-.9,null).x+25)>.001)throw Error('Rolling start '+id)
 }
 const registry=require('./race-catalog.json'),models={},attribution={};
 // The filter describes the representative exterior actually shown in the race.

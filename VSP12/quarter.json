@@ -5,22 +5,26 @@
       "Сток": {
         "hp": 225,
         "nm": 350,
-        "seconds": 14.4
+        "seconds": 14.4,
+        "roll": 20.5
       },
       "Stage 1": {
         "hp": 320,
         "nm": 450,
-        "seconds": 13.6
+        "seconds": 13.6,
+        "roll": 15.8
       },
       "Stage 2": {
         "hp": 330,
         "nm": 480,
-        "seconds": 12.5
+        "seconds": 12.5,
+        "roll": 12.1
       },
       "Stage 3": {
         "hp": 420,
         "nm": 560,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 9.9
       }
     }
   },
@@ -30,22 +34,26 @@
       "Сток": {
         "hp": 249,
         "nm": 370,
-        "seconds": 13.9
+        "seconds": 13.9,
+        "roll": 16.8
       },
       "Stage 1": {
         "hp": 320,
         "nm": 480,
-        "seconds": 13
+        "seconds": 13,
+        "roll": 15.8
       },
       "Stage 2": {
         "hp": 335,
         "nm": 510,
-        "seconds": 12.4
+        "seconds": 12.4,
+        "roll": 12.1
       },
       "Stage 3": {
         "hp": 420,
         "nm": 560,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 9.9
       }
     }
   },
@@ -55,22 +63,26 @@
       "Сток": {
         "hp": 249,
         "nm": 370,
-        "seconds": 13.9
+        "seconds": 13.9,
+        "roll": 16.8
       },
       "Stage 1": {
         "hp": 320,
         "nm": 480,
-        "seconds": 13
+        "seconds": 13,
+        "roll": 15.8
       },
       "Stage 2": {
         "hp": 335,
         "nm": 510,
-        "seconds": 12.4
+        "seconds": 12.4,
+        "roll": 12.1
       },
       "Stage 3": {
         "hp": 420,
         "nm": 560,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 9.9
       }
     }
   },
@@ -80,22 +92,26 @@
       "Сток": {
         "hp": 249,
         "nm": 370,
-        "seconds": 14.4
+        "seconds": 14.4,
+        "roll": 17.5
       },
       "Stage 1": {
         "hp": 320,
         "nm": 480,
-        "seconds": 13.3
+        "seconds": 13.3,
+        "roll": 16.3
       },
       "Stage 2": {
         "hp": 335,
         "nm": 510,
-        "seconds": 12.8
+        "seconds": 12.8,
+        "roll": 12.6
       },
       "Stage 3": {
         "hp": 420,
         "nm": 560,
-        "seconds": 12
+        "seconds": 12,
+        "roll": 10.1
       }
     }
   },
@@ -105,22 +121,26 @@
       "Сток": {
         "hp": 249,
         "nm": 370,
-        "seconds": 14.4
+        "seconds": 14.4,
+        "roll": 17.5
       },
       "Stage 1": {
         "hp": 320,
         "nm": 480,
-        "seconds": 13.3
+        "seconds": 13.3,
+        "roll": 16.3
       },
       "Stage 2": {
         "hp": 335,
         "nm": 510,
-        "seconds": 12.8
+        "seconds": 12.8,
+        "roll": 12.6
       },
       "Stage 3": {
         "hp": 420,
         "nm": 560,
-        "seconds": 12
+        "seconds": 12,
+        "roll": 10.1
       }
     }
   },
@@ -130,22 +150,26 @@
       "Сток": {
         "hp": 420,
         "nm": 600,
-        "seconds": 12.4
+        "seconds": 12.4,
+        "roll": 12.1
       },
       "Stage 1": {
         "hp": 530,
         "nm": 770,
-        "seconds": 12
+        "seconds": 12,
+        "roll": 9.5
       },
       "Stage 2": {
         "hp": 570,
         "nm": 820,
-        "seconds": 11.6
+        "seconds": 11.6,
+        "roll": 8.9
       },
       "Stage 3": {
         "hp": 850,
         "nm": 1150,
-        "seconds": 10.3
+        "seconds": 10.3,
+        "roll": 5.5
       }
     }
   },
@@ -155,22 +179,26 @@
       "Сток": {
         "hp": 435,
         "nm": 600,
-        "seconds": 12.4
+        "seconds": 12.4,
+        "roll": 11.9
       },
       "Stage 1": {
         "hp": 530,
         "nm": 770,
-        "seconds": 12
+        "seconds": 12,
+        "roll": 9.5
       },
       "Stage 2": {
         "hp": 570,
         "nm": 820,
-        "seconds": 11.6
+        "seconds": 11.6,
+        "roll": 8.9
       },
       "Stage 3": {
         "hp": 850,
         "nm": 1150,
-        "seconds": 10.3
+        "seconds": 10.3,
+        "roll": 5.5
       }
     }
   },
@@ -180,17 +208,20 @@
       "Сток": {
         "hp": 220,
         "nm": 350,
-        "seconds": 15
+        "seconds": 15,
+        "roll": 21
       },
       "Stage 1": {
         "hp": 270,
         "nm": 440,
-        "seconds": 13.8
+        "seconds": 13.8,
+        "roll": 16
       },
       "Stage 2": {
         "hp": 290,
         "nm": 460,
-        "seconds": 13.3
+        "seconds": 13.3,
+        "roll": 15.7
       }
     }
   },
@@ -200,12 +231,14 @@
       "Сток": {
         "hp": 249,
         "nm": 370,
-        "seconds": 14.4
+        "seconds": 14.4,
+        "roll": 17.5
       },
       "Stage 2": {
         "hp": 335,
         "nm": 510,
-        "seconds": 12.8
+        "seconds": 12.8,
+        "roll": 12.6
       }
     }
   },
@@ -215,17 +248,20 @@
       "Сток": {
         "hp": 340,
         "nm": 450,
-        "seconds": 13.4
+        "seconds": 13.4,
+        "roll": 13.1
       },
       "Stage 1": {
         "hp": 420,
         "nm": 610,
-        "seconds": 12.3
+        "seconds": 12.3,
+        "roll": 10.7
       },
       "Stage 2": {
         "hp": 440,
         "nm": 640,
-        "seconds": 11.9
+        "seconds": 11.9,
+        "roll": 9.8
       }
     }
   },
@@ -235,17 +271,20 @@
       "Сток": {
         "hp": 367,
         "nm": 465,
-        "seconds": 12.9
+        "seconds": 12.9,
+        "roll": 12.5
       },
       "Stage 1": {
         "hp": 420,
         "nm": 610,
-        "seconds": 12.3
+        "seconds": 12.3,
+        "roll": 10.7
       },
       "Stage 2": {
         "hp": 440,
         "nm": 640,
-        "seconds": 11.9
+        "seconds": 11.9,
+        "roll": 9.8
       }
     }
   },
@@ -255,22 +294,26 @@
       "Сток": {
         "hp": 580,
         "nm": 650,
-        "seconds": 12.5
+        "seconds": 12.5,
+        "roll": 10
       },
       "Stage 1": {
         "hp": 680,
         "nm": 800,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 730,
         "nm": 900,
-        "seconds": 11
+        "seconds": 11,
+        "roll": 6.4
       },
       "Stage 3": {
         "hp": 1100,
         "nm": 1400,
-        "seconds": 10.3
+        "seconds": 10.3,
+        "roll": 5.6
       }
     }
   },
@@ -280,22 +323,26 @@
       "Сток": {
         "hp": 560,
         "nm": 700,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 8.1
       },
       "Stage 1": {
         "hp": 710,
         "nm": 1000,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 10.2
+        "seconds": 10.2,
+        "roll": 5.9
       },
       "Stage 3": {
         "hp": 1100,
         "nm": 1300,
-        "seconds": 9.7
+        "seconds": 9.7,
+        "roll": 4.9
       }
     }
   },
@@ -305,22 +352,26 @@
       "Сток": {
         "hp": 560,
         "nm": 700,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 8.1
       },
       "Stage 1": {
         "hp": 710,
         "nm": 1000,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 10.2
+        "seconds": 10.2,
+        "roll": 5.9
       },
       "Stage 3": {
         "hp": 1100,
         "nm": 1300,
-        "seconds": 9.7
+        "seconds": 9.7,
+        "roll": 4.9
       }
     }
   },
@@ -330,22 +381,38 @@
       "Сток": {
         "hp": 605,
         "nm": 700,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 7.8
       },
       "Stage 1": {
         "hp": 710,
         "nm": 1000,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 10.2
+        "seconds": 10.2,
+        "roll": 5.9
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1300,
-        "seconds": 9.7
+        "seconds": 9.7,
+        "roll": 4.9
+      }
+    }
+  },
+  "374": {
+    "url": "https://www.caranddriver.com/reviews/a34631077/2021-audi-rs6-avant-by-the-numbers/",
+    "speedUrl": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/15950/file/00f52e48ecf386a2df7f60327d91f2e96ce93a50/de_BasisInfo_RS_6_Avant.pdf?1573802095=&disposition=attachment#page=2",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 800,
+        "seconds": 11.5,
+        "roll": 8.4
       }
     }
   },
@@ -355,22 +422,26 @@
       "Сток": {
         "hp": 560,
         "nm": 700,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 8.1
       },
       "Stage 1": {
         "hp": 710,
         "nm": 1000,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 9.9
+        "seconds": 9.9,
+        "roll": 5.3
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1300,
-        "seconds": 9.6
+        "seconds": 9.6,
+        "roll": 4.9
       }
     }
   },
@@ -380,22 +451,26 @@
       "Сток": {
         "hp": 560,
         "nm": 700,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 8.1
       },
       "Stage 1": {
         "hp": 710,
         "nm": 1000,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 9.9
+        "seconds": 9.9,
+        "roll": 5.3
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1300,
-        "seconds": 9.6
+        "seconds": 9.6,
+        "roll": 4.9
       }
     }
   },
@@ -405,22 +480,38 @@
       "Сток": {
         "hp": 605,
         "nm": 700,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 7.8
       },
       "Stage 1": {
         "hp": 710,
         "nm": 1000,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 9.9
+        "seconds": 9.9,
+        "roll": 5.3
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1300,
-        "seconds": 9.6
+        "seconds": 9.6,
+        "roll": 4.9
+      }
+    }
+  },
+  "378": {
+    "url": "https://www.caranddriver.com/audi/rs7-2021",
+    "speedUrl": "https://uploads.audi-mediacenter.com/system/production/uploaded_files/23923/file/cc099a5b5680c81b27eab543996bb9b49f0b3f11/230607_BI_RS_7_Sportback_EN.pdf?1686126117=&disposition=attachment#page=6",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 800,
+        "seconds": 11.3,
+        "roll": 8.4
       }
     }
   },
@@ -430,24 +521,31 @@
       "Сток": {
         "hp": 300,
         "nm": 380,
-        "seconds": 14.3
+        "seconds": 13,
+        "roll": 14.2,
+        "previous": 14.3
       },
       "Stage 1": {
         "hp": 350,
         "nm": 480,
-        "seconds": 11.3
+        "seconds": 11.3,
+        "roll": 11.8
       },
       "Stage 2": {
         "hp": 380,
         "nm": 500,
-        "seconds": 10.8
+        "seconds": 10.8,
+        "roll": 8.3,
+        "ignoreRoll": true
       },
       "Stage 3": {
         "hp": 500,
         "nm": 600,
-        "seconds": 10.3
+        "seconds": 10.3,
+        "roll": 6.6
       }
-    }
+    },
+    "quarterUrl": "https://fastestlaps.com/tests/bilk46til7rh"
   },
   "382": {
     "url": "https://dmt-racing.net/tuning-engine/ru-audi-s3-2016-8v-mk2-2-0-tfsi-310hp/",
@@ -455,22 +553,128 @@
       "Сток": {
         "hp": 310,
         "nm": 400,
-        "seconds": 13.9
+        "seconds": 13,
+        "roll": 14,
+        "previous": 13.9
       },
       "Stage 1": {
         "hp": 350,
         "nm": 480,
-        "seconds": 11.3
+        "seconds": 11.3,
+        "roll": 11.8
       },
       "Stage 2": {
         "hp": 380,
         "nm": 520,
-        "seconds": 10.8
+        "seconds": 10.8,
+        "roll": 10.3
       },
       "Stage 3": {
         "hp": 500,
         "nm": 600,
-        "seconds": 10
+        "seconds": 10,
+        "roll": 6.6
+      }
+    },
+    "quarterUrl": "https://fastestlaps.com/models/audi-s3-sedan-8v-310-ps"
+  },
+  "394": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-s6-2012-2014-c7-mk1-4-0-tfsi-420hp/",
+    "stages": {
+      "Сток": {
+        "hp": 420,
+        "nm": 550,
+        "roll": 11.4
+      },
+      "Stage 1": {
+        "hp": 530,
+        "nm": 770,
+        "roll": 8.6
+      },
+      "Stage 2": {
+        "hp": 570,
+        "nm": 820,
+        "roll": 8.1
+      },
+      "Stage 3": {
+        "hp": 880,
+        "nm": 1180,
+        "roll": 5.1
+      }
+    }
+  },
+  "395": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-audi-s6-2014-c7-mk2-4-0-tfsi-450hp/",
+    "stages": {
+      "Сток": {
+        "hp": 450,
+        "nm": 550,
+        "roll": 11
+      },
+      "Stage 1": {
+        "hp": 530,
+        "nm": 770,
+        "roll": 8.6
+      },
+      "Stage 2": {
+        "hp": 570,
+        "nm": 820,
+        "roll": 8.1
+      },
+      "Stage 3": {
+        "hp": 880,
+        "nm": 1180,
+        "roll": 5.1
+      }
+    }
+  },
+  "398": {
+    "url": "https://dmt-racing.net/tuning-engine/chip-tjuning-audi-s7-4g-mk1-4-0-tfsi-2012-2014-420hp/",
+    "stages": {
+      "Сток": {
+        "hp": 420,
+        "nm": 550,
+        "roll": 11.4
+      },
+      "Stage 1": {
+        "hp": 530,
+        "nm": 770,
+        "roll": 8.6
+      },
+      "Stage 2": {
+        "hp": 570,
+        "nm": 820,
+        "roll": 8.1
+      },
+      "Stage 3": {
+        "hp": 880,
+        "nm": 1180,
+        "roll": 5.1
+      }
+    }
+  },
+  "399": {
+    "url": "https://dmt-racing.net/tuning-engine/chip-tjuning-audi-s7-4g-mk2-4-0-tfsi-2014-450hp/",
+    "stages": {
+      "Сток": {
+        "hp": 450,
+        "nm": 550,
+        "roll": 11
+      },
+      "Stage 1": {
+        "hp": 530,
+        "nm": 770,
+        "roll": 8.6
+      },
+      "Stage 2": {
+        "hp": 570,
+        "nm": 820,
+        "roll": 8.1
+      },
+      "Stage 3": {
+        "hp": 880,
+        "nm": 1180,
+        "roll": 5.1
       }
     }
   },
@@ -480,22 +684,26 @@
       "Сток": {
         "hp": 520,
         "nm": 650,
-        "seconds": 12.2
+        "seconds": 12.2,
+        "roll": 9.8
       },
       "Stage 1": {
         "hp": 680,
         "nm": 900,
-        "seconds": 11.6
+        "seconds": 11.6,
+        "roll": 7.7
       },
       "Stage 2": {
         "hp": 720,
         "nm": 1100,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 5.7
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1300,
-        "seconds": 10
+        "seconds": 10,
+        "roll": 5
       }
     }
   },
@@ -505,22 +713,26 @@
       "Сток": {
         "hp": 520,
         "nm": 650,
-        "seconds": 12.2
+        "seconds": 12.2,
+        "roll": 9.8
       },
       "Stage 1": {
         "hp": 680,
         "nm": 900,
-        "seconds": 11.6
+        "seconds": 11.6,
+        "roll": 7.7
       },
       "Stage 2": {
         "hp": 720,
         "nm": 1100,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 5.7
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1300,
-        "seconds": 10
+        "seconds": 10,
+        "roll": 5
       }
     }
   },
@@ -530,22 +742,26 @@
       "Сток": {
         "hp": 605,
         "nm": 700,
-        "seconds": 11.9
+        "seconds": 11.9,
+        "roll": 8.9
       },
       "Stage 1": {
         "hp": 710,
         "nm": 1000,
-        "seconds": 10.7
+        "seconds": 10.7,
+        "roll": 6.8
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 10.4
+        "seconds": 10.4,
+        "roll": 5.6
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1300,
-        "seconds": 10
+        "seconds": 10,
+        "roll": 5
       }
     }
   },
@@ -555,24 +771,31 @@
       "Сток": {
         "hp": 354,
         "nm": 470,
-        "seconds": 12.5
+        "seconds": 13.7,
+        "roll": 14,
+        "previous": 12.5
       },
       "Stage 1": {
         "hp": 410,
         "nm": 520,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 15.5,
+        "ignoreRoll": true
       },
       "Stage 2": {
         "hp": 430,
         "nm": 560,
-        "seconds": 11.1
+        "seconds": 11.1,
+        "roll": 12.3
       },
       "Stage 3": {
         "hp": 650,
         "nm": 850,
-        "seconds": 10.6
+        "seconds": 10.6,
+        "roll": 11.5
       }
-    }
+    },
+    "quarterUrl": "https://www.caranddriver.com/reviews/a15110350/2014-audi-sq5-test-review/"
   },
   "451": {
     "url": "https://dmt-racing.net/tuning-engine/ru-bentley-continental-2011-2015-gt-4-0-507hp/",
@@ -580,17 +803,20 @@
       "Сток": {
         "hp": 507,
         "nm": 660,
-        "seconds": 12.5
+        "seconds": 12.5,
+        "roll": 10.1
       },
       "Stage 1": {
         "hp": 690,
         "nm": 900,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 7.9
       },
       "Stage 2": {
         "hp": 720,
         "nm": 1100,
-        "seconds": 10.9
+        "seconds": 10.9,
+        "roll": 6.8
       }
     }
   },
@@ -600,17 +826,20 @@
       "Сток": {
         "hp": 528,
         "nm": 680,
-        "seconds": 12.5
+        "seconds": 12.5,
+        "roll": 10.1
       },
       "Stage 1": {
         "hp": 690,
         "nm": 900,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 7.9
       },
       "Stage 2": {
         "hp": 720,
         "nm": 1000,
-        "seconds": 10.9
+        "seconds": 10.9,
+        "roll": 6.8
       }
     }
   },
@@ -620,17 +849,20 @@
       "Сток": {
         "hp": 580,
         "nm": 700,
-        "seconds": 12.5
+        "seconds": 12.5,
+        "roll": 10.1
       },
       "Stage 1": {
         "hp": 690,
         "nm": 900,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 7.9
       },
       "Stage 2": {
         "hp": 720,
         "nm": 1000,
-        "seconds": 10.9
+        "seconds": 10.9,
+        "roll": 6.8
       }
     }
   },
@@ -640,17 +872,20 @@
       "Сток": {
         "hp": 507,
         "nm": 660,
-        "seconds": 12.5
+        "seconds": 12.5,
+        "roll": 10.1
       },
       "Stage 1": {
         "hp": 690,
         "nm": 900,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 7.9
       },
       "Stage 2": {
         "hp": 720,
         "nm": 1000,
-        "seconds": 10.9
+        "seconds": 10.9,
+        "roll": 6.8
       }
     }
   },
@@ -660,17 +895,92 @@
       "Сток": {
         "hp": 528,
         "nm": 680,
-        "seconds": 12.5
+        "seconds": 12.5,
+        "roll": 10.1
       },
       "Stage 1": {
         "hp": 690,
         "nm": 900,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 7.9
       },
       "Stage 2": {
         "hp": 720,
         "nm": 1000,
-        "seconds": 10.9
+        "seconds": 10.9,
+        "roll": 6.8
+      }
+    }
+  },
+  "526": {
+    "url": "https://www.caranddriver.com/reviews/a15100068/2017-bmw-m240i-coupe-automatic-tested-review/",
+    "stages": {
+      "Сток": {
+        "hp": 340,
+        "nm": 500,
+        "seconds": 12.7
+      }
+    }
+  },
+  "646": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-2016-5er-g30-m550i-462hp/",
+    "stages": {
+      "Сток": {
+        "hp": 462,
+        "nm": 650,
+        "roll": 9.5
+      },
+      "Stage 1": {
+        "hp": 560,
+        "nm": 780,
+        "roll": 8.3
+      },
+      "Stage 2": {
+        "hp": 590,
+        "nm": 830,
+        "roll": 7.8
+      }
+    }
+  },
+  "684": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-2019-7er-g1x-750i-530hp/",
+    "stages": {
+      "Сток": {
+        "hp": 530,
+        "nm": 750,
+        "roll": 10.5
+      },
+      "Stage 1": {
+        "hp": 680,
+        "nm": 850,
+        "roll": 8
+      },
+      "Stage 2": {
+        "hp": 720,
+        "nm": 900,
+        "roll": 7.4
+      }
+    }
+  },
+  "713": {
+    "url": "https://www.caranddriver.com/reviews/a37286079/2021-bmw-m3-competition-by-the-numbers/",
+    "speedUrl": "https://www.press.bmwgroup.com/belux/article/attachment/T0317559FR/461188#page=3",
+    "stages": {
+      "Сток": {
+        "hp": 510,
+        "nm": 650,
+        "seconds": 11.6,
+        "roll": 8.6
+      }
+    }
+  },
+  "718": {
+    "url": "https://www.press.bmwgroup.com/belux/article/attachment/T0317559FR/461188#page=3",
+    "stages": {
+      "Сток": {
+        "hp": 510,
+        "nm": 650,
+        "roll": 8.6
       }
     }
   },
@@ -680,17 +990,20 @@
       "Сток": {
         "hp": 560,
         "nm": 680,
-        "seconds": 12.1
+        "seconds": 12.1,
+        "roll": 8
       },
       "Stage 1": {
         "hp": 700,
         "nm": 860,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 6.6
       },
       "Stage 2": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 6
       }
     }
   },
@@ -700,17 +1013,20 @@
       "Сток": {
         "hp": 575,
         "nm": 680,
-        "seconds": 11.9
+        "seconds": 11.9,
+        "roll": 7.5
       },
       "Stage 1": {
         "hp": 700,
         "nm": 860,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 6.6
       },
       "Stage 2": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 6
       }
     }
   },
@@ -720,17 +1036,20 @@
       "Сток": {
         "hp": 600,
         "nm": 700,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 7.3
       },
       "Stage 1": {
         "hp": 700,
         "nm": 860,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 6.6
       },
       "Stage 2": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 6
       }
     }
   },
@@ -740,22 +1059,26 @@
       "Сток": {
         "hp": 600,
         "nm": 750,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 7.4
       },
       "Stage 1": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 10.5
+        "seconds": 10.5,
+        "roll": 6.2
       },
       "Stage 2": {
         "hp": 800,
         "nm": 1100,
-        "seconds": 9.9
+        "seconds": 9.9,
+        "roll": 5.1
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1200,
-        "seconds": 9.53
+        "seconds": 9.53,
+        "roll": 4.05
       }
     }
   },
@@ -765,22 +1088,26 @@
       "Сток": {
         "hp": 625,
         "nm": 750,
-        "seconds": 11
+        "seconds": 11,
+        "roll": 7
       },
       "Stage 1": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 10.5
+        "seconds": 10.5,
+        "roll": 6.2
       },
       "Stage 2": {
         "hp": 800,
         "nm": 1100,
-        "seconds": 10.1
+        "seconds": 10.1,
+        "roll": 5.3
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1200,
-        "seconds": 9.5
+        "seconds": 9.5,
+        "roll": 4.7
       }
     }
   },
@@ -790,17 +1117,20 @@
       "Сток": {
         "hp": 560,
         "nm": 680,
-        "seconds": 12.1
+        "seconds": 12.1,
+        "roll": 8
       },
       "Stage 1": {
         "hp": 700,
         "nm": 860,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 6.6
       },
       "Stage 2": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 6
       }
     }
   },
@@ -810,17 +1140,20 @@
       "Сток": {
         "hp": 575,
         "nm": 680,
-        "seconds": 11.9
+        "seconds": 11.9,
+        "roll": 7.5
       },
       "Stage 1": {
         "hp": 700,
         "nm": 860,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 6.6
       },
       "Stage 2": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 6
       }
     }
   },
@@ -830,17 +1163,20 @@
       "Сток": {
         "hp": 600,
         "nm": 700,
-        "seconds": 11.8
+        "seconds": 11.8,
+        "roll": 7.3
       },
       "Stage 1": {
         "hp": 700,
         "nm": 860,
-        "seconds": 11.5
+        "seconds": 11.5,
+        "roll": 6.6
       },
       "Stage 2": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 6
       }
     }
   },
@@ -850,22 +1186,26 @@
       "Сток": {
         "hp": 600,
         "nm": 750,
-        "seconds": 11.2
+        "seconds": 11.2,
+        "roll": 7.4
       },
       "Stage 1": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 10.4
+        "seconds": 10.4,
+        "roll": 6
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 10.1
+        "seconds": 10.1,
+        "roll": 5.3
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1200,
-        "seconds": 9.7
+        "seconds": 9.7,
+        "roll": 4.6
       }
     }
   },
@@ -875,22 +1215,26 @@
       "Сток": {
         "hp": 625,
         "nm": 750,
-        "seconds": 11
+        "seconds": 11,
+        "roll": 7.2
       },
       "Stage 1": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 10.4
+        "seconds": 10.4,
+        "roll": 6
       },
       "Stage 2": {
         "hp": 810,
         "nm": 1100,
-        "seconds": 10.1
+        "seconds": 10.1,
+        "roll": 5.3
       },
       "Stage 3": {
         "hp": 950,
         "nm": 1200,
-        "seconds": 9.7
+        "seconds": 9.7,
+        "roll": 4.6
       }
     }
   },
@@ -900,22 +1244,146 @@
       "Сток": {
         "hp": 575,
         "nm": 750,
-        "seconds": 12
+        "seconds": 12,
+        "roll": 10.4
       },
       "Stage 1": {
         "hp": 710,
         "nm": 860,
-        "seconds": 11.6
+        "seconds": 11.6,
+        "roll": 8.7
       },
       "Stage 2": {
         "hp": 750,
         "nm": 1000,
-        "seconds": 11.3
+        "seconds": 11.3,
+        "roll": 7.8
       },
       "Stage 3": {
         "hp": 850,
         "nm": 1050,
-        "seconds": 11
+        "seconds": 11,
+        "roll": 6.8
+      }
+    }
+  },
+  "845": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-x5-m-f95-2020-600hp/",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 750,
+        "roll": 9.7
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "roll": 7.9
+      },
+      "Stage 2": {
+        "hp": 850,
+        "nm": 1170,
+        "roll": 7.3
+      }
+    }
+  },
+  "846": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-x5-m-f95-m-competition-2020-625hp/",
+    "stages": {
+      "Сток": {
+        "hp": 625,
+        "nm": 750,
+        "roll": 9.5
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "roll": 7.9
+      },
+      "Stage 2": {
+        "hp": 850,
+        "nm": 1170,
+        "roll": 7.3
+      }
+    }
+  },
+  "873": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-x6-m-f96-2020-600hp/",
+    "stages": {
+      "Сток": {
+        "hp": 600,
+        "nm": 750,
+        "roll": 9.7
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "roll": 7.9
+      },
+      "Stage 2": {
+        "hp": 850,
+        "nm": 1170,
+        "roll": 7.3
+      }
+    }
+  },
+  "874": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-bmw-x6-m-f96-m-competition-2020-625hp/",
+    "stages": {
+      "Сток": {
+        "hp": 625,
+        "nm": 750,
+        "roll": 9.5
+      },
+      "Stage 1": {
+        "hp": 750,
+        "nm": 1000,
+        "roll": 7.9
+      },
+      "Stage 2": {
+        "hp": 850,
+        "nm": 1170,
+        "roll": 7.3
+      }
+    }
+  },
+  "1526": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-mercedes-2018-amg-gt-4-door-amg-gt-63-585-hp/",
+    "stages": {
+      "Сток": {
+        "hp": 585,
+        "nm": 800,
+        "roll": 7.9
+      },
+      "Stage 1": {
+        "hp": 780,
+        "nm": 1050,
+        "roll": 6.3
+      },
+      "Stage 2": {
+        "hp": 820,
+        "nm": 1100,
+        "roll": 5.8
+      }
+    }
+  },
+  "1527": {
+    "url": "https://dmt-racing.net/tuning-engine/ru-mercedes-2018-amg-gt-4-door-amg-gt-63-s-639-hp/",
+    "stages": {
+      "Сток": {
+        "hp": 639,
+        "nm": 900,
+        "roll": 7.4
+      },
+      "Stage 1": {
+        "hp": 780,
+        "nm": 1050,
+        "roll": 6.3
+      },
+      "Stage 2": {
+        "hp": 820,
+        "nm": 1100,
+        "roll": 5.8
       }
     }
   },
@@ -925,17 +1393,32 @@
       "Сток": {
         "hp": 252,
         "nm": 370,
-        "seconds": 14.4
+        "seconds": 14.4,
+        "roll": 17.5
       },
       "Stage 1": {
         "hp": 320,
         "nm": 480,
-        "seconds": 13.3
+        "seconds": 13.3,
+        "roll": 16.3
       },
       "Stage 2": {
         "hp": 335,
         "nm": 510,
-        "seconds": 12.8
+        "seconds": 12.8,
+        "roll": 12.6
+      }
+    }
+  },
+  "2791": {
+    "url": "https://fastestlaps.com/models/vw-golf-gti-mk-vii-220-ps",
+    "stages": {
+      "Сток": {
+        "hp": 220,
+        "nm": 350,
+        "seconds": 14.4,
+        "roll": 17.6,
+        "estimatedRoll": true
       }
     }
   }
