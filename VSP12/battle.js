@@ -14,7 +14,7 @@ function choice(c,index=0,fuel){
  return {c,index,armed:true,fuel:[95,98,100].includes(fuel)?fuel:standard(c,index)}
 }
 const list=(params.get('grid')||'').split('~').slice(0,4).map(s=>s.split('.').map(Number)).filter(a=>getCar(a[0])).map(([id,i,f])=>choice(getCar(id),i,f));
-const first=getCar(params.get('car'))||getCar(718);
+const first=getCar(params.get('car'))||getCar(window.vspLab?.id)||getCar(718);
 let slots=list.length>=2?list:[choice(first,+params.get('stage'),+params.get('fuel')),choice(getCar(first.id===353?718:353))];
 // A lane can compare the same car and Stage with and without a prepared start.
 const launchMask=params.get('lc')||'';
@@ -123,6 +123,7 @@ $('garage').addEventListener('click',e=>{
 $('close').onclick=()=>$('garage').close();
 $('add').onclick=()=>openPicker(slots.length);
 function setup(){
+ window.vspLab?.select(slots[manual?seat:0].c.id);
  follow=-1;if(cam===7)setLens(0);resetView();$('screen').classList.remove('detail');$('unzoom').hidden=true;
  $('slots').replaceChildren();$('seat').replaceChildren();
  $('add').hidden=slots.length>=4;

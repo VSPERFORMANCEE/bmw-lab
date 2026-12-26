@@ -88,7 +88,7 @@ const footer=document.querySelector('footer');
 const state=history.state||{};
 $('raceType').value=state.race||'402';
 $('raceType').onchange=()=>{sync();remember()};
-const selected=new Set((state.ids||[]).filter(id=>byId.has(id)).slice(0,4));
+const selected=new Set((state.ids||[window.vspLab?.id]).filter(id=>byId.has(id)).slice(0,4));
 let limit=state.limit||36,results=[];
 for(const k of ['q','brand','batch'])$(k).value=state[k]||'';
 function remember(){
@@ -98,6 +98,7 @@ function measure(){document.body.style.setProperty('--dock',footer.offsetHeight+
 new ResizeObserver(measure).observe(footer);
 function sync(){
  const ids=[...selected],n=ids.length;
+ if(window.vspLab?.id!==ids[0])window.vspLab?.select(ids[0]);
  $('picks').replaceChildren(...ids.map((id,i)=>{
   const c=byId.get(id),btn=el('button'),name=[c.model,c.gen].filter(Boolean).join(' ')+' · '+c.hp;
   btn.append(el('span',(i+1)+'. '+name));btn.title=name;btn.setAttribute('aria-label','Убрать '+name);
@@ -107,7 +108,7 @@ function sync(){
  $('raceType').hidden=n<2;
  $('start').textContent='В заезд · '+n+'/4 →';
  $('start').href=route(ids.map(id=>id+'.0.98').join('~'),'front',$('raceType').value);
- $('track').href=n>=2?$('start').href:'Battle.html';
+ $('track').href=n>=2?$('start').href:n?'Battle.html?car='+ids[0]:'Battle.html';
  for(const btn of document.querySelectorAll('.add')){
   const on=selected.has(Number(btn.dataset.id));
   btn.disabled=n===4&&!on;btn.textContent=on?'Убрать':'+ В заезд';

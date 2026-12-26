@@ -61,4 +61,5 @@ for (const key of [...keys, 'EA888']) {
     fs.writeFileSync(path.join(dest, '3D', file), bytes);
   }
 }
+require('./lab.cjs')(dest);
 console.log('Pages ready:', dest);
