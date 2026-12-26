@@ -1,6 +1,12 @@
 const $=id=>document.getElementById(id);
 const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
-const colors=['#ffbd23','#28afff','#ff484f','#2ce4a6'];
+// Metallic paint, high-contrast night telemetry and light-panel badges per lane.
+const lanePalette=[
+ {paint:'#474851',line:'#acafbf',badge:'#393d49'},
+ {paint:'#174181',line:'#669cea',badge:'#204783'},
+ {paint:'#60416f',line:'#b18ec7',badge:'#593c69'},
+ {paint:'#69889d',line:'#8cc3d9',badge:'#43647d'}
+];
 const textName=c=>c.brand+' '+(c.id===526?'M240i':c.name);
 const program=(c,i)=>stageNames(c)[i];
 const getCar=id=>id&&CARS.find(c=>c.id===Number(id));
@@ -75,7 +81,7 @@ function setLens(i){
 }
 function useFlat(){
  engine=null;raceCredits([]);follow=-1;$('screen').classList.remove('detail');$('unzoom').hidden=true;$('world').hidden=true;$('flat').hidden=false;$('cam').hidden=true;
- $('flat').innerHTML=slots.map(({c,color})=>'<div style="border-color:'+color+'"><img alt="" src="cars/'+c.photo+'.webp"></div>').join('')
+ $('flat').innerHTML=slots.map(({c},i)=>'<div style="border-color:'+lanePalette[i].line+'"><img alt="" src="cars/'+c.photo+'.webp"></div>').join('')
 }
 try{engine=circuit($('world'))}catch(e){console.warn('2D mode',e)}
 $('world').addEventListener('webglcontextlost',e=>{e.preventDefault();useFlat();draw()});
@@ -126,8 +132,8 @@ function setup(){
  $('add').hidden=slots.length>=4;
  slots.forEach((s,i)=>{
   const {c,index,fuel}=s;
-  s.color=colors[i];s.run=rolling?makeRoll(c,index,fuel):prepareLaunch(makeRun(c,index,fuel,quarter),s.armed,quarter);
-  const el=document.createElement('article');el.className='entry';el.style.setProperty('--color',colors[i]);
+  s.color=lanePalette[i].paint;s.run=rolling?makeRoll(c,index,fuel):prepareLaunch(makeRun(c,index,fuel,quarter),s.armed,quarter);
+  const el=document.createElement('article');el.className='entry';el.style.setProperty('--color',lanePalette[i].badge);
   el.innerHTML='<button class="pick" aria-label="Выбрать автомобиль '+(i+1)+'" aria-haspopup="dialog"><b class="badge">'+(i+1)+'</b><img src="cars/'+c.photo+'.webp" alt=""><span><strong>'+textName(c)+'</strong><small>'+describe(c)+'</small><em>Сменить авто ↗</em></span></button>'+
    (slots.length>2?'<button class="del" aria-label="Убрать автомобиль '+(i+1)+'">×</button>':'')+
    '<div class="choice"><select aria-label="Программа '+(i+1)+'">'+stageNames(c).map((v,n)=>option(v,n,index===n)).join('')+'</select><select aria-label="Топливо '+(i+1)+'">'+[95,98,100].map(f=>option(fuelTitle(c,f),f,f===fuel)).join('')+'</select></div>'+
@@ -170,10 +176,10 @@ function setup(){
  $('rollWarning').hidden=!unavailable.length;
  $('rollWarning').textContent=unavailable.length?'№ '+unavailable.join(', ')+' не достигает 200 км/ч за 60 с. Измените Stage, машину или режим.':'';
  $('hint').textContent=rolling?'Старт со 100':prepared?'Launch Control · '+prepared+' из '+slots.length:'Обычный старт';
- $('legend').textContent=(rolling?'До зелёного все держат 100 км/ч. Побеждает тот, кто первым разгонится до 200 км/ч. ':'Launch Control удерживает обороты перед стартом. Отключите его у одной из двух одинаковых машин и сравните разгон. Это режим симулятора, наличие системы в автомобиле зависит от комплектации. ')+(engine?'Нажмите на скорость, чтобы приблизить машину и выделить звук её мотора. Повторное нажатие вернёт общий вид.':'');
+ $('legend').textContent=(rolling?'До сигнала старта все держат 100 км/ч. Побеждает тот, кто первым разгонится до 200 км/ч. ':'Launch Control удерживает обороты перед стартом. Отключите его у одной из двух одинаковых машин и сравните разгон. Это режим симулятора, наличие системы в автомобиле зависит от комплектации. ')+(engine?'Нажмите на скорость, чтобы приблизить машину и выделить звук её мотора. Повторное нажатие вернёт общий вид.':'');
  for(const b of $('distance').children)b.setAttribute('aria-pressed',b.dataset.mode===(rolling?'roll':quarter?'quarter':'sprint'));
  for(const b of $('pilot').children)b.setAttribute('aria-pressed',(b.dataset.auto==='no')===manual);
- $('telemetry').innerHTML=slots.map((s,i)=>'<button title="Приблизить или вернуться к заезду" aria-label="Приблизить '+textName(s.c)+' № '+(i+1)+'" class="read" style="--color:'+colors[i]+'"><span>'+(i+1)+' · <em>'+s.c.brand+' </em>'+(s.c.id===526?'M240i':s.c.name)+'</span><b></b><small></small></button>').join('');
+ $('telemetry').innerHTML=slots.map((s,i)=>'<button title="Приблизить или вернуться к заезду" aria-label="Приблизить '+textName(s.c)+' № '+(i+1)+'" class="read" style="--color:'+lanePalette[i].line+'"><span>'+(i+1)+' · <em>'+s.c.brand+' </em>'+(s.c.id===526?'M240i':s.c.name)+'</span><b></b><small></small></button>').join('');
  [...$('telemetry').children].forEach((el,i)=>el.onclick=()=>{if(engine)focusCar(i===follow?-1:i)});
  const signature=slots.map(s=>s.c.id).join('-')+quarter+':'+rolling;
  if(signature!==painted){
@@ -325,8 +331,8 @@ function draw(){
  const count=charging?Math.min(3,1+Math.floor((green+time)/.72)):0;
  $('screen').classList.toggle('charging',charging);
  const armed=slots.some(s=>s.armed);
- [...$('lights').children].forEach((el,i)=>el.className=count>i?'on':phase!=='false'&&phase!=='idle'&&time>=0&&(t<.95||waiting)?'green':'');
- const msg=paused?'Пауза':phase==='false'?'Фальстарт · дождитесь зелёного':charging?(manual&&!playingBack?'Ждите зелёного':rolling?'С хода · 100 км/ч':armed?'Launch Control':'Обычный старт'):waiting?'Газ!':phase==='done'?winner:playingBack?'Повтор':phase==='run'&&t<noticeUntil?notice:phase==='run'&&t<.48?'Старт!':'';
+ [...$('lights').children].forEach((el,i)=>el.className=count>i?'on':phase!=='false'&&phase!=='idle'&&time>=0&&(t<.95||waiting)?'go':'');
+ const msg=paused?'Пауза':phase==='false'?'Фальстарт · дождитесь сигнала':charging?(manual&&!playingBack?'Ждите сигнала':rolling?'С хода · 100 км/ч':armed?'Launch Control':'Обычный старт'):waiting?'Газ!':phase==='done'?winner:playingBack?'Повтор':phase==='run'&&t<noticeUntil?notice:phase==='run'&&t<.48?'Старт!':'';
  $('banner').textContent=msg;$('banner').hidden=!msg;
  frames.forEach((p,i)=>{
   const item=$('telemetry').children[i],gap=lead-p.x;
@@ -355,7 +361,7 @@ function draw(){
   const ratio=delay<0?.98:delay<.26?.76+.18*Math.min(1,1-delay/.26):Math.min(.76,.19+.57*(pt-prev)/Math.max(.01,high-prev-.26));
   $('timing').querySelector('i').style.left=Math.min(98,Math.max(0,ratio*100))+'%';
   $('rev').textContent=(gear+(rolling?3:1))+'-я · '+fmt(Math.round(run.redline*raceAudio.state(frames[seat],phase==='idle'?-2:time).rpm/50)*50)+' об/мин';
-  $('guide').textContent=phase==='idle'?'Старт по зелёному':waiting?(phase==='run'?'Нажмите «Газ»':'На старт'):t>=finish[seat]?'Финиш':next==null?'Газ автоматически':delay<-.018?'Поздно!':delay<=.26?'Передача +':'Ждите зону';
+  $('guide').textContent=phase==='idle'?'Старт по сигналу':waiting?(phase==='run'?'Нажмите «Газ»':'На старт'):t>=finish[seat]?'Финиш':next==null?'Газ автоматически':delay<-.018?'Поздно!':delay<=.26?'Передача +':'Ждите зону';
  }
 }
 function results(){
@@ -364,7 +370,7 @@ function results(){
  $('result').hidden=false;
  $('places').innerHTML=order.map(({i,at},j)=>{
   const s=slots[i],v=drivePoint(s.run,at,i===seat?driver:null),tie=at.toFixed(2)===top.at.toFixed(2);
-  return '<div><span class="badge" style="--color:'+s.color+'">'+(i+1)+'</span><span>'+textName(s.c)+(s.c.gen?' '+s.c.gen:'')+(manual&&i===seat?' · Вы':'')+'<small>'+program(s.c,s.index)+' · '+fuelTitle(s.c,s.fuel)+(rolling?'':s.armed?' · LC':' · Без LC')+' · '+(quarter?fmt(v.v)+' км/ч':fmt(v.x,1)+' м')+'</small></span><b>'+fmt(at,2)+' с<small>'+(tie?(order.filter(x=>x.at.toFixed(2)===top.at.toFixed(2)).length>1?'Ничья':'Победа'):'+'+fmt(at-top.at,2)+' с')+'</small></b></div>'
+  return '<div><span class="badge" style="--color:'+lanePalette[i].badge+'">'+(i+1)+'</span><span>'+textName(s.c)+(s.c.gen?' '+s.c.gen:'')+(manual&&i===seat?' · Вы':'')+'<small>'+program(s.c,s.index)+' · '+fuelTitle(s.c,s.fuel)+(rolling?'':s.armed?' · LC':' · Без LC')+' · '+(quarter?fmt(v.v)+' км/ч':fmt(v.x,1)+' м')+'</small></span><b>'+fmt(at,2)+' с<small>'+(tie?(order.filter(x=>x.at.toFixed(2)===top.at.toFixed(2)).length>1?'Ничья':'Победа'):'+'+fmt(at-top.at,2)+' с')+'</small></b></div>'
  }).join('');
 
  $('result').querySelector('h2').textContent=rolling?'100–200':'Финиш';

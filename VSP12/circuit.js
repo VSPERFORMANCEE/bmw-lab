@@ -56,12 +56,12 @@ function circuit(canvas){
   if(board){c.fillStyle='#0a162a';c.fillRect(0,0,w,h)}
   c.save();
   c.transform(1,0,-.27,1,37,0);
-  c.fillStyle='#ed0928';c.fillRect(0,0,172,h);
+  c.fillStyle='#284b77';c.fillRect(0,0,172,h);
   c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
   c.font='900 100px Arial';c.fillText('VS',86,69,150);
   c.font='900 88px Arial';c.fillText('PERFORMANCE',544,69,682);
   for(let j=0;j<3;j++){
-   c.fillStyle=['#ed0928','#fb4256','#ff98aa'][j];c.fillRect(909+j*30,0,17,h)
+   c.fillStyle=['#284b77','#4e7099','#92b1d6'][j];c.fillRect(909+j*30,0,17,h)
   }
   c.restore()
  }
@@ -69,7 +69,7 @@ function circuit(canvas){
  const adMat=new T.MeshBasicMaterial({map:ad});
  const stencil=new T.MeshBasicMaterial({map:tex(1024,128,(c,w,h)=>wordmark(c,w,h,false)),transparent:true,opacity:.85,depthWrite:false});
  const iron=phong(0x222c42),metal=phong(0xa6b8cf,62,.32),carbon=phong(0x0c111c,33,.12),rubber=phong(0x090c13,8),windowMat=phong(0x101f31,86,.49);
- const white=solid(0xe3fcff),red=solid(0xff172d),blue=solid(0x41c7ff);
+ const white=solid(0xe3fcff),red=solid(0xff172d),blue=solid(0x6da0d6),steel=solid(0x42618d);
  function pipe(g,m,coords,radius){
   const curve=new T.CatmullRomCurve3(coords.map(p=>V(...p)));
   return mesh(g,new T.TubeGeometry(curve,Math.max(3,coords.length*3),radius,6),m)
@@ -148,7 +148,7 @@ function circuit(canvas){
  #include <colorspace_fragment>
  }`});
  const floor=mesh(scene,new T.PlaneGeometry(3200,2400).rotateX(-pi/2),ground,300);
- const lanePaint=solid(0x929fb3),concrete=phong(0x485371),warm=solid(0xffaa64);
+ const lanePaint=solid(0x929fb3),concrete=phong(0x485371),warm=solid(0x9293b6);
  const check=tex(512,64,(ctx,w,h)=>{
   for(let i=0;i<32;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#152339':'#ffffff';ctx.fillRect(i*16,j*16,16,16)}
  });
@@ -194,9 +194,9 @@ function circuit(canvas){
   const uv=tower.geometry.attributes.uv;
   for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*Math.ceil(h/34));
   if(h>30){
-   box(track,rand()>.5?blue:red,x,h+.13,z,w,.16,18.1);
+   box(track,rand()>.5?blue:steel,x,h+.13,z,w,.16,18.1);
    box(track,iron,x,h+1.6,z,w*.45,3,7);
-   if(rand()>.56){box(track,iron,x,h+6,z,.26,9,.26);box(track,red,x,h+10.5,z,.48,.54,.48)}
+   if(rand()>.56){box(track,iron,x,h+6,z,.26,9,.26);box(track,steel,x,h+10.5,z,.48,.54,.48)}
   }
  }
  batch(track);
@@ -220,7 +220,7 @@ function circuit(canvas){
    }
   }
   wall=group(road);
-  box(wall,red,0,.026,edge,1040,.035,.086);
+  box(wall,steel,0,.026,edge,1040,.035,.086);
   box(wall,concrete,0,.055,edge+.31,1040,.097,.45);
   for(let x=-200;x<=200;x+=8)box(wall,white,x,.112,edge+.25,.32,.022,.17);
   const z=-edge;
