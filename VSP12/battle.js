@@ -1,12 +1,8 @@
 const $=id=>document.getElementById(id);
 const fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
-// Metallic paint, high-contrast night telemetry and light-panel badges per lane.
-const lanePalette=[
- {paint:'#474851',line:'#acafbf',badge:'#393d49'},
- {paint:'#174181',line:'#669cea',badge:'#204783'},
- {paint:'#60416f',line:'#b18ec7',badge:'#593c69'},
- {paint:'#69889d',line:'#8cc3d9',badge:'#43647d'}
-];
+// Keep the cars dark while the UI uses the original lane markers.
+const bodyPaint=["#474851","#174181","#60416f","#69889d"];
+const colors=['#ffbd23','#28afff','#ff484f','#2ce4a6'];
 const textName=c=>c.brand+' '+(c.id===526?'M240i':c.name);
 const program=(c,i)=>stageNames(c)[i];
 const getCar=id=>id&&CARS.find(c=>c.id===Number(id));
@@ -81,7 +77,7 @@ function setLens(i){
 }
 function useFlat(){
  engine=null;raceCredits([]);follow=-1;$('screen').classList.remove('detail');$('unzoom').hidden=true;$('world').hidden=true;$('flat').hidden=false;$('cam').hidden=true;
- $('flat').innerHTML=slots.map(({c},i)=>'<div style="border-color:'+lanePalette[i].line+'"><img alt="" src="cars/'+c.photo+'.webp"></div>').join('')
+ $('flat').innerHTML=slots.map(({c},i)=>'<div style="border-color:'+colors[i]+'"><img alt="" src="cars/'+c.photo+'.webp"></div>').join('')
 }
 try{engine=circuit($('world'))}catch(e){console.warn('2D mode',e)}
 $('world').addEventListener('webglcontextlost',e=>{e.preventDefault();useFlat();draw()});
@@ -132,8 +128,8 @@ function setup(){
  $('add').hidden=slots.length>=4;
  slots.forEach((s,i)=>{
   const {c,index,fuel}=s;
-  s.color=lanePalette[i].paint;s.run=rolling?makeRoll(c,index,fuel):prepareLaunch(makeRun(c,index,fuel,quarter),s.armed,quarter);
-  const el=document.createElement('article');el.className='entry';el.style.setProperty('--color',lanePalette[i].badge);
+  s.color=bodyPaint[i];s.run=rolling?makeRoll(c,index,fuel):prepareLaunch(makeRun(c,index,fuel,quarter),s.armed,quarter);
+  const el=document.createElement('article');el.className='entry';el.style.setProperty('--color',colors[i]);
   el.innerHTML='<button class="pick" aria-label="Выбрать автомобиль '+(i+1)+'" aria-haspopup="dialog"><b class="badge">'+(i+1)+'</b><img src="cars/'+c.photo+'.webp" alt=""><span><strong>'+textName(c)+'</strong><small>'+describe(c)+'</small><em>Сменить авто ↗</em></span></button>'+
    (slots.length>2?'<button class="del" aria-label="Убрать автомобиль '+(i+1)+'">×</button>':'')+
    '<div class="choice"><select aria-label="Программа '+(i+1)+'">'+stageNames(c).map((v,n)=>option(v,n,index===n)).join('')+'</select><select aria-label="Топливо '+(i+1)+'">'+[95,98,100].map(f=>option(fuelTitle(c,f),f,f===fuel)).join('')+'</select></div>'+
@@ -179,7 +175,7 @@ function setup(){
  $('legend').textContent=(rolling?'До зелёного сигнала все держат 100 км/ч. Побеждает тот, кто первым разгонится до 200 км/ч. ':'Launch Control удерживает обороты перед стартом. Отключите его у одной из двух одинаковых машин и сравните разгон. Это режим симулятора, наличие системы в автомобиле зависит от комплектации. ')+(engine?'Нажмите на скорость, чтобы приблизить машину и выделить звук её мотора. Повторное нажатие вернёт общий вид.':'');
  for(const b of $('distance').children)b.setAttribute('aria-pressed',b.dataset.mode===(rolling?'roll':quarter?'quarter':'sprint'));
  for(const b of $('pilot').children)b.setAttribute('aria-pressed',(b.dataset.auto==='no')===manual);
- $('telemetry').innerHTML=slots.map((s,i)=>'<button title="Приблизить или вернуться к заезду" aria-label="Приблизить '+textName(s.c)+' № '+(i+1)+'" class="read" style="--color:'+lanePalette[i].line+'"><span>'+(i+1)+' · <em>'+s.c.brand+' </em>'+(s.c.id===526?'M240i':s.c.name)+'</span><b></b><small></small></button>').join('');
+ $('telemetry').innerHTML=slots.map((s,i)=>'<button title="Приблизить или вернуться к заезду" aria-label="Приблизить '+textName(s.c)+' № '+(i+1)+'" class="read" style="--color:'+colors[i]+'"><span>'+(i+1)+' · <em>'+s.c.brand+' </em>'+(s.c.id===526?'M240i':s.c.name)+'</span><b></b><small></small></button>').join('');
  [...$('telemetry').children].forEach((el,i)=>el.onclick=()=>{if(engine)focusCar(i===follow?-1:i)});
  const signature=slots.map(s=>s.c.id).join('-')+quarter+':'+rolling;
  if(signature!==painted){
@@ -370,7 +366,7 @@ function results(){
  $('result').hidden=false;
  $('places').innerHTML=order.map(({i,at},j)=>{
   const s=slots[i],v=drivePoint(s.run,at,i===seat?driver:null),tie=at.toFixed(2)===top.at.toFixed(2);
-  return '<div><span class="badge" style="--color:'+lanePalette[i].badge+'">'+(i+1)+'</span><span>'+textName(s.c)+(s.c.gen?' '+s.c.gen:'')+(manual&&i===seat?' · Вы':'')+'<small>'+program(s.c,s.index)+' · '+fuelTitle(s.c,s.fuel)+(rolling?'':s.armed?' · LC':' · Без LC')+' · '+(quarter?fmt(v.v)+' км/ч':fmt(v.x,1)+' м')+'</small></span><b>'+fmt(at,2)+' с<small>'+(tie?(order.filter(x=>x.at.toFixed(2)===top.at.toFixed(2)).length>1?'Ничья':'Победа'):'+'+fmt(at-top.at,2)+' с')+'</small></b></div>'
+  return '<div><span class="badge" style="--color:'+colors[i]+'">'+(i+1)+'</span><span>'+textName(s.c)+(s.c.gen?' '+s.c.gen:'')+(manual&&i===seat?' · Вы':'')+'<small>'+program(s.c,s.index)+' · '+fuelTitle(s.c,s.fuel)+(rolling?'':s.armed?' · LC':' · Без LC')+' · '+(quarter?fmt(v.v)+' км/ч':fmt(v.x,1)+' м')+'</small></span><b>'+fmt(at,2)+' с<small>'+(tie?(order.filter(x=>x.at.toFixed(2)===top.at.toFixed(2)).length>1?'Ничья':'Победа'):'+'+fmt(at-top.at,2)+' с')+'</small></b></div>'
  }).join('');
 
  $('result').querySelector('h2').textContent=rolling?'100–200':'Финиш';
