@@ -1,5 +1,6 @@
 // The same catalogue filters are used on the landing page and in the motor view.
 function mountFinder(root,cars,current,detail=null){
+ const labPicker=!!root.closest('#labDialog');
  const input=root.querySelector('input'),grid=root.querySelector('.matches'),status=root.querySelector('.found');
  const make=root.querySelector('.brandChoice'),empty=root.querySelector('.noCars');
  const clean=t=>t.toLowerCase().replace(/š/g,'s').replace(/ё/g,'е').replace(/[,]/g,'.').replace(/[·–+/-]/g,' ').replace(/\s+/g,' ').trim();
@@ -14,7 +15,7 @@ function mountFinder(root,cars,current,detail=null){
  if(!current){input.value=params.get('q')||'';fuel.value=params.get('fuel')||'';rig.value=params.get('rig')||'';stage.value=params.get('stage')||''}
  function show(){
   const brand=make?.value||'';
-  const words=clean(input.value).replace(/\b(rs|sq|q|a|s|r) (\d)\b/g,'$1$2').split(' ').filter(Boolean);
+  const words=clean(input.value).replace(/(^|\s)([махсевк])(?=\s*\d)/g,(_,space,s)=>space+'maxcebk'['махсевк'.indexOf(s)]).replace(/\b(rs|sq|q|a|s|r|m|x) (?=\d)/g,'$1').split(' ').filter(Boolean);
   let group=new Map(),count=0;
   const bodyType=detail?.select.value;
   for(const {c,text} of rows){
@@ -29,7 +30,7 @@ function mountFinder(root,cars,current,detail=null){
    group.get(key).push(c)
   }
   grid.scrollTop=0;
-  if(!current&&location.protocol.startsWith('http')){
+  if(!current&&!labPicker&&location.protocol.startsWith('http')){
    const url=new URL(location.href);
    for(const [key,val] of [['brand',brand],['q',input.value],['rig',rig.value],['fuel',fuel.value],['stage',stage.value]])if(val)url.searchParams.set(key,val);else url.searchParams.delete(key);
    if(url.href!==location.href)history.replaceState(null,'',url);
@@ -37,6 +38,10 @@ function mountFinder(root,cars,current,detail=null){
   status.textContent='Моделей '+group.size+' · Версий '+count;
   empty.hidden=!!count;
   const list=[...group.values()].sort((a,b)=>a[0].brand.localeCompare(b[0].brand)||a[0].name.localeCompare(b[0].name));
+  if(words.length){
+   const exact=c=>words.includes(clean(c.name))||clean(c.name)===words.join(' ');
+   list.sort((a,b)=>Number(exact(b[0]))-Number(exact(a[0])));
+  }
   const card=c=>'<a class="version" href="'+c.slug+'.html" '+(chosen?.id===c.id?'aria-current="page"':'')+'><span><b>'+(c.gen?c.gen+' · ':'')+c.years+'</b><small>'+c.engine+' · '+c.rig+(c.only1?' · до Stage 1':c.stages?' · Stage '+c.stages.slice(1).map(s=>s.slice(6)).join(' / '):'')+(c.listed?' · в названии '+c.listed+' л. с.':'')+(c.estimated?' · разгон ≈':'')+'</small></span><strong>'+c.values.map(r=>r[0]).join(' → ')+'</strong></a>';
   grid.innerHTML=list.map(group=>{
    const c=group[0],hps=group.map(x=>x.values[0][0]),lo=Math.min(...hps),hi=Math.max(...hps);
@@ -57,7 +62,7 @@ function mountFinder(root,cars,current,detail=null){
   if(!head||head.parentNode.open)return;
   requestAnimationFrame(()=>{
    const bounds=head.getBoundingClientRect();
-   if(current){grid.scrollTop+=bounds.top-grid.getBoundingClientRect().top}
+   if(current||labPicker){grid.scrollTop+=bounds.top-grid.getBoundingClientRect().top}
    else if(bounds.top<0||bounds.bottom>innerHeight-158)head.scrollIntoView({block:'start'})
   })
  });

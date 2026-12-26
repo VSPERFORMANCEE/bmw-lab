@@ -9,37 +9,32 @@
 <main id="labHome">
  <div class="lab-hero">
   <div><h1>VSP <span>LAB</span></h1>
-   <p>Изучите двигатель, настройте мощность<br> и проверьте результат на трассе.</p></div>
+   <p>Настройте двигатель и сравните<br> автомобили на трассе.</p></div>
   <div class="lab-garage">
    <button id="labChoose" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
     <img id="labPhoto" alt="" hidden>
-    <span><b id="labSelection">Выберите автомобиль</b><small id="labDetails" data-hint="@@COUNT@@ модификаций · один выбор для всех разделов"></small><span id="labOpen">Найти авто</span></span>
+    <span aria-live="polite"><b id="labSelection">Выберите автомобиль</b><small id="labDetails" data-hint="@@COUNT@@ модификаций для всех разделов"></small><span id="labOpen">Найти авто</span></span>
    </button>
    <button id="labClear" title="Сбросить выбор" aria-label="Сбросить выбор" hidden>×</button>
   </div>
  </div>
  <div class="lab-cards">
   <article>
-   <div class="lab-cover"><img id="labMotor" alt="" src="3D/V8.webp"><span id="labLayout">12 компоновок</span></div>
-   <div class="lab-copy"><h2>Атлас двигателей</h2><p>Вращайте 3D-модель, загляните внутрь цилиндров и разберите мотор по узлам.</p></div>
-   <div class="lab-ctas"><a class="lab-main" data-lab="atlas" href="Atlas.html" id="labAtlas">Открыть атлас</a><a id="labAll" href="Motors.html#V8">Посмотреть V8 в разрезе</a></div>
-  </article>
-  <article>
    <div class="lab-cover lab-plot"><span id="labChartLabel">Мощность · л. с.</span><div id="labChart"></div></div>
-   <div class="lab-copy"><h2>Симулятор тюнинга</h2><p>Меняйте программу, топливо и температуру. Сравните мощность, момент и разгон до 100 км/ч.</p></div>
+   <div class="lab-copy"><h2>Симулятор тюнинга</h2><p><span class="lab-brief">Мощность, момент и разгон</span><span class="lab-more">Меняйте программу, топливо и температуру. Сравните мощность, момент и разгон до 100 км/ч.</span></p></div>
    <div class="lab-ctas"><a class="lab-main" data-lab="sim" href="Catalog.html" id="labSim">Выбрать авто</a><a id="labGraph" href="?car=723">Пример · BMW M5</a></div>
   </article>
   <article>
    <div class="lab-cover"><img id="labTrack" src="lab-race.png" alt=""><span>2–4 автомобиля</span></div>
-   <div class="lab-copy"><h2>Сравнительные заезды</h2><p>Подберите соперников и выйдите на старт. Доступны 0–100, 100–200 км/ч и четверть мили.</p></div>
+   <div class="lab-copy"><h2><span>Сравнительные </span>заезды</h2><p><span class="lab-brief">0–100 · 100–200 км/ч · ¼&nbsp;мили</span><span class="lab-more">Подберите соперников и выйдите на старт. Доступны 0–100, 100–200 км/ч и четверть мили.</span></p></div>
    <div class="lab-ctas"><a class="lab-main" data-lab="race" href="Fleet.html">Подобрать соперников</a><a data-lab="pair" id="labPair" hidden>Сток против Stage 1</a><a id="labExample" href="Battle.html?grid=723.2.100~378.2.100&amp;race=402">BMW M5 против Audi RS7</a></div>
   </article>
  </div>
  <footer>Результаты симуляции приблизительные. Для точных значений нужны замеры на автомобиле.</footer>
 </main>
 <dialog id="labDialog" aria-labelledby="labTitle">
- <div><h2 id="labTitle">Ваш автомобиль</h2><button id="labClose" aria-label="Закрыть">×</button></div>
+ <div class="lab-dialog-head"><h2 id="labTitle">Ваш автомобиль</h2><button id="labClose" aria-label="Закрыть">×</button></div>
  @@PICKER@@
 </dialog>
 <script>@@FINDER@@</script>

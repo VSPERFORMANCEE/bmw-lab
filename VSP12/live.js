@@ -152,6 +152,7 @@ function refresh(persist=false,drag=false){
  config={...(tune===personal?custom:Model.presets[tune])};
  const preset=tune===personal?Model.presets.reduce((best,p,i)=>Math.abs(p.boost-config.boost)<Math.abs(Model.presets[best].boost-config.boost)?i:best,0):tune;
  battleLink.href='Battle.html?car='+CAR.id+'&stage='+preset+'&fuel='+config.fuel;
+ window.vspLab?.raceSetup(preset,config.fuel);
  battleLink.textContent='Заезд с другой машиной'+(tune===personal?' · '+stageNames(CAR)[preset]:'')+' ↗';
  $('fuelBadge').textContent=CAR.diesel?'ДТ':'АИ‑'+config.fuel;
  currentCurve=Model.curve(config);currentRun=Acceleration.estimate(currentCurve,config);

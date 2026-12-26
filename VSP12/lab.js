@@ -14,11 +14,11 @@
  const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
  const initial=fixed?cars[0]:back&&mode==='home'?read():index.get(+query.get('car'))||read();
  const label=c=>[c.brand,c.id===526?'M240i':c.name.startsWith(c.brand+' ')?c.name.slice(c.brand.length+1):c.name,c.gen].filter(Boolean).join(' ');
- let current;
+ let current,setup='';
  function draw(){
   const c=current,arg=c?'?car='+c.id:'',atlas='Atlas.html'+arg;
   const sim=c?c.slug+'.html':'Catalog.html',motor=c?'Motors.html'+arg+'#'+c.rig:atlas;
-  const paths={home:'index.html'+arg,all:atlas,atlas:mode==='motor'?atlas:motor,sim,race:'Fleet.html'+arg,catalog:'Catalog.html'+arg,
+  const paths={home:'index.html'+arg,all:atlas,sim,race:'Fleet.html'+arg+setup,catalog:'Catalog.html'+arg,
    plot:c?sim+'#plot':'Catalog.html',pair:c?'Battle.html?grid='+c.id+'.0.98~'+c.id+'.1.98&race=402':'Fleet.html'};
   for(const a of document.querySelectorAll('a[data-lab]'))a.href=base+paths[a.dataset.lab];
   const pick=bar.querySelector('.lab-pick');
@@ -44,12 +44,7 @@
   el('labPhoto').src='cars/'+demo.photo+'.webp';el('labPhoto').hidden=!c;
   el('labOpen').textContent=c?'Сменить авто':'Найти авто';
   el('labClear').hidden=!c;
-  el('labMotor').src='3D/'+demo.rig+'.webp';
-  el('labLayout').textContent=c?c.rig+' · 3D':'12 компоновок';
-  el('labAll').textContent=c?'Все моторы':'Посмотреть V8 в разрезе';
-  el('labAll').href=c?atlas:'Motors.html#V8';
-  el('labAtlas').textContent=c?'Открыть '+c.rig+' в 3D':'Открыть атлас';
-  el('labSim').textContent=c?'Настроить мотор':'Выбрать авто';
+  el('labSim').textContent=c?'Настроить мотор':'Каталог автомобилей';
   el('labGraph').textContent=c?'График мощности':'Пример · BMW M5';
   el('labGraph').href=c?paths.plot:'?car=723';
   el('labGraph').onclick=c?null:e=>{e.preventDefault();select(723)};
@@ -68,12 +63,16 @@
   try{if(current)localStorage.setItem(key,current.id);else localStorage.removeItem(key)}catch{}
   if(mode==='home'||mode==='fleet'){
    const url=new URL(location.href);
+   if(mode==='fleet'&&current?.id!==+url.searchParams.get('car')){url.searchParams.delete('stage');url.searchParams.delete('fuel')}
    if(current)url.searchParams.set('car',current.id);else url.searchParams.delete('car');
    if(url.href!==location.href&&location.protocol.startsWith('http'))history.replaceState(history.state,'',url)
   }
   if(document.readyState!=='loading'||mode!=='home'&&mode!=='atlas')draw()
  }
- window.vspLab={select,get id(){return current?.id}};
+ window.vspLab={select,get id(){return current?.id},raceSetup(stage,fuel){
+  const next='&stage='+stage+'&fuel='+fuel;
+  if(mode==='car'&&setup!==next){setup=next;draw()}
+ }};
  select(initial?.id);
  if(mode==='motor'&&initial&&!location.hash&&location.pathname.endsWith('/Motors.html')){
   history.replaceState(history.state,'','#'+initial.rig)
@@ -82,11 +81,49 @@
   draw();
   if(mode!=='home')return;
   const dlg=document.getElementById('labDialog'),root=dlg.querySelector('.finder');
-  let ready=false;
+  const search=root.querySelector('input'),filters=root.querySelector('.engineFilters');
+  search.enterKeyHint='search';search.autocapitalize='off';search.spellcheck=false;
+  const toggle=document.createElement('button'),clear=document.createElement('button');
+  toggle.type=clear.type='button';toggle.className='lab-filter';clear.className='lab-reset';
+  filters.id='labFilters';toggle.setAttribute('aria-controls',filters.id);
+  toggle.setAttribute('aria-expanded','false');
+  clear.textContent='Сбросить';
+  const row=document.createElement('div');row.className='lab-filter-row';
+  row.append(toggle,root.querySelector('.found'),clear);filters.before(row);
+  function update(){
+   const count=Array.from(filters.querySelectorAll('select')).filter(s=>s.value).length;
+   toggle.textContent=(toggle.getAttribute('aria-expanded')==='true'?'Скрыть':'Фильтры')+(count?' · '+count:'');
+   clear.hidden=!count&&!search.value
+  }
+  function expand(on){
+   toggle.setAttribute('aria-expanded',String(on));filters.classList.toggle('expanded',on);update()
+  }
+  toggle.onclick=()=>{search.blur();expand(!filters.classList.contains('expanded'))};
+  search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search.blur();expand(false)}};
+  search.addEventListener('focus',()=>expand(false));
+  root.addEventListener('input',update);root.addEventListener('change',update);
+  root.addEventListener('click',e=>{if(e.target.closest('summary'))search.blur();if(e.target.closest('.noCars button'))update()});
+  let reset;
+  clear.onclick=()=>{reset();expand(false);search.focus()};
+  // Mobile keyboards often shrink only the visual viewport, leaving dvh unchanged.
+  const viewport=window.visualViewport;
+  function resizePicker(){
+   if(!viewport||!dlg.open)return;
+   dlg.style.setProperty('--visible-height',Math.round(viewport.height)+'px');
+   dlg.style.setProperty('--visible-top',Math.round(viewport.offsetTop)+'px');
+   dlg.classList.toggle('lab-short',viewport.height<470)
+  }
   document.getElementById('labChoose').onclick=()=>{
-   if(!ready){mountFinder(root,cars);ready=true}
-   dlg.showModal();root.querySelector('input').focus()
+   if(!reset)reset=mountFinder(root,cars);
+   expand(false);dlg.showModal();resizePicker();
+   viewport?.addEventListener('resize',resizePicker);
+   viewport?.addEventListener('scroll',resizePicker);
+   search.focus({preventScroll:true});search.select()
   };
+  dlg.addEventListener('close',()=>{
+   viewport?.removeEventListener('resize',resizePicker);
+   viewport?.removeEventListener('scroll',resizePicker)
+  });
   document.getElementById('labClear').onclick=()=>select(null);
   document.getElementById('labClose').onclick=()=>dlg.close();
   dlg.addEventListener('click',e=>{

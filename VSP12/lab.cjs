@@ -5,7 +5,13 @@ const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 const compact=({id,brand,name,gen,years,engine,rig,slug,photo,values,diesel,stages,only1,listed,turbo,hybrid,cycle})=>
  [id,brand,name,gen,years,engine,rig,slug,photo,values.map(v=>v[0]),+!!diesel,stages,+!!only1,listed,turbo,+!!hybrid,cycle];
-const routes=[['atlas','Atlas.html','Атлас двигателей','Атлас'],['sim','Catalog.html','Симулятор тюнинга','Симулятор'],['race','Fleet.html','Заезды','Заезды']];
+const routes=[['sim','Catalog.html','Симулятор тюнинга','Симулятор'],['race','Fleet.html','Заезды','Заезды']];
+const icons={
+ home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
+
+ sim:'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ race:'M4 21V4c6-4 10 4 16 0v11c-6 4-10-4-16 0 M4 9.5c6-4 10 4 16 0 M9.3 3.2v11m5.4-9.4v11'
+};
 module.exports=function build(dest){
  const get=f=>fs.readFileSync(path.join(dest,f),'utf8');
  const write=(f,s)=>fs.writeFileSync(path.join(dest,f),s);
@@ -17,7 +23,10 @@ module.exports=function build(dest){
  function decorate(html,mode,active='',car=null,tools=''){
   const base=mode==='bmw'?'engines/':'';
   const brand='<a class="lab-brand" data-lab="home" href="'+base+'index.html" aria-label="VSP LAB · Главная"><img src="'+base+'cars/VSP_on_light.svg" alt="VSP"><b>LAB</b></a>';
-  const links=routes.map(([k,url,long,short])=>'<a data-lab="'+k+'" href="'+base+url+'"'+(active===k?' aria-current="page"':'')+'>'+short+'<span>'+long.slice(short.length)+'</span></a>').join('');
+  const links=[['home','index.html','Главная','Главная'],...routes].map(([k,url,long,short])=>
+   '<a data-lab="'+k+'" href="'+base+url+'"'+((active||mode)===k?' aria-current="page"':'')+'>'+
+   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'+
+   short+'<span>'+long.slice(short.length)+'</span></a>').join('');
   const chooser='<a class="lab-pick" data-lab="catalog" href="'+base+'Catalog.html">Выбрать авто</a>';
   const bar='<div id="labBar" data-mode="'+mode+'" data-base="'+base+'">'+brand+'<div role="navigation" aria-label="Разделы VSP LAB" class="lab-links">'+links+'</div><div class="lab-tools">'+(tools||chooser)+'</div></div>';
   const head='<link rel="stylesheet" href="'+base+'lab.css'+ver+'">';

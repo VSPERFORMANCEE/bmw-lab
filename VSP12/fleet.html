@@ -20,6 +20,7 @@ nav{position:sticky;top:0;background:#f4f6f6;z-index:2;padding:10px 0 6px}
 article{background:white;border:1px solid var(--edge);padding:16px;border-radius:15px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 article.chosen{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 .info{display:grid;grid-template-columns:minmax(0,1fr) 30%;gap:6px;align-items:center}
+.model-sim{font-size:13px;font-weight:600}.model-sim .info{color:var(--ink,#172825);font-weight:400}.model-sim strong{font-weight:650}.model-sim:hover strong{color:var(--green)}
 .photo{width:100%;aspect-ratio:1.68;overflow:hidden}.photo img{width:100%;display:block;transform:translateY(-10%)}
 strong{font-size:19px;letter-spacing:-.025em;line-height:1.2;overflow-wrap:anywhere}
 small{display:block;color:var(--muted);margin:3px 0;font-size:14px}b{color:var(--green)}
@@ -40,7 +41,7 @@ footer{position:fixed;inset:auto 0 0;background:white;z-index:3;box-shadow:0 -4p
 <body>
 <header><div class="wrap"><a href="index.html"><img src="cars/VSP_on_light.svg" alt="Каталог VSP"></a><a id="track" href="Battle.html">На трассу →</a></div></header>
 <main class="wrap"><h1>Подбор соперников</h1>
-<p>Выберите от 2 до 4 машин. Выберите режим заезда. Stage и топливо можно изменить на трассе.</p>
+<p>Нажмите на модель, чтобы настроить двигатель. Для заезда добавьте от 2 до 4 машин. Stage и топливо можно изменить на трассе.</p>
 <div id="demo" aria-label="Готовые заезды"></div>
 <nav aria-label="Поиск и фильтры">
 <div class="filters"><input id="q" type="search" aria-label="Поиск автомобиля" placeholder="Марка, модель или двигатель" autocomplete="off" enterkeyhint="search">
@@ -71,6 +72,13 @@ for(const brand of brands)$('brand').add(new Option(brand,brand));
 const norm=s=>s.toLowerCase().replaceAll('š','s').replace(/[^a-zа-яё0-9]/g,'');
 const aliases={BMW:'бмв',Audi:'ауди',Volkswagen:'фольксваген фольц ваг',Mercedes:'мерседес',Toyota:'тойота','Škoda':'шкода',Porsche:'порше',Kia:'киа',Hyundai:'хендай хундай',Ford:'форд',Nissan:'ниссан',Volvo:'вольво',Lexus:'лексус',Mazda:'мазда',Haval:'хавал хавейл',Geely:'джили',Chery:'чери',Mitsubishi:'митсубиси',Tank:'танк'};
 const byId=new Map(cars.map(c=>[c.id,c]));
+const selectedSetup=new URLSearchParams(location.search);
+const owner=Number(selectedSetup.get('car'));
+const gridEntry=id=>{
+ const stage=Number(selectedSetup.get('stage')),fuel=Number(selectedSetup.get('fuel'));
+ return id===owner&&Number.isInteger(stage)&&stage>=0&&stage<6&&[95,98,100].includes(fuel)
+  ?[id,stage,fuel].join('.'):id+'.0.98'
+};
 for(const c of cars){
  c.nameKey=norm(c.model.slice(c.brand.length));
  c.search=[c.model+' '+(c.gen||''),c.engine,c.years,c.hp,c.tuned,aliases[c.brand]||''].map(v=>norm(String(v))).join(' ');
@@ -107,8 +115,9 @@ function sync(){
  footer.hidden=!n;$('hint').hidden=n!==1;$('start').hidden=n<2;
  $('raceType').hidden=n<2;
  $('start').textContent='В заезд · '+n+'/4 →';
- $('start').href=route(ids.map(id=>id+'.0.98').join('~'),'front',$('raceType').value);
- $('track').href=n>=2?$('start').href:n?'Battle.html?car='+ids[0]:'Battle.html';
+ $('start').href=route(ids.map(gridEntry).join('~'),'front',$('raceType').value);
+ const [id,stage,fuel]=n?gridEntry(ids[0]).split('.'):[];
+ $('track').href=n>=2?$('start').href:n?'Battle.html?car='+id+'&stage='+stage+'&fuel='+fuel:'Battle.html';
  for(const btn of document.querySelectorAll('.add')){
   const on=selected.has(Number(btn.dataset.id));
   btn.disabled=n===4&&!on;btn.textContent=on?'Убрать':'+ В заезд';
@@ -125,12 +134,16 @@ function card(c){
  const img=new Image();img.loading='lazy';img.alt='';img.src='cars/'+c.photo+'.webp';photo.append(img);
  const power=el('small','Сток '+c.hp+' → ');power.append(el('b','Stage 1 '+c.tuned+' л. с.'));
  desc.append(el('strong',[c.model,c.gen].filter(Boolean).join(' ')),el('small',[c.years,c.engine].filter(Boolean).join(' · ')),power);
- info.append(desc,photo);
+ if(c.slug){
+  const sim=link('Симулятор →',c.slug+'.html','model-sim');
+  sim.setAttribute('aria-label','Симулятор тюнинга · '+c.model+' '+c.gen+' · '+c.hp+' л. с.');
+  info.append(desc,photo);sim.prepend(info);row.append(sim)
+ }else row.append(info);
  const actions=el('div','','actions'),add=el('button','','add');
  add.dataset.id=c.id;add.onclick=()=>toggle(c.id);
  const price=link('VSP ↗',c.url);price.target='_blank';price.rel='noopener';price.title='Стоимость тюнинга на сайте VSP';
  actions.append(price,link('Сток / Stage 1',route(c.id+'.0.98~'+c.id+'.1.98'),'pair'),add);
- row.append(info,actions);return row
+ row.append(actions);return row
 }
 function more(from){
  $('list').append(...results.slice(from,limit).map(card));$('next').hidden=results.length<=limit;sync()

@@ -17,10 +17,10 @@ fs.mkdirSync(path.join(dest, '3D'), {recursive: true});
 const series17 = new Set(Object.keys(require('./race-catalogue.cjs').bodies));
 const models = new Map(Object.entries(require('./race-catalog.json'))
   .flatMap(([file, car]) => car.ids.map(id => [id, file.slice(0, -4)])));
-const fleet = require('./cars.json').map(({id, brand, name, gen, years, engine, values, url, photo}) => {
+const fleet = require('./cars.json').map(({id, slug, brand, name, gen, years, engine, values, url, photo}) => {
   assert(models.has(id) && values[1] && /^https:\/\/vsperformance\.ru\//.test(url), 'Fleet entry ' + id);
   const model = name.startsWith(brand + ' ') ? name : brand + ' ' + name;
-  return {id, brand, model, gen, years, engine, hp: values[0][0], tuned: values[1][0],
+  return {id, slug, brand, model, gen, years, engine, hp: values[0][0], tuned: values[1][0],
     url, photo, recent: series17.has(models.get(id))};
 }).sort((a,b) => a.model.localeCompare(b.model, 'ru', {numeric:true}) ||
   a.years.localeCompare(b.years) || a.hp - b.hp);
@@ -62,4 +62,5 @@ for (const key of [...keys, 'EA888']) {
   }
 }
 require('./lab.cjs')(dest);
+require('./tuning-links.cjs')(dest);
 console.log('Pages ready:', dest);
